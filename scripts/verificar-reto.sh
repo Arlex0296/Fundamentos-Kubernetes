@@ -77,7 +77,24 @@ while IFS= read -r -d '' yml; do
       YAML_ERRORS=$((YAML_ERRORS + 1))
     fi
   fi
-done < <(find "$USER_DIR" -type f \( -name "*.yaml" -o -name "*.yml" \) -print0)
+done < <(find "$USER_DIR" -type f \( -name "*.yaml" -o -name "*.yml" \) ! -path "*/templates/*" -print0)
+
+# 3b. Validar Charts de Helm en semana-06 si helm está instalado
+if [[ -d "${USER_DIR}/semana-06" ]] && command -v helm >/dev/null 2>&1; then
+  echo ""
+  echo "⚓ Validando Charts de Helm en ${USER_DIR}/semana-06 con helm lint..."
+  for chart_dir in "${USER_DIR}"/semana-06/*/; do
+    if [[ -f "${chart_dir}Chart.yaml" ]]; then
+      if ! helm lint "$chart_dir" >/dev/null 2>&1; then
+        echo "   ❌ Error Helm (helm lint): $chart_dir"
+        helm lint "$chart_dir" || true
+        YAML_ERRORS=$((YAML_ERRORS + 1))
+      else
+        echo "   ✅ Helm OK: $chart_dir"
+      fi
+    fi
+  done
+fi
 
 if [[ $YAML_ERRORS -eq 0 ]]; then
   echo "✅ Sintaxis YAML válida en todos tus manifiestos."
