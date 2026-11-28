@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubecafe-caja
+  labels:
+    app: kubecafe-caja
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubecafe-caja
+  template:
+    metadata:
+      labels:
+        app: kubecafe-caja
+    spec:
+      containers:
+        - name: caja
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: caja-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: kubecafe-caja
+  ports:
+    - port: 80
+      targetPort: 80
