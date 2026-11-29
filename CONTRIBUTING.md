@@ -33,7 +33,7 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 > * **+10 XP** por registro inicial • **+10 XP** por cada reto roto validado • **+10 XP Bonus** por cada bitácora semanal.
 > * ⛵ **Marinero (Bronce):** Registro inicial (`10 XP` base).
 > * 🧭 **Timonel K8s (Plata):** **2+ Semanas** completadas al 100%.
-> * ⚓ **Capitán K8s (Oro):** **6 Semanas** completadas al 100% + proyecto final.
+> * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100% + proyecto final.
 
 ---
 

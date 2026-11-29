@@ -1,7 +1,7 @@
 <div align="center">
 
 # ☸️ De Cero a Capitán en Kubernetes
-### Workshop Práctico de 6 Semanas — Cloud Native Medellín 🏔️☕
+### Workshop Práctico de 7 Semanas — Cloud Native Medellín 🏔️☕
 
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io/es/)
 [![Cloud Native Medellín CNCF](https://img.shields.io/badge/Comunidad_CNCF-Cloud_Native_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
@@ -1099,7 +1099,7 @@ A medida que envíes tus Pull Requests (PRs) resolviendo los retos rotos de cada
 
 * ⛵ **Marinero — Bronce (10 XP base):** Te registraste en el Muro de la Tripulación en `ASISTENTES.md` (+10 XP adicionales por cada reto roto o bitácora validada).
 * 🧭 **Timonel — Plata (2+ Semanas Completadas al 100%):** Resolviste y validaste **todos** los ejercicios de los *Retos Rotos* de al menos 2 semanas (`5/5` en Semana 00, `4/4` en Semana 01, etc.).
-* ⚓ **Capitán K8s — Oro (6 Semanas Completadas al 100%):** Dominas la navegación del clúster, completaste todos los retos de las 6 semanas y el proyecto final.
+* ⚓ **Capitán K8s — Oro (7 Semanas Completadas al 100%):** Dominas la navegación del clúster, completaste todos los retos de las 7 semanas y el proyecto final.
 
 ### 🎓 Tu Portafolio Profesional KubeCafé, Bitácora de Navegación e Insignias Oficiales
 
@@ -1138,7 +1138,7 @@ Gracias al apoyo de nuestros aliados y patrocinadores, los tripulantes más dest
 
 ## 🎓 Después del Workshop: Tu Ruta CNCF (KCNA, CKAD y CKA)
 
-Completar estas 6 semanas te da una base práctica sólida sobre contenedores, arquitectura, despliegues, redes, almacenamiento, seguridad y Helm. Si quieres seguir creciendo y validar tu conocimiento oficialmente en la **Cloud Native Computing Foundation (CNCF)**, esta es la ruta recomendada:
+Completar estas 7 semanas te da una base práctica sólida sobre contenedores, arquitectura, despliegues, redes, almacenamiento, seguridad y Helm. Si quieres seguir creciendo y validar tu conocimiento oficialmente en la **Cloud Native Computing Foundation (CNCF)**, esta es la ruta recomendada:
 
 | Paso | Certificación / Meta | Cómo se conecta con este Workshop |
 | :---: | :--- | :--- |
