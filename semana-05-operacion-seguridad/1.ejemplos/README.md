@@ -98,7 +98,18 @@ kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 >       Reason:       OOMKilled
 >       Exit Code:    137
 > ```
-> *(Opcional si tienes `metrics-server`: `kubectl top pod -l app=oom-demo`).*
+>
+> ⚠️ **¿Te salió `error: Metrics API not available` al usar `kubectl top`?**  
+> Kind no incluye `metrics-server` por defecto. Tienes dos opciones:
+> - **Opción A — Instalar `metrics-server` en Kind (requiere `--kubelet-insecure-tls`):**
+>   ```bash
+>   kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+>   kubectl patch deployment metrics-server -n kube-system --type='json' \
+>     -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+>   kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
+>   kubectl top pod -l app=oom-demo
+>   ```
+> - **Opción B — Verificar sin `metrics-server`:** usa `kubectl describe pod -l app=oom-demo` (sección `Last State`) y `kubectl get events --sort-by='.lastTimestamp' | grep -i oom`.
 
 ---
 
