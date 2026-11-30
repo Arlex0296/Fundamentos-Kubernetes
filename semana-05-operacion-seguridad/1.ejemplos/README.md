@@ -53,7 +53,31 @@ kubectl get endpoints cafetera-probes-svc
 ```
 > 💡 **Respuesta esperada:**
 > - El Pod pasa a **`0/1 Running`** (con **`RESTARTS: 0`**, no se reinició).
-> - En `kubectl get endpoints cafetera-probes-svc`, la IP **desaparece** (`<none>`) para que no le llegue tráfico hasta volver a estar sano (`kubectl exec deployment/cafetera-probes -- touch /tmp/ready`).
+> - En `kubectl get endpoints cafetera-probes-svc`, la IP **desaparece** (`<none>`) para que no le llegue tráfico.
+> - ⚠️ **¿Por qué se quedó sin servicio?** Porque el Deployment tiene `replicas: 1` y `readinessProbe` **no reinicia** el Pod (en producción debes tener `replicas >= 2` para que otro Pod siga respondiendo mientras uno no está `Ready`).
+>
+> **Para recuperarlo manualmente** vuelve a crear el archivo:
+> ```bash
+> kubectl exec deployment/cafetera-probes -- touch /tmp/ready
+> kubectl get pods -l app=cafetera-probes
+> ```
+
+### Paso 3: Simula un fallo de `Liveness` (auto-reparación con reinicio)
+A diferencia de `Readiness`, si la app deja de responder correctamente en HTTP (`/`), **`livenessProbe` reinicia el contenedor automáticamente** después de `failureThreshold: 3` intentos (`~15s`):
+
+```bash
+# 1. Hacemos que Nginx devuelva HTTP 404/403 en "/" mientras sigue corriendo
+kubectl exec deployment/cafetera-probes -- rm -f /usr/share/nginx/html/index.html
+
+# 2. Espera ~20 segundos y observa cómo Kubernetes lo reinicia (RESTARTS: 1)
+sleep 20
+kubectl get pods -l app=cafetera-probes
+kubectl describe pod -l app=cafetera-probes | tail -n 10
+kubectl get endpoints cafetera-probes-svc
+```
+> 💡 **Respuesta esperada:**
+> - Verás el evento `Unhealthy: Liveness probe failed: HTTP probe failed with statuscode: 404` y `Killing container web`.
+> - El Pod se reinicia solo (`RESTARTS: 1`), recupera `/usr/share/nginx/html/index.html` y `/tmp/ready`, y vuelve a **`1/1 Running`** con su IP restaurada en `cafetera-probes-svc`.
 
 ---
 
