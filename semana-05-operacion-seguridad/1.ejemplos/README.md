@@ -1,7 +1,7 @@
 # 🧪 Ejemplos Prácticos de la Semana 05: Operación, Límites y Seguridad
 
 ¡Bienvenido a los laboratorios de la **Semana 05**!  
-Esta guía está pensada paso a paso para principiantes, explicando **qué hace cada comando** y **qué respuesta debes esperar en tu terminal**.
+Esta guía está pensada paso a paso para principiantes, explicando **qué es cada campo de los manifiestos YAML**, **qué hace cada comando** y **qué respuesta debes esperar en tu terminal**.
 
 Todos los comandos se ejecutan desde la raíz del repositorio (`Fundamentos-Kubernetes`):
 
@@ -29,24 +29,34 @@ git pull origin main
 
 ## 🌡️ Lab 1: Sondas de Salud (`Startup`, `Readiness` y `Liveness`)
 
-### 💡 ¿Qué aprenderás?
-- **`startupProbe`:** espera a que la aplicación termine de arrancar antes de activar las otras sondas.
-- **`readinessProbe`:** indica si el Pod está listo para recibir tráfico; si falla, **lo saca del `EndpointSlice`** del `Service` sin reiniciarlo *(nota: `EndpointSlice` de `discovery.k8s.io/v1` reemplaza al antiguo `Endpoints`, deprecado desde Kubernetes v1.33+)*.
-- **`livenessProbe`:** detecta si el proceso se quedó colgado; si falla, **reinicia el contenedor**.
+### 🧩 ¿Qué es cada ítem en `01-probes-salud-startup-liveness-readiness.yaml`?
+- **`startupProbe` (`exec: cat /tmp/ready`):** protege aplicaciones lentas al arrancar. Mientras no pase, Kubernetes **no ejecuta** ni `readinessProbe` ni `livenessProbe`. Aquí intenta hasta `failureThreshold: 10` veces cada `periodSeconds: 2` (`20s` máximo).
+- **`readinessProbe` (`exec: cat /tmp/ready`):** decide si el Pod puede recibir tráfico del `Service`. Si falla `2` veces seguidas (`periodSeconds: 4`), Kubernetes **quita su IP del `EndpointSlice`** sin reiniciar el contenedor *(nota: `EndpointSlice` de `discovery.k8s.io/v1` reemplaza al antiguo `Endpoints`, deprecado desde Kubernetes v1.33+)*.
+- **`livenessProbe` (`httpGet / :80`):** vigila si el proceso sigue sano por HTTP. Si falla `3` veces seguidas (`periodSeconds: 5`), Kubernetes **mata y reinicia** el contenedor.
+- **`cafetera-probes-svc` (`ClusterIP`):** el `Service` que balancea tráfico hacia los Pods con etiqueta `app=cafetera-probes` que estén en estado `Ready`.
 
 ### Paso 1: Despliega la cafetera con sondas y verifica `EndpointSlice`
 ```bash
+# 1. Crea el Deployment y el Service
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml
+
+# 2. Espera a que startupProbe y readinessProbe marquen el Pod como Ready (1/1)
 kubectl wait --for=condition=ready pod -l app=cafetera-probes --timeout=90s
+
+# 3. Inspecciona la configuración de las tres sondas en el Pod
 kubectl describe pod -l app=cafetera-probes | grep -E "Startup|Liveness|Readiness"
+
+# 4. Verifica que la IP del Pod aparezca registrada en el EndpointSlice del Service
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
 ```
 > 💡 **Respuesta esperada:** verás las tres sondas configuradas y el `EndpointSlice` de `cafetera-probes-svc` mostrará la IP del Pod en `ENDPOINTS`.
 
 ### Paso 2: Simula un fallo de `Readiness` (sin reiniciar el Pod)
 ```bash
-# Borramos /tmp/ready dentro del contenedor -> falla readinessProbe
+# 1. Borramos /tmp/ready dentro del contenedor -> falla readinessProbe
 kubectl exec deployment/cafetera-probes -- rm -f /tmp/ready
+
+# 2. Esperamos ~8 segundos (periodSeconds: 4 × failureThreshold: 2)
 sleep 8
 kubectl get pods -l app=cafetera-probes
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
@@ -83,13 +93,23 @@ kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
 
 ## ⚡ Lab 2: `requests`, `limits` y Simulación de `OOMKilled` (`Exit Code 137`)
 
-### 💡 ¿Qué aprenderás?
-Cuando un contenedor intenta consumir más memoria RAM de la permitida en `resources.limits.memory`, el kernel de Linux lo detiene inmediatamente con **`OOMKilled` (`Out Of Memory`)** y código de salida **`137`**.
+### 🧩 ¿Qué es cada ítem en `02-recursos-limits-oomkilled.yaml`?
+- **`resources.requests` (`cpu: "50m"`, `memory: "16Mi"`):** cantidad **mínima garantizada** que el *Scheduler* reserva en el nodo para poder agendar el Pod (`50m` = 5% de 1 vCPU).
+- **`resources.limits` (`cpu: "200m"`, `memory: "32Mi"`):** **techo máximo** permitido. Si supera CPU, el kernel lo frena (*CPU throttling*); si supera la memoria RAM (`32Mi`), el kernel Linux lo mata inmediatamente.
+- **Script `stress-mem`:** agrega bloques de `5 MiB` por segundo en memoria hasta rebasar `32Mi`, provocando **`OOMKilled`** (`Exit Code 137` = señal `SIGKILL` `128 + 9`).
 
+### Paso 1: Despliega el Pod y observa la muerte por memoria
 ```bash
+# 1. Aplica el Deployment oom-demo
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml
+
+# 2. Observa en vivo cómo pasa de Running -> OOMKilled -> CrashLoopBackOff
 kubectl get pods -l app=oom-demo -w
-# Presiona Ctrl+C tras ver el estado OOMKilled / CrashLoopBackOff y revisa el detalle:
+```
+*(Presiona `Ctrl+C` cuando veas `OOMKilled` / `CrashLoopBackOff`).*
+
+### Paso 2: Inspecciona el motivo exacto y código de salida
+```bash
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 ```
 > 💡 **Respuesta esperada:**
@@ -115,52 +135,92 @@ kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 
 ## 🏢 Lab 3: `Namespace`, `ResourceQuota` y `LimitRange`
 
-### 💡 ¿Qué aprenderás?
-- **`ResourceQuota`:** tope total de CPU, memoria y cantidad de Pods permitidos dentro de un `Namespace`.
-- **`LimitRange`:** asigna `requests` y `limits` **por defecto** a cualquier Pod que entre al `Namespace` sin declararlos.
+### 🧩 ¿Qué es cada ítem en `03-namespace-resourcequota-limitrange.yaml`?
+- **`Namespace: kubecafe-sucursal`:** frontera lógica para aislar los recursos de una sucursal o equipo.
+- **`ResourceQuota: cuota-sucursal`:** presupuesto global del Namespace (`pods: "4"`, `requests.cpu: "500m"`, `requests.memory: "256Mi"`, `limits.cpu: "1"`, `limits.memory: "512Mi"`). Si un Pod nuevo hace que se supere la cuota, el API Server lo rechaza.
+- **`LimitRange: limites-defecto-sucursal`:** red de seguridad por contenedor. Si alguien crea un Pod sin `resources`, inyecta automáticamente **`defaultRequest`** (`50m` CPU / `64Mi` RAM) y **`default`** (`150m` CPU / `128Mi` RAM).
+- **`Pod: barista-con-limites`:** Pod intencionalmente creado **sin** sección `resources` para comprobar que el `LimitRange` los agrega solo.
 
+### Paso 1: Aplica el Namespace, las cuotas y el Pod
 ```bash
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml
+kubectl wait --for=condition=ready pod/barista-con-limites -n kubecafe-sucursal --timeout=60s
+```
+
+### Paso 2: Verifica la cuota acumulada y los límites inyectados
+```bash
+# 1. Lista el ResourceQuota y el LimitRange del namespace
 kubectl get quota,limitrange -n kubecafe-sucursal
+
+# 2. Revisa cuánto de la cuota global está usando el Pod actual
 kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
+
+# 3. Comprueba que barista-con-limites recibió Limits y Requests automáticamente
 kubectl describe pod barista-con-limites -n kubecafe-sucursal | grep -A 6 "Limits"
 ```
-> 💡 **Respuesta esperada:** aunque `barista-con-limites` no declaró `resources`, verás `Limits:` y `Requests:` inyectados automáticamente por el `LimitRange`, y el `ResourceQuota` reflejando el uso acumulado.
+> 💡 **Respuesta esperada:** aunque `barista-con-limites` no declaró `resources`, verás `Limits: cpu 150m, memory 128Mi` y `Requests: cpu 50m, memory 64Mi` inyectados por el `LimitRange`, y el `ResourceQuota` mostrando `pods: 1 / 4` y el consumo acumulado.
 
 ---
 
 ## 🛡️ Lab 4: Endurecimiento de Contenedor (`SecurityContext`)
 
-### 💡 ¿Qué aprenderás?
-Por buenas prácticas de seguridad, los contenedores nunca deben correr como `root` (`UID 0`) ni poder modificar binarios del sistema operativo.
+### 🧩 ¿Qué es cada ítem en `04-security-context-nonroot.yaml`?
+- **`runAsNonRoot: true` + `runAsUser: 10001` + `runAsGroup: 10001`:** obliga al contenedor a ejecutarse con un usuario sin privilegios (`UID 10001`), nunca como `root` (`UID 0`).
+- **`seccompProfile.type: RuntimeDefault`:** activa el filtro estándar de llamadas al sistema (*syscalls*) del runtime de contenedores para bloquear llamadas peligrosas al kernel.
+- **`allowPrivilegeEscalation: false`:** impide que un proceso hijo obtenga más privilegios que su proceso padre (por ejemplo, vía binarios `setuid`).
+- **`readOnlyRootFilesystem: true`:** monta todo el sistema de archivos raíz (`/`, `/etc`, `/usr`) en **solo lectura**, evitando que un atacante modifique binarios o escriba malware en disco.
+- **`capabilities.drop: ["ALL"]`:** elimina todas las *Linux Capabilities* extra del contenedor (principio de mínimo privilegio a nivel de kernel).
+- **`volumeMounts: /tmp` (`emptyDir: {}`):** como el rootfs es de solo lectura, le damos una carpeta temporal (`emptyDir`) únicamente en `/tmp` si la app necesita escribir archivos temporales.
 
+### Paso 1: Despliega el Pod endurecido y comprueba su usuario
 ```bash
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml
 kubectl wait --for=condition=ready pod/pod-endurecido --timeout=60s
 
-# 1. Comprobar que NO corre como root
+# Comprueba el UID/GID con el que corre el proceso
 kubectl exec pod-endurecido -- id
+```
 
-# 2. Comprobar que el sistema de archivos raíz es de solo lectura
+### Paso 2: Prueba el sistema de archivos de solo lectura vs `/tmp`
+```bash
+# 1. Intentar escribir en /etc falla por readOnlyRootFilesystem
 kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
+
+# 2. Escribir en /tmp sí funciona gracias al emptyDir montado allí
+kubectl exec pod-endurecido -- touch /tmp/ok.txt && kubectl exec pod-endurecido -- ls -l /tmp/ok.txt
 ```
 > 💡 **Respuesta esperada:**
-> - `id` devuelve **`uid=10001 gid=10001`** (usuario no-root).
+> - `id` devuelve **`uid=10001 gid=10001`** (no-root).
 > - `touch /etc/prueba.txt` falla con **`Read-only file system`**.
+> - `touch /tmp/ok.txt` funciona porque `/tmp` tiene un volumen `emptyDir` escribible.
 
 ---
 
 ## 🪪 Lab 5: Control de Acceso `RBAC` (`ServiceAccount` + `Role` + `RoleBinding`)
 
-### 💡 ¿Qué aprenderás?
-Con **RBAC** aplicamos el principio de mínimo privilegio: creamos un carnet (`ServiceAccount`), definimos permisos de solo lectura (`Role`) y los conectamos (`RoleBinding`).
+### 🧩 ¿Qué es cada ítem en `05-rbac-serviceaccount-role.yaml`?
+- **`ServiceAccount: barista-readonly`:** la identidad (carnet) dentro del namespace `default` que usará un Pod o aplicación para hablar con el API Server.
+- **`Role: lector-pods-role`:** define **qué se puede hacer** dentro del namespace `default`:
+  - `apiGroups: [""]` (grupo *core* de Kubernetes).
+  - `resources: ["pods"]` (solo sobre Pods, no Secrets ni Deployments).
+  - `verbs: ["get", "list", "watch"]` (únicamente lectura, sin `create` ni `delete`).
+- **`RoleBinding: asignar-lector-pods`:** el puente que conecta el `subject` (`ServiceAccount: barista-readonly`) con el `roleRef` (`Role: lector-pods-role`). Sin un `RoleBinding`, el `Role` no aplica a nadie.
 
+### Paso 1: Crea la identidad, el rol y su vinculación
 ```bash
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml
+kubectl get serviceaccount,role,rolebinding | grep -E "barista|lector"
+```
 
-# Verificar permisos directamente con kubectl auth can-i:
+### Paso 2: Simula permisos con `kubectl auth can-i`
+```bash
+# 1. ¿Puede listar/leer Pods en default? -> SÍ
 kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
+
+# 2. ¿Puede borrar Pods? -> NO
 kubectl auth can-i delete pods --as=system:serviceaccount:default:barista-readonly
+
+# 3. ¿Puede leer Secrets? -> NO
 kubectl auth can-i get secrets --as=system:serviceaccount:default:barista-readonly
 ```
 > 💡 **Respuesta esperada:**
@@ -172,20 +232,31 @@ kubectl auth can-i get secrets --as=system:serviceaccount:default:barista-readon
 
 ## 🧱 Lab 6: Aislamiento de Red con `NetworkPolicy`
 
-### 💡 ¿Qué aprenderás?
-Por defecto en Kubernetes, todos los Pods pueden hablar con todos. Con una **`NetworkPolicy`** cerramos la puerta para que solo Pods con la etiqueta `rol=backend` puedan conectarse a `bd-secreta`.
+### 🧩 ¿Qué es cada ítem en `06-networkpolicy-aislamiento.yaml`?
+- **`Pod: bd-secreta` (`label: app=bd-secreta`) + `Service: bd-secreta-svc`:** simula una base de datos/servicio interno escuchando en el puerto `80`.
+- **`NetworkPolicy: solo-backend-a-bd`:** el firewall L3/L4 aplicado por el CNI (Cilium/Calico):
+  - `podSelector: app=bd-secreta`: protege **solo** al Pod `bd-secreta`.
+  - `policyTypes: ["Ingress"]`: controla el tráfico **entrante** hacia ese Pod (lo que no coincida con las reglas `ingress`, se bloquea).
+  - `from.podSelector: rol=backend` en `TCP port 80`: únicamente permite conexiones entrantes desde Pods que tengan la etiqueta `rol=backend`.
+- **`Pod: app-autorizada` (`label: rol=backend`):** cliente legítimo autorizado por la política.
+- **`Pod: app-intrusa` (`label: rol=externo`):** cliente sin la etiqueta requerida; debe quedar bloqueado.
 
+### Paso 1: Despliega la base de datos, la política y ambos clientes
 ```bash
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml
 kubectl wait --for=condition=ready pod/bd-secreta pod/app-autorizada pod/app-intrusa --timeout=60s
+kubectl get networkpolicy solo-backend-a-bd
+```
 
-# 1. Desde app-autorizada (label rol=backend) -> CONECTA:
+### Paso 2: Comprueba tráfico permitido vs. bloqueado
+```bash
+# 1. Desde app-autorizada (label rol=backend) -> CONECTA (HTTP 200 de Nginx):
 kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc
 
-# 2. Desde app-intrusa (sin label rol=backend) -> BLOQUEADA (timeout):
+# 2. Desde app-intrusa (label rol=externo) -> BLOQUEADA (timeout):
 kubectl exec app-intrusa -- wget -qO- --timeout=2 http://bd-secreta-svc || echo "Bloqueada por NetworkPolicy"
 ```
-> 💡 **Respuesta esperada:** `app-autorizada` recibe la respuesta HTTP del servicio, mientras `app-intrusa` expira por timeout e imprime **`Bloqueada por NetworkPolicy`**. *(Nota: requiere un CNI que soporte NetworkPolicy, como Cilium o Calico).*
+> 💡 **Respuesta esperada:** `app-autorizada` recibe el HTML de bienvenida de Nginx, mientras `app-intrusa` expira por timeout e imprime **`Bloqueada por NetworkPolicy`**. *(Nota: requiere un CNI que soporte NetworkPolicy, como Cilium o Calico).*
 
 ---
 
