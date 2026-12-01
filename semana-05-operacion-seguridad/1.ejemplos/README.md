@@ -27,6 +27,44 @@ git pull origin main
 
 ---
 
+## 📊 Preparación (Antes de los Ejercicios): ¿Cómo ver las métricas? — ¿Cuál escoger?
+
+En el **Lab 2** veremos cómo un contenedor consume memoria hasta morir por `OOMKilled`. Antes de empezar, elige **una** de estas 3 opciones según los recursos de tu equipo:
+
+| Opción | Qué instala | ¿Guarda historial tras `OOMKilled`? | ¿Cuál escoger? |
+| :--- | :--- | :---: | :--- |
+| **A · Logs `cgroup` + Headlamp** | **Nada** *(0 RAM extra)* | En logs en vivo | Si tu clúster tiene poca RAM o quieres ir directo sin instalar nada. |
+| **B · `metrics-server`** | Solo API de `kubectl top` | **No** *(solo estado vivo cada 15–60s)* | Si solo quieres habilitar `kubectl top pods` y gráficas básicas en Headlamp. |
+| **C · Prometheus + Grafana (NodePort)** | Stack completo en `monitoring` | **Sí** *(curva completa en Grafana)* | **Recomendado si quieres ver la gráfica real** antes/después del `OOMKilled` *(conecta con el Lab 09 de `Blindando-Kubernetes`)*. |
+
+### Paso a paso para dejar lista la Opción C (Prometheus + Grafana por NodePort `30300`)
+```bash
+# Paso 1: Agregar el repositorio oficial de Prometheus
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+
+# Paso 2: Instalar Prometheus + Grafana expuesto por NodePort (sin Alertmanager para ahorrar RAM)
+helm upgrade --install kube-prometheus prometheus-community/kube-prometheus-stack \
+  --namespace monitoring --create-namespace \
+  --set grafana.adminPassword=prom-operator \
+  --set grafana.service.type=NodePort \
+  --set grafana.service.nodePort=30300 \
+  --set alertmanager.enabled=false
+
+# Paso 3: Esperar a que Grafana esté listo y obtener la URL de acceso
+kubectl wait --for=condition=Available deployment/kube-prometheus-grafana -n monitoring --timeout=5m
+export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+echo "📊 Grafana: http://$NODE_IP:30300  (usuario: admin | pass: prom-operator)"
+```
+> 💡 **¿Usas Kind en macOS/Windows?** Si `$NODE_IP` (`172.18.0.x`) no abre directo en tu navegador, usa: `kubectl port-forward -n monitoring svc/kube-prometheus-grafana 3000:80` y entra a `http://localhost:3000`.
+>
+> 📈 **Dónde ver tus Pods en Grafana:** abre **Dashboards ➔ Kubernetes / Compute Resources / Pod** (filtra por `default` / `oom-demo`), o en **Explore ➔ Prometheus** usa:
+> ```promql
+> container_memory_working_set_bytes{pod=~"oom-demo.*", container="stress-mem"} / 1024 / 1024
+> ```
+
+---
+
 ## 🌡️ Lab 1: Sondas de Salud (`Startup`, `Readiness` y `Liveness`)
 
 ### 🧩 ¿Qué es cada ítem en `01-probes-salud-startup-liveness-readiness.yaml`?
@@ -105,19 +143,19 @@ kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=c
 ### 🧩 ¿Qué es cada ítem en `02-recursos-limits-oomkilled.yaml`?
 - **`resources.requests` (`cpu: "50m"`, `memory: "16Mi"`):** cantidad **mínima garantizada** que el *Scheduler* reserva en el nodo para poder agendar el Pod (`50m` = 5% de 1 vCPU).
 - **`resources.limits` (`cpu: "200m"`, `memory: "32Mi"`):** **techo máximo** permitido. Si supera CPU, el kernel lo frena (*CPU throttling*); si supera la memoria RAM (`32Mi`), el kernel Linux lo mata inmediatamente.
-- **Script `stress-mem`:** agrega bloques de `5 MiB` por segundo en memoria hasta rebasar `32Mi`, provocando **`OOMKilled`** (`Exit Code 137` = señal `SIGKILL` `128 + 9`).
+- **Script `stress-mem`:** lee el consumo real de RAM desde el `cgroup` del contenedor (`/sys/fs/cgroup/memory.current`) e imprime la subida cada `3s` (`+2 MiB`) hasta rebasar `32Mi`, provocando **`OOMKilled`** (`Exit Code 137` = señal `SIGKILL` `128 + 9`).
 
-### Paso 1: Despliega el Pod y observa la muerte por memoria
+### Paso 1: Despliega el Pod y mira subir la RAM real en vivo (sin `metrics-server`)
 ```bash
 # 1. Aplica el Deployment oom-demo
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml
 
-# 2. Observa en vivo cómo pasa de Running -> OOMKilled -> CrashLoopBackOff
-kubectl get pods -l app=oom-demo -w
+# 2. En esta terminal sigue los logs en vivo (también visibles en Headlamp -> Pod -> Logs)
+kubectl logs -f deployment/oom-demo
 ```
-*(Presiona `Ctrl+C` cuando veas `OOMKilled` / `CrashLoopBackOff`).*
+*(En otra terminal puedes observar el estado del Pod con `kubectl get pods -l app=oom-demo -w` y presionar `Ctrl+C` al ver `OOMKilled` / `CrashLoopBackOff`).*
 
-### Paso 2: Inspecciona el motivo exacto y código de salida
+### Paso 2: Inspecciona el motivo exacto y opciones de métricas
 ```bash
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 ```
@@ -128,17 +166,9 @@ kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 >       Exit Code:    137
 > ```
 >
-> ⚠️ **¿Te salió `error: Metrics API not available` al usar `kubectl top`?**  
-> Kind no incluye `metrics-server` por defecto. Tienes dos opciones:
-> - **Opción A — Instalar `metrics-server` en Kind (requiere `--kubelet-insecure-tls`):**
->   ```bash
->   kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
->   kubectl patch deployment metrics-server -n kube-system --type='json' \
->     -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
->   kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
->   kubectl top pod -l app=oom-demo
->   ```
-> - **Opción B — Verificar sin `metrics-server`:** usa `kubectl describe pod -l app=oom-demo` (sección `Last State`) y `kubectl get events --sort-by='.lastTimestamp' | grep -i oom`.
+> 📊 **¿Cómo monitorear la RAM histórica en producción?**  
+> `kubectl top` (y las gráficas en vivo de **Headlamp**) dependen de `metrics-server`, que muestrea cada 15–60s y **no guarda historial** cuando un Pod muere rápido por `OOMKilled`.  
+> Para conservar la gráfica exacta de `container_memory_working_set_bytes` antes y después de un `OOMKilled`, conecta tu clúster con **Prometheus + Grafana** siguiendo el [**Lab 09 de Blindando-Kubernetes**](https://github.com/edwinbermudez91/blindando-kubernetes/tree/main/09-monitoring-prometheus-grafana).
 
 ---
 
