@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: kubecafe-project
+  namespace: argocd
+spec:
+  description: Proyecto GitOps para KubeCafé Express (Cloud Native Medellín)
+  sourceRepos:
+    - "https://github.com/*/Fundamentos-Kubernetes*"
+  destinations:
+    - namespace: "kubecafe-express"
+      server: "https://kubernetes.default.svc"
+    - namespace: "argocd"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

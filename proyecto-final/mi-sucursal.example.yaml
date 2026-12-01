@@ -1,0 +1,23 @@
+# ☕ Plantilla base de configuración para tu sucursal KubeCafé Express
+# (Normalmente se genera automáticamente con ./proyecto-final/scripts/preparar-mi-sucursal.sh TU-USUARIO)
+participant:
+  ownerGithub: "TU-USUARIO"
+  ownerName: "Tu Nombre Completo"
+  ownerRole: "Cloud Native Engineer"
+  ownerRank: "🧭 Timonel"
+  ownerXp: 240
+  ownerMotivation: "Dominar Kubernetes, seguridad y GitOps con proyectos reales."
+  completedWeeks: "semana-00,semana-01,semana-02,semana-03,semana-04,semana-05,semana-06"
+  cafeName: "KubeCafé by TU-USUARIO"
+  city: "Medellín"
+  signatureDrink: "Tinto Especial"
+
+barista:
+  replicaCount: 1
+
+networkPolicy:
+  enabled: true
+
+pdb:
+  enabled: true
+  minAvailable: 1

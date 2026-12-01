@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubecafe-barista
+  labels:
+    app: kubecafe-barista
+    release: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.barista.replicaCount }}
+  selector:
+    matchLabels:
+      app: kubecafe-barista
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: kubecafe-barista
+        release: {{ .Release.Name }}
+    spec:
+      serviceAccountName: kubecafe-app-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: barista
+          image: "{{ .Values.barista.image.repository }}:{{ .Values.barista.image.tag }}"
+          imagePullPolicy: {{ .Values.barista.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+            - secretRef:
+                name: {{ .Release.Name }}-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.barista.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

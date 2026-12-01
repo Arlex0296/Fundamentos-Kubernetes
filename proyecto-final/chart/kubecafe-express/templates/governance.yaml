@@ -1,0 +1,27 @@
+{{- if .Values.governance.enabled }}
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: {{ .Release.Name }}-quota
+spec:
+  hard:
+    pods: {{ .Values.governance.quota.pods | quote }}
+    requests.cpu: {{ .Values.governance.quota.requestsCpu | quote }}
+    requests.memory: {{ .Values.governance.quota.requestsMemory | quote }}
+    limits.cpu: {{ .Values.governance.quota.limitsCpu | quote }}
+    limits.memory: {{ .Values.governance.quota.limitsMemory | quote }}
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: {{ .Release.Name }}-limitrange
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 25m
+        memory: 32Mi
+      default:
+        cpu: 200m
+        memory: 128Mi
+{{- end }}

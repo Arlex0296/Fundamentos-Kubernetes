@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mi-kubecafe
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: kubecafe-project
+  sources:
+    - repoURL: https://github.com/TU-USUARIO/Fundamentos-Kubernetes.git
+      targetRevision: main
+      path: proyecto-final/chart/kubecafe-express
+      helm:
+        releaseName: kubecafe
+        valueFiles:
+          - $values/aportes-comunidad/soluciones-retos/TU-USUARIO/proyecto-final/mi-sucursal.yaml
+    - repoURL: https://github.com/TU-USUARIO/Fundamentos-Kubernetes.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kubecafe-express
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
