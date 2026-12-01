@@ -316,13 +316,13 @@
 
 <div align="center">
 
-[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Semana_04_(Configuración_y_Almacenamiento)-8B5CF6?style=for-the-badge)](./semana-04-configuracion-almacenamiento)
+[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Semana_05_(Salud,_Límites_y_Seguridad)-0EA5E9?style=for-the-badge)](./semana-05-operacion-seguridad)
 [![XP Desbloqueable Hoy](https://img.shields.io/badge/⚡_XP_Disponible_Hoy-320_XP_Retos_+_70_XP_Bitácoras-f59e0b?style=for-the-badge)](./ASISTENTES.md)
 [![Abrir Simulador KubeCafé](https://img.shields.io/badge/🎮_Probar_en_Vivo-Simulador_KubeCafé-326CE5?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 [![Panel Interactivo 360](https://img.shields.io/badge/☕_Panel_360°-Las_7_Semanas_Interactivas-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
 
 **Progreso de la Travesía Cloud Native (7 de 7 módulos activos):**  
-`🟢 Semana 00` ━━━▶ `🟢 Semana 01` ━━━▶ `🟢 Semana 02` ━━━▶ `🟢 Semana 03` ━━━▶ `🟢 Semana 04` ━━━▶ `🟢 Semana 05` ━━━▶ `🟢 Semana 06`
+`✅ Semana 00` ━━━▶ `✅ Semana 01` ━━━▶ `✅ Semana 02` ━━━▶ `✅ Semana 03` ━━━▶ `✅ Semana 04` ━━━▶ `🔥 Semana 05` ━━━▶ `🟢 Semana 06`
 
 </div>
 
@@ -331,16 +331,16 @@ Así evolucionaremos paso a paso desde el **grano de café crudo** empaquetado c
 ```mermaid
 flowchart LR
     subgraph F1["01 • CONTENEDORES"]
-        S0["🐳 SEMANA 00 · DISPONIBLE\nFundamentos de Docker\n☕ Grano a Taza · +50 XP"]
+        S0["🐳 SEMANA 00 · COMPLETADA\nFundamentos de Docker\n☕ Grano a Taza · +50 XP"]
     end
 
     subgraph F2["02 • NÚCLEO KUBERNETES"]
-        S1["🌱 SEMANA 01 · DISPONIBLE\nArquitectura y Pods\n☕ Mesas y Gerencia · +40 XP"]
-        S2["🔄 SEMANA 02 · DISPONIBLE\nDeployments y Réplicas\n☕ Supervisor y Rollouts · +40 XP"]
+        S1["🌱 SEMANA 01 · COMPLETADA\nArquitectura y Pods\n☕ Mesas y Gerencia · +40 XP"]
+        S2["🔄 SEMANA 02 · COMPLETADA\nDeployments y Réplicas\n☕ Supervisor y Rollouts · +40 XP"]
     end
 
     subgraph F3["03 • RED Y PERSISTENCIA"]
-        S3["🌐 SEMANA 03 · DISPONIBLE\nServices y Gateway API\n☕ Mesero y Recepción · +40 XP"]
+        S3["🌐 SEMANA 03 · COMPLETADA\nServices y Gateway API\n☕ Mesero y Recepción · +40 XP"]
         S4["💾 SEMANA 04 · COMPLETADA\nConfigMaps, Secrets y PV\n☕ Especias y Bodega · +50 XP"]
     end
 
@@ -362,6 +362,7 @@ flowchart LR
     click S3 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway" "Ir a Semana 03: Services y Gateway API"
     click S4 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento" "Ir a Semana 04: Configuración y Almacenamiento"
     click S5 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad" "Ir a Semana 05: Operación y Seguridad"
+    click S6 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm" "Ir a Semana 06: Empaquetado con Helm"
 
     classDef done fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5;
     classDef active fill:#1E3A8A,stroke:#00F0FF,stroke-width:3px,color:#FFFFFF;
@@ -474,7 +475,7 @@ flowchart LR
 * 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 </details>
 
-<details>
+<details open>
 <summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🔥 En curso — Gana +40 XP)</b></summary>
 <br>
 
