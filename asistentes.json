@@ -577,5 +577,15 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "Quiero aprender Kubernetes para orquestar contenedores y garantizar despliegues escalables y estables en producción."
+  },
+  {
+    "github": "cartapas",
+    "nombre": "Carlos Tapasco",
+    "rol": "SRE",
+    "linkedin": "https://www.linkedin.com/in/carlos-tapasco/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Fortalecer conceptos básicos de Kubernetes y mejorar habilidades a través de ejercicios prácticos."
   }
 ]
