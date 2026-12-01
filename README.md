@@ -183,7 +183,7 @@
         <a href="./semana-05-operacion-seguridad"><code>semana-05-operacion-seguridad/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-Disponible-F59E0B?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad Disponible"/></a><br/>
+        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-En_Curso-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad En Curso"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -341,11 +341,11 @@ flowchart LR
 
     subgraph F3["03 • RED Y PERSISTENCIA"]
         S3["🌐 SEMANA 03 · DISPONIBLE\nServices y Gateway API\n☕ Mesero y Recepción · +40 XP"]
-        S4["💾 SEMANA 04 · EN CURSO\nConfigMaps, Secrets y PV\n☕ Especias y Bodega · +50 XP"]
+        S4["💾 SEMANA 04 · COMPLETADA\nConfigMaps, Secrets y PV\n☕ Especias y Bodega · +50 XP"]
     end
 
     subgraph F4["04 • PRODUCCIÓN Y HELM"]
-        S5["🛡️ SEMANA 05 · DISPONIBLE\nProbes, Recursos y RBAC\n☕ Termómetro y Carnets · +40 XP"]
+        S5["🛡️ SEMANA 05 · EN CURSO\nProbes, Recursos y RBAC\n☕ Termómetro y Carnets · +40 XP"]
         S6["⚓ SEMANA 06 · DISPONIBLE\nEmpaquetado con Helm\n☕ Kit de Franquicia · +60 XP"]
     end
 
@@ -353,7 +353,7 @@ flowchart LR
     S0 ==> S2
     S1 ==> S3
     S2 ==> S4
-    S3 -.-> S5
+    S3 ==> S5
     S4 -.-> S6
 
     click S0 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker" "Ir a Semana 00: Fundamentos de Docker"
@@ -361,21 +361,21 @@ flowchart LR
     click S2 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments" "Ir a Semana 02: Deployments y Réplicas"
     click S3 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway" "Ir a Semana 03: Services y Gateway API"
     click S4 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento" "Ir a Semana 04: Configuración y Almacenamiento"
+    click S5 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad" "Ir a Semana 05: Operación y Seguridad"
 
     classDef done fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5;
     classDef active fill:#1E3A8A,stroke:#00F0FF,stroke-width:3px,color:#FFFFFF;
     classDef next fill:#0F172A,stroke:#475569,stroke-width:1.5px,stroke-dasharray: 4 4,color:#CBD5E1;
     classDef final fill:#3B0764,stroke:#C084FC,stroke-width:2px,stroke-dasharray: 4 4,color:#F3E8FF;
 
-    class S0,S1,S2,S3 done;
-    class S4 active;
-    class S5 next;
+    class S0,S1,S2,S3,S4 done;
+    class S5 active;
     class S6 final;
 
     style F1 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
     style F2 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
-    style F3 fill:#0B1120,stroke:#00F0FF,stroke-width:2px,color:#00F0FF
-    style F4 fill:#0B1120,stroke:#A855F7,stroke-width:1.5px,stroke-dasharray: 5 5,color:#C084FC
+    style F3 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
+    style F4 fill:#0B1120,stroke:#00F0FF,stroke-width:2px,color:#00F0FF
 ```
 
 ---
@@ -475,7 +475,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🟢 Disponible — Gana +40 XP)</b></summary>
+<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🔥 En curso — Gana +40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Instalamos **termómetros de salud (`Startup/Readiness/Liveness Probes`)**, topes de agua y electricidad (`Limits` y `ResourceQuotas`), baristas sin privilegios (`SecurityContext`), carnets de permisos (`RBAC`) y aislamiento de red (`NetworkPolicies`).
