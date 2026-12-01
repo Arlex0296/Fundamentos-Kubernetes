@@ -53,6 +53,12 @@ kubectl describe pod -l app=cafetera-probes | grep -E "Startup|Liveness|Readines
 ```
 > 💡 **Respuesta esperada:** la IP de `kubectl get pods -o wide` coincide con la que aparece en `ENDPOINTS` y en `Addresses:` del `EndpointSlice`, con **`Conditions: Ready: true, Serving: true`**.
 
+> 🔄 **(Recomendado) Abre otra terminal y deja tráfico `curl` continuo** para ver en vivo cuándo el `Service` deja de responder y cuándo se recupera en los Pasos 2 y 3:
+> ```bash
+> kubectl run cliente-curl --rm -i --tty --restart=Never --image=curlimages/curl -- \
+>   sh -c 'while true; do curl -s -o /dev/null -w "HTTP %{http_code}\n" --max-time 2 http://cafetera-probes-svc || echo "SIN SERVICIO (sin endpoints Ready)"; sleep 1; done'
+> ```
+
 ### Paso 2: Simula un fallo de `Readiness` (sin reiniciar el Pod)
 ```bash
 # 1. Borramos /tmp/ready dentro del contenedor -> falla readinessProbe
