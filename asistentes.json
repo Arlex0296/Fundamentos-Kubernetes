@@ -587,5 +587,15 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "Fortalecer conceptos básicos de Kubernetes y mejorar habilidades a través de ejercicios prácticos."
+  },
+  {
+    "github": "BrayanLanda",
+    "nombre": "Brayan Landa",
+    "rol": "Desarrollador Software",
+    "linkedin": "https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "crecer en devops, me gusta k8s y docker y quiero aprender y profundizar en estas tecnologias"
   }
 ]
