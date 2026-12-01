@@ -12,7 +12,7 @@ spec:
       image: busybox:1.36
       command: ["sh", "-c", "ls -la /datos && sleep 3600"]
       volumeMounts:
-        - name: datos-kubecafe
+        - name: volumen-bodega
           mountPath: /datos
   volumes:
     - name: volumen-bodega

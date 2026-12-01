@@ -28,5 +28,5 @@ spec:
       configMap:
         name: menu-html-reto-05
         items:
-          - key: menu.html
+          - key: pagina.html
             path: index.html
