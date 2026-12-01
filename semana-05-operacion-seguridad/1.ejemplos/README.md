@@ -43,13 +43,15 @@ kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startu
 # 2. Espera a que startupProbe y readinessProbe marquen el Pod como Ready (1/1)
 kubectl wait --for=condition=ready pod -l app=cafetera-probes --timeout=90s
 
-# 3. Inspecciona la configuración de las tres sondas en el Pod
-kubectl describe pod -l app=cafetera-probes | grep -E "Startup|Liveness|Readiness"
-
-# 4. Verifica que la IP del Pod aparezca registrada en el EndpointSlice del Service
+# 3. Compara la IP del Pod con la IP registrada en el EndpointSlice del Service
+kubectl get pods -l app=cafetera-probes -o wide
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
+
+# 4. Inspecciona la configuración de las tres sondas en el Pod
+kubectl describe pod -l app=cafetera-probes | grep -E "Startup|Liveness|Readiness"
 ```
-> 💡 **Respuesta esperada:** verás las tres sondas configuradas y el `EndpointSlice` de `cafetera-probes-svc` mostrará la IP del Pod en `ENDPOINTS`.
+> 💡 **Respuesta esperada:** la IP de `kubectl get pods -o wide` coincide con la que aparece en `ENDPOINTS` y en `Addresses:` del `EndpointSlice`, con **`Conditions: Ready: true, Serving: true`**.
 
 ### Paso 2: Simula un fallo de `Readiness` (sin reiniciar el Pod)
 ```bash
@@ -58,13 +60,14 @@ kubectl exec deployment/cafetera-probes -- rm -f /tmp/ready
 
 # 2. Esperamos ~8 segundos (periodSeconds: 4 × failureThreshold: 2)
 sleep 8
-kubectl get pods -l app=cafetera-probes
+kubectl get pods -l app=cafetera-probes -o wide
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
 ```
-> 💡 **Respuesta esperada:**
+> 💡 **Respuesta esperada y detalle clave de `EndpointSlice`:**
 > - El Pod pasa a **`0/1 Running`** (con **`RESTARTS: 0`**, no se reinició).
-> - En `kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc`, la IP **desaparece** (`<unset>`) para que no le llegue tráfico *(si ejecutas `kubectl describe` sobre ese `EndpointSlice`, verás `Ready: false`)*.
-> - ⚠️ **¿Por qué se quedó sin servicio?** Porque el Deployment tiene `replicas: 1` y `readinessProbe` **no reinicia** el Pod (en producción debes tener `replicas >= 2` para que otro Pod siga respondiendo mientras uno no está `Ready`).
+> - **¿Por qué sigue apareciendo la IP en `kubectl get endpointslices`?** A diferencia del antiguo `Endpoints` (donde la IP desaparecía), en **`EndpointSlice`** la IP del Pod **sigue listada** en `ENDPOINTS`, pero al ejecutar `kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc` verás **`Conditions: Ready: false, Serving: false`**. Con `Ready: false`, `kube-proxy`/CNI dejan de enviar tráfico a esa IP.
+> - ⚠️ **¿Por qué se quedó sin servicio?** Porque el Deployment tiene `replicas: 1` y `readinessProbe` **no reinicia** el Pod (en producción debes tener `replicas >= 2` para que otro Pod con `Ready: true` siga respondiendo).
 >
 > **Para recuperarlo manualmente** vuelve a crear el archivo:
 > ```bash
@@ -81,13 +84,13 @@ kubectl exec deployment/cafetera-probes -- rm -f /usr/share/nginx/html/index.htm
 
 # 2. Espera ~20 segundos y observa cómo Kubernetes lo reinicia (RESTARTS: 1)
 sleep 20
-kubectl get pods -l app=cafetera-probes
+kubectl get pods -l app=cafetera-probes -o wide
 kubectl describe pod -l app=cafetera-probes | tail -n 10
-kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
 ```
 > 💡 **Respuesta esperada:**
 > - Verás el evento `Unhealthy: Liveness probe failed: HTTP probe failed with statuscode: 404` y `Killing container web`.
-> - El Pod se reinicia solo (`RESTARTS: 1`), recupera `/usr/share/nginx/html/index.html` y `/tmp/ready`, y vuelve a **`1/1 Running`** con su IP restaurada en el `EndpointSlice` de `cafetera-probes-svc`.
+> - El Pod se reinicia solo (`RESTARTS: 1`), recupera `/usr/share/nginx/html/index.html` y `/tmp/ready`, y vuelve a **`1/1 Running`** con **`Ready: true`** en el `EndpointSlice` de `cafetera-probes-svc`.
 
 ---
 
