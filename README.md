@@ -486,7 +486,7 @@ flowchart LR
   3. [`03-namespace-resourcequota-limitrange.yaml`](./semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml) — Cuotas y límites por defecto por `Namespace`.
   4. [`04-security-context-nonroot.yaml`](./semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml) — Contenedor no-root y sistema de archivos `readOnly`.
   5. [`05-rbac-serviceaccount-role.yaml`](./semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml) — `ServiceAccount`, `Role`, `RoleBinding` y `kubectl auth can-i`.
-  6. [`06-networkpolicy-aislamiento.yaml`](./semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml) — Aislamiento Pod-a-Pod con `NetworkPolicy` y Cilium.
+  6. [`06-networkpolicy-aislamiento.yaml`](./semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml) — Aislamiento Pod-a-Pod con `NetworkPolicy` nativa de Kubernetes (`networking.k8s.io/v1`).
 * 💥 **Los 4 Retos Rotos ([`semana-05-operacion-seguridad/2.reto-roto`](./semana-05-operacion-seguridad/2.reto-roto)):**
   `01-liveness-probe-ruta-rota.yaml` • `02-pod-oomkilled-limite-bajo.yaml` • `03-security-context-root-bloqueado.yaml` • `04-rbac-permisos-insuficientes.yaml`
 * 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto)

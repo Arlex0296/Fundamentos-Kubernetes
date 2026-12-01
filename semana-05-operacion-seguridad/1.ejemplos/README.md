@@ -23,7 +23,7 @@ git pull origin main
 | [`03-namespace-resourcequota-limitrange.yaml`](./03-namespace-resourcequota-limitrange.yaml) | `Namespace`, `ResourceQuota` y `LimitRange` | Presupuesto total asignado a una sucursal de KubeCafé. |
 | [`04-security-context-nonroot.yaml`](./04-security-context-nonroot.yaml) | `SecurityContext` no-root y rootfs `readOnly` | Barista trabajando con equipo de protección y sin llaves maestras. |
 | [`05-rbac-serviceaccount-role.yaml`](./05-rbac-serviceaccount-role.yaml) | `ServiceAccount`, `Role` y `RoleBinding` | Carnet de empleado con permiso solo para consultar pedidos, no borrarlos. |
-| [`06-networkpolicy-aislamiento.yaml`](./06-networkpolicy-aislamiento.yaml) | `NetworkPolicy` (Pod-a-Pod con Cilium) | Puerta de acceso a la caja fuerte: solo entra el Backend autorizado. |
+| [`06-networkpolicy-aislamiento.yaml`](./06-networkpolicy-aislamiento.yaml) | `NetworkPolicy` nativa de Kubernetes (`Pod-a-Pod`) | Puerta de acceso a la caja fuerte: solo entra el Backend autorizado. |
 
 ---
 
@@ -234,7 +234,7 @@ kubectl auth can-i get secrets --as=system:serviceaccount:default:barista-readon
 
 ### 🧩 ¿Qué es cada ítem en `06-networkpolicy-aislamiento.yaml`?
 - **`Pod: bd-secreta` (`label: app=bd-secreta`) + `Service: bd-secreta-svc`:** simula una base de datos/servicio interno escuchando en el puerto `80`.
-- **`NetworkPolicy: solo-backend-a-bd`:** el firewall L3/L4 aplicado por el CNI (Cilium/Calico):
+- **`NetworkPolicy: solo-backend-a-bd` (`networking.k8s.io/v1`):** el firewall L3/L4 nativo de Kubernetes aplicado por el CNI del clúster:
   - `podSelector: app=bd-secreta`: protege **solo** al Pod `bd-secreta`.
   - `policyTypes: ["Ingress"]`: controla el tráfico **entrante** hacia ese Pod (lo que no coincida con las reglas `ingress`, se bloquea).
   - `from.podSelector: rol=backend` en `TCP port 80`: únicamente permite conexiones entrantes desde Pods que tengan la etiqueta `rol=backend`.
