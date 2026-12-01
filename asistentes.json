@@ -115,6 +115,16 @@
     "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
   },
   {
+    "github": "marnathali",
+    "nombre": "Nathali Anzola",
+    "rol": "Software Engineer",
+    "linkedin": "https://linkedin.com/in/maria-nathali-anzola",
+    "redes": [],
+    "rango": "🧭 Timonel",
+    "puntos": 180,
+    "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
+  },
+  {
     "github": "karolrojas68",
     "nombre": "Karol Rojas",
     "rol": "Tripulante de la Comunidad",
@@ -123,16 +133,6 @@
     "rango": "🧭 Timonel",
     "puntos": 170,
     "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
-  },
-  {
-    "github": "marnathali",
-    "nombre": "Nathali Anzola",
-    "rol": "Software Engineer",
-    "linkedin": "https://linkedin.com/in/maria-nathali-anzola",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 140,
-    "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
   },
   {
     "github": "devdavco",
