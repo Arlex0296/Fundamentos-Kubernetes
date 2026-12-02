@@ -166,6 +166,16 @@ kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 >       Exit Code:    137
 > ```
 >
+> ⚠️ **¿Te salió `error: Metrics API not available` al usar `kubectl top`?**  
+> Kind no incluye `metrics-server` por defecto. Para habilitar `kubectl top pod` y las gráficas básicas de Headlamp:
+> ```bash
+> kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+> kubectl patch deployment metrics-server -n kube-system --type='json' \
+>   -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+> kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
+> kubectl top pod -l app=oom-demo
+> ```
+>
 > 📊 **¿Cómo monitorear la RAM histórica en producción?**  
 > `kubectl top` (y las gráficas en vivo de **Headlamp**) dependen de `metrics-server`, que muestrea cada 15–60s y **no guarda historial** cuando un Pod muere rápido por `OOMKilled`.  
 > Para conservar la gráfica exacta de `container_memory_working_set_bytes` antes y después de un `OOMKilled`, conecta tu clúster con **Prometheus + Grafana** siguiendo el [**Lab 09 de Blindando-Kubernetes**](https://github.com/edwinbermudez91/blindando-kubernetes/tree/main/09-monitoring-prometheus-grafana).
