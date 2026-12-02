@@ -765,6 +765,16 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 100 XP">
+        <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
+        <sub><b>Cristian Guerra</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel • <b>100 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md" title="Airy Nieves (@aiops88) — 70 XP">
         <img src="https://github.com/aiops88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
         <sub><b>Airy Nieves</b></sub>
@@ -772,8 +782,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • <b>70 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md" title="Juan Jose Jaramillo (@jujo23z) — 60 XP">
         <img src="https://github.com/jujo23z.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jujo23z"/><br/>
@@ -814,6 +822,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md">🎓 Portafolio</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/cartapas/README.md" title="Carlos Tapasco (@cartapas) — 60 XP">
         <img src="https://github.com/cartapas.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="cartapas"/><br/>
@@ -821,16 +831,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/cartapas/README.md">🎓 Portafolio</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 60 XP">
-        <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
-        <sub><b>Cristian Guerra</b></sub>
-      </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md" title="Jorge Alberto Monsalve Ruiz (@sanjavier88) — 50 XP">
