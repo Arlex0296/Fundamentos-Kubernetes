@@ -85,6 +85,16 @@
     "motivacion": "Aprovechar al maximo esta oportunidad de aprender"
   },
   {
+    "github": "criguex",
+    "nombre": "Cristian Guerra",
+    "rol": "Senior SDET / QA Automation Engineer",
+    "linkedin": "https://www.linkedin.com/in/criguex/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 270,
+    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
+  },
+  {
     "github": "Arlex0296",
     "nombre": "Arlex0296",
     "rol": "Tripulante de la Comunidad",
@@ -93,16 +103,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 250,
     "motivacion": "Aporte en PR #109: Solución retos semana 00 - Arlex0296"
-  },
-  {
-    "github": "criguex",
-    "nombre": "Cristian Guerra",
-    "rol": "Senior SDET / QA Automation Engineer",
-    "linkedin": "https://www.linkedin.com/in/criguex/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 230,
-    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
   },
   {
     "github": "calichem26",
