@@ -597,5 +597,15 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "crecer en devops, me gusta k8s y docker y quiero aprender y profundizar en estas tecnologias"
+  },
+  {
+    "github": "criguex",
+    "nombre": "Cristian Guerra",
+    "rol": "Senior SDET / QA Automation Engineer",
+    "linkedin": "https://www.linkedin.com/in/criguex/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
   }
 ]

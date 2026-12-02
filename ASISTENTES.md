@@ -12,11 +12,11 @@
 
 <table>
   <tr>
-    <td align="center" width="150"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>55</code></h3></td>
+    <td align="center" width="150"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>56</code></h3></td>
     <td align="center" width="150"><sub>🎓 <b>PORTAFOLIOS</b></sub><br/><h3><code>20</code></h3></td>
     <td align="center" width="150"><sub>🥇 <b>CAPITANES (ORO)</b></sub><br/><h3><code>0</code></h3></td>
     <td align="center" width="150"><sub>🥈 <b>TIMONELES (PLATA)</b></sub><br/><h3><code>11</code></h3></td>
-    <td align="center" width="150"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>44</code></h3></td>
+    <td align="center" width="150"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>45</code></h3></td>
   </tr>
 </table>
 
@@ -69,7 +69,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 
 ---
 
-## 👥 Tabla de Posiciones de la Tripulación (55 Tripulantes)
+## 👥 Tabla de Posiciones de la Tripulación (56 Tripulantes)
 
 <!-- INICIO_TABLA_ASISTENTES -->
 | # | Foto | 👤 Tripulante | 💼 Rol / Especialidad | 🌐 Redes y Portafolio | 🎖️ Rango y Progreso (XP) | 🎯 ¿Qué te motivó a unirte? |
@@ -129,6 +129,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | #53 | <img src="https://github.com/wesgdev1.png?size=80" width="42" height="42" alt="wesgdev1"/> | **wesgdev1** |  | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/wesgdev1) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/welinton-suarez/) | ⛵ Marinero · **10 XP**<br><sub>(Registro inicial)</sub> | Aprender y mejorar todos los conocimientos en Cloud y Kubernetes |
 | #54 | <img src="https://github.com/valencastrillon.png?size=80" width="42" height="42" alt="valencastrillon"/> | **Valen Castrillon** | Entusiasta Cloud | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/valencastrillon) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/valentinacastrillonaguilar/) [![Web](https://img.shields.io/badge/Web-4285F4?style=flat-square&logo=google-chrome&logoColor=white)](https://portafoliovca.lovable.app/) | ⛵ Marinero · **10 XP**<br><sub>(Registro inicial)</sub> | Quiero aprender Kubernetes para orquestar contenedores y garantizar despliegues escalables y estables en producción. |
 | #55 | <img src="https://github.com/BrayanLanda.png?size=80" width="42" height="42" alt="BrayanLanda"/> | **Brayan Landa** | Desarrollador Software | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/BrayanLanda) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/) | ⛵ Marinero · **10 XP**<br><sub>(Registro inicial)</sub> | crecer en devops, me gusta k8s y docker y quiero aprender y profundizar en estas tecnologias |
+| #56 | <img src="https://github.com/criguex.png?size=80" width="42" height="42" alt="criguex"/> | **Cristian Guerra** | Senior SDET / QA Automation Engineer | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/criguex) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/criguex/) | ⛵ Marinero · **10 XP**<br><sub>(Registro inicial)</sub> | Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad. |
 <!-- FIN_TABLA_ASISTENTES -->
 
 > [!TIP]
