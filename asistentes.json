@@ -135,6 +135,16 @@
     "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
   },
   {
+    "github": "criguex",
+    "nombre": "Cristian Guerra",
+    "rol": "Senior SDET / QA Automation Engineer",
+    "linkedin": "https://www.linkedin.com/in/criguex/",
+    "redes": [],
+    "rango": "🧭 Timonel",
+    "puntos": 140,
+    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
+  },
+  {
     "github": "devdavco",
     "nombre": "David Corrales",
     "rol": "Desarrollador Fullstack Java",
@@ -153,16 +163,6 @@
     "rango": "🧭 Timonel",
     "puntos": 100,
     "motivacion": "Aprender todo estos temas de performance y escalabilidad"
-  },
-  {
-    "github": "criguex",
-    "nombre": "Cristian Guerra",
-    "rol": "Senior SDET / QA Automation Engineer",
-    "linkedin": "https://www.linkedin.com/in/criguex/",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 100,
-    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
   },
   {
     "github": "aiops88",
