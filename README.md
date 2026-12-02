@@ -261,7 +261,7 @@
         <img src="https://github.com/eandreaja.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="eandreaja"/><br/>
         <b>Andrea Jaramillo</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -270,7 +270,7 @@
         <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -279,7 +279,7 @@
         <img src="https://github.com/karolrojas68.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="karolrojas68"/><br/>
         <b>Karol Rojas</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -288,7 +288,7 @@
         <img src="https://github.com/Cuburi.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <b>Yorman Agudelo</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -297,7 +297,7 @@
         <img src="https://github.com/Arlex0296.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="Arlex0296"/><br/>
         <b>Arlex0296</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>260 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>260 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
   </tr>
@@ -679,7 +679,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/eandreaja.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="eandreaja"/><br/>
         <sub><b>🥇 Andrea Jaramillo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -687,7 +687,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <sub><b>🥈 Juan José</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -695,7 +695,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/karolrojas68.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
         <sub><b>🥉 Karol Rojas</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -703,7 +703,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/Cuburi.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <sub><b>Yorman Agudelo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -711,7 +711,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
         <sub><b>Arlex0296</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>260 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>260 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -719,7 +719,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/calichem26.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="calichem26"/><br/>
         <sub><b>Carlos Andres</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>220 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>220 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/calichem26/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
@@ -729,7 +729,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <sub><b>Fernando Avila</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>180 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>180 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -737,7 +737,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
         <sub><b>Johan Andrés</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>180 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>180 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/parte193/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -745,7 +745,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/marnathali.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="marnathali"/><br/>
         <sub><b>Nathali Anzola</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>180 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>180 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/marnathali/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -753,7 +753,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
         <sub><b>Cristian Guerra</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>140 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>140 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -761,7 +761,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/devdavco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="devdavco"/><br/>
         <sub><b>David Corrales</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>120 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>120 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/devdavco/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -769,7 +769,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/StivenMunera.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="StivenMunera"/><br/>
         <sub><b>Stiven Munera</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>100 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>100 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
