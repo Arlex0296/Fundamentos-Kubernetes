@@ -90,20 +90,69 @@ jobs:
             fs.mkdirSync(weekDirPath, { recursive: true });
 
             const today = new Date().toISOString().split('T')[0];
-            const hasRichMarkdown = /<img\s|!\[[^\]]*\]\(|```|^\s*#{1,6}\s|^\s*-\s+\*\*/m.test(comandos);
-            const comandosBlock = comandos
-              ? (hasRichMarkdown ? comandos : `\`\`\`bash\n${comandos}\n\`\`\``)
-              : `\`\`\`bash\nkubectl get pods -o wide\nkubectl describe pod <nombre-pod>\n\`\`\``;
-            const aplicacionBlock = aplicacion || 'Seguir practicando en los laboratorios del workshop y aplicando buenas prácticas Cloud Native.';
 
-            const dudasSection = dudas
+            async function localizeAttachments(text) {
+              if (!text) return text;
+              const matches = [...new Set([...text.matchAll(/https:\/\/github\.com\/user-attachments\/assets\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/gi)].map(m => m[1].toLowerCase()))].slice(0, 15);
+              if (!matches.length) return text;
+              const assetsDir = path.join(weekDirPath, 'assets');
+              fs.mkdirSync(assetsDir, { recursive: true });
+              const ALLOWED_MIME = {
+                'image/png': 'png',
+                'image/jpeg': 'jpg',
+                'image/gif': 'gif',
+                'image/webp': 'webp',
+              };
+              const MAX_BYTES = 2 * 1024 * 1024;
+              let out = text;
+              for (const uid of matches) {
+                const url = `https://github.com/user-attachments/assets/${uid}`;
+                try {
+                  const resp = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(10000) });
+                  if (!resp.ok) continue;
+                  const ctype = (resp.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+                  const ext = ALLOWED_MIME[ctype];
+                  if (!ext) {
+                    core.warning(`Adjunto omitido por Content-Type no permitido (${ctype}): ${url}`);
+                    continue;
+                  }
+                  const buf = Buffer.from(await resp.arrayBuffer());
+                  if (buf.length === 0 || buf.length > MAX_BYTES) {
+                    core.warning(`Adjunto omitido por tamaño (${buf.length} bytes > ${MAX_BYTES}): ${url}`);
+                    continue;
+                  }
+                  const dest = path.join(assetsDir, `${uid}.${ext}`);
+                  if (!fs.existsSync(dest)) {
+                    fs.writeFileSync(dest, buf);
+                  }
+                  out = out.replaceAll(url, `./assets/${uid}.${ext}`);
+                } catch (e) {
+                  core.warning(`No se pudo descargar adjunto ${url}: ${e.message}`);
+                }
+              }
+              return out;
+            }
+
+            const aprendizajeLoc = await localizeAttachments(aprendizaje);
+            const desafioLoc = await localizeAttachments(desafio);
+            const comandosLoc = await localizeAttachments(comandos);
+            const aplicacionLoc = await localizeAttachments(aplicacion);
+            const dudasLoc = await localizeAttachments(dudas);
+
+            const hasRichMarkdown = /<img\s|!\[[^\]]*\]\(|```|^\s*#{1,6}\s|^\s*-\s+\*\*/m.test(comandosLoc);
+            const comandosBlock = comandosLoc
+              ? (hasRichMarkdown ? comandosLoc : `\`\`\`bash\n${comandosLoc}\n\`\`\``)
+              : `\`\`\`bash\nkubectl get pods -o wide\nkubectl describe pod <nombre-pod>\n\`\`\``;
+            const aplicacionBlock = aplicacionLoc || 'Seguir practicando en los laboratorios del workshop y aplicando buenas prácticas Cloud Native.';
+
+            const dudasSection = dudasLoc
               ? [
                   '',
                   '---',
                   '',
                   '## 5️⃣ ❓ Dudas abiertas para revisar en clase',
                   '',
-                  dudas
+                  dudasLoc
                 ]
               : [];
 
@@ -118,13 +167,13 @@ jobs:
               '',
               '## 1️⃣ 💡 ¿Qué aprendí esta semana?',
               '',
-              aprendizaje,
+              aprendizajeLoc,
               '',
               '---',
               '',
               '## 2️⃣ 🧩 ¿Qué fue lo más retador y cómo lo resolví?',
               '',
-              desafio,
+              desafioLoc,
               '',
               '---',
               '',

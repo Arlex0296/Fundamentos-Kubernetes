@@ -25,11 +25,11 @@ kubectl get pods
 kubectl describe pod reto-03-exigente
 kubectl logs reto-02-crash
 
-<img width="212" height="76" alt="image" src="https://github.com/user-attachments/assets/b611b050-3b6e-4a51-bfb5-44ba9cb39b80" />
+<img width="212" height="76" alt="image" src="./assets/b611b050-3b6e-4a51-bfb5-44ba9cb39b80.png" />
 
-<img width="221" height="142" alt="image" src="https://github.com/user-attachments/assets/500681dd-505c-482d-94e5-ec24223f9f6f" />
+<img width="221" height="142" alt="image" src="./assets/500681dd-505c-482d-94e5-ec24223f9f6f.png" />
 
-<img width="328" height="107" alt="image" src="https://github.com/user-attachments/assets/17200cf7-b9af-4596-836e-d7a5b96914d4" />
+<img width="328" height="107" alt="image" src="./assets/17200cf7-b9af-4596-836e-d7a5b96914d4.png" />
 
 ---
 
