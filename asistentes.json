@@ -95,6 +95,16 @@
     "motivacion": "Reforzar mis conocimientos y aportar en lo que mas se pueda"
   },
   {
+    "github": "karolrojas68",
+    "nombre": "Karol Rojas",
+    "rol": "Tripulante de la Comunidad",
+    "linkedin": "",
+    "redes": [],
+    "rango": "🧭 Timonel",
+    "puntos": 220,
+    "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
+  },
+  {
     "github": "RAVILA28",
     "nombre": "Fernando Avila",
     "rol": "DevOps",
@@ -123,16 +133,6 @@
     "rango": "🧭 Timonel",
     "puntos": 180,
     "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
-  },
-  {
-    "github": "karolrojas68",
-    "nombre": "Karol Rojas",
-    "rol": "Tripulante de la Comunidad",
-    "linkedin": "",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 180,
-    "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
   },
   {
     "github": "devdavco",
