@@ -13,6 +13,7 @@ En este directorio se almacenan las presentaciones visuales del workshop **Funda
 | **Semana 02** | [**📥 `2.KubeCafe-De-un-Pod-al-Deployment.pdf`**](./2.KubeCafe-De-un-Pod-al-Deployment.pdf) | **☕ KubeCafé: De un Pod al Deployment** — Despliegues sin caídas y autorreparación (`Deployments`, `ReplicaSets`, `Self-Healing`, `RollingUpdate`, `Rollback` y escalamiento de réplicas). |
 | **Semana 03** | [**📥 `3.KubeCafe-Services-y-Gateway-API.pdf`**](./3.KubeCafe-Services-y-Gateway-API.pdf) | **☕ KubeCafé: Services y Gateway API** — Conectividad en Kubernetes (`ClusterIP`, `NodePort`, `EndpointSlices`, `CoreDNS`, `Canary`, `Cilium Gateway API` y `AI Gateway`). |
 | **Semana 04** | [**📥 `4.KubeCafe-Configuracion-y-Almacenamiento.pdf`**](./4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | **☕ KubeCafé: Configuración y Almacenamiento** — Desacoplamiento y persistencia (`ConfigMaps`, `Secrets`, `emptyDir`, `hostPath`, `PV`, `PVC` y `StorageClass`). |
+| **Semana 05** | [**📥 `5.KubeCafe-Operacion-Salud-y-Seguridad.pdf`**](./5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) | **☕ KubeCafé: Operación, Salud y Seguridad** — Sondas (`Startup`/`Readiness`/`Liveness`), `OOMKilled`, `ResourceQuota`, `LimitRange`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. |
 
 ---
 

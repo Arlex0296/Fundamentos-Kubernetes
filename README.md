@@ -84,7 +84,7 @@
 > Todo lo que aprenderás desde la **Semana 00** hasta la **Semana 06** está conectado mediante la operación de una cafetería de especialidad de alta escala (**KubeCafé**).  
 > * 🎮 **Simulador Interactivo paso a paso:** [**Abrir Simulador en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`recursos/simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))*  
 > * 📖 Guía interactiva con diagramas y retos: [**☕ Kubernetes explicado con la Analogía del Café (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md)  
-> * 📊 Presentaciones en PDF: [**🐳 Semana 00 — Fundamentos de Docker**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | [**☕ Semana 01 — KubeCafé: De Docker a Kubernetes**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | [**☕ Semana 02 — KubeCafé: De un Pod al Deployment**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | [**☕ Semana 03 — KubeCafé: Services y Gateway API**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | [**💾 Semana 04 — KubeCafé: Configuración y Almacenamiento**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf)
+> * 📊 Presentaciones en PDF: [**🐳 Semana 00 — Fundamentos de Docker**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | [**☕ Semana 01 — KubeCafé: De Docker a Kubernetes**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | [**☕ Semana 02 — KubeCafé: De un Pod al Deployment**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | [**☕ Semana 03 — KubeCafé: Services y Gateway API**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | [**💾 Semana 04 — KubeCafé: Configuración y Almacenamiento**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | [**🛡️ Semana 05 — KubeCafé: Operación, Salud y Seguridad**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
 
 > [!IMPORTANT]
 > 📢 **¿Hiciste Fork de este repositorio antes?**  
@@ -188,7 +188,7 @@
       </td>
       <td>
         Sondas <code>Startup/Liveness/Readiness</code>, <code>OOMKilled</code>, <code>ResourceQuotas</code>, <code>SecurityContext</code>, <code>RBAC</code> y <code>NetworkPolicies</code>.<br/>
-        <sub><a href="./semana-05-operacion-seguridad/README.md">📖 Guía</a> • <a href="./semana-05-operacion-seguridad/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-05-operacion-seguridad/2.reto-roto">💥 Retos</a></sub>
+        <sub><a href="./semana-05-operacion-seguridad/README.md">📖 Guía</a> • <a href="./semana-05-operacion-seguridad/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-05-operacion-seguridad/2.reto-roto">💥 Retos</a> • <a href="./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf">📊 PDF</a></sub>
       </td>
     </tr>
     <tr>
@@ -490,7 +490,7 @@ flowchart LR
   6. [`06-networkpolicy-aislamiento.yaml`](./semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml) — Aislamiento Pod-a-Pod con `NetworkPolicy` nativa de Kubernetes (`networking.k8s.io/v1`).
 * 💥 **Los 4 Retos Rotos ([`semana-05-operacion-seguridad/2.reto-roto`](./semana-05-operacion-seguridad/2.reto-roto)):**
   `01-liveness-probe-ruta-rota.yaml` • `02-pod-oomkilled-limite-bajo.yaml` • `03-security-context-root-bloqueado.yaml` • `04-rbac-permisos-insuficientes.yaml`
-* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto)
+* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
 </details>
 
 <details>
