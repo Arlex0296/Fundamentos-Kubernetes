@@ -775,7 +775,10 @@ const CHALLENGE_VALIDATORS = {
             isReto04 &&
             /kind:\s*HTTPRoute/.test(code) &&
             !code.includes('gateway-fantasma') &&
-            /kubecafe-gateway/.test(code) &&
+            // El parentRef debe ser EXACTAMENTE kubecafe-gateway. El regex abierto
+            // /kubecafe-gateway/ aprobaba kubecafe-gateway-otro-inexistente, cuyo
+            // HTTPRoute queda con status.parents vacío (Gateway inexistente).
+            /name:\s*kubecafe-gateway\s*$/m.test(code) &&
             /port:\s*80\b/.test(code)
           );
         })

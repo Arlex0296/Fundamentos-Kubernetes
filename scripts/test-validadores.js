@@ -138,6 +138,8 @@ const REGRESION = [
     'apiVersion: v1\nkind: Secret\nmetadata:\n  name: credenciales-kubecafe\ntype: Opaque\ndata:\n  API_TOKEN: "no-es-base64-valido!!!"\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  name: caja-reto-02\nspec:\n  containers:\n    - name: caja\n      image: busybox:1.36\n      env:\n        - name: TOKEN\n          valueFrom:\n            secretKeyRef:\n              name: credenciales-kubecafe\n              key: API_TOKEN\n'],
   ['V20', 'semana-04', '05', false, '05-configmap-volumen-roto.yaml',
     original(`${S04}/05-configmap-volumen-roto.yaml`).replace('key: menu.html', 'key: pagina.html').replace('name: menu-html-reto-05\n        items', 'name: cfg-que-no-existe\n        items')],
+  ['V21', 'semana-03', '04', false, '04-httproute-parentref-roto.yaml',
+    original(`${S03}/04-httproute-parentref-roto.yaml`).replace('name: gateway-fantasma', 'name: kubecafe-gateway-otro-inexistente').replace('port: 8080', 'port: 80')],
   ['N05', 'semana-04', '01', true, '01-configmap-clave-inexistente.yaml',
     original(`${S04}/01-configmap-clave-inexistente.yaml`).replace('key: PRECIO_ESPRESSO', 'key: MONEDA')]
 ];
