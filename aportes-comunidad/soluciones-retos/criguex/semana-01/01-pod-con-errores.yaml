@@ -1,0 +1,30 @@
+# 🚨 RETO 1 (Nivel Fácil): El Pod que no encuentra su ropa 🚨
+# Síntoma: Al hacer 'kubectl get pods', el estado se queda en ErrImagePull o ImagePullBackOff.
+# Pista: Usa 'kubectl describe pod reto-01-imagen' y lee la sección final llamada "Events".
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-01-imagen
+  labels:
+    reto: "1"
+spec:
+  containers:
+    - name: servidor-web
+      # Fallo 1: image: nginx:version-fantasma-999 no existe en Docker Hub.
+      # Descubierto dejando el puerto ya arreglado y corriendo
+      # 'kubectl describe pod reto-01-imagen' -> Events: "Failed to pull image
+      # ...version-fantasma-999...: not found" y luego "Error: ImagePullBackOff".
+      # Arreglo: se cambia a un tag real y liviano (nginx:alpine).
+      image: nginx:alpine
+      ports:
+        # Fallo 2 (el que en realidad bloqueaba TODO, ni dejaba crear el Pod): containerPort:
+        # 80809 está fuera de rango (máximo 65535 para un puerto TCP/UDP). Descubierto con
+        # 'kubectl apply --dry-run=server -f 01-pod-con-errores.yaml' sobre el original:
+        # "Invalid value: 80809: must be between 1 and 65535, inclusive". Mientras este campo
+        # estuvo roto, el Pod NUNCA se llegó a crear (ni "kubectl get pods" lo mostraba, ni
+        # "kubectl describe pod reto-01-imagen" encontraba nada que describir): el API server
+        # rechazaba el manifiesto antes de intentar el pull de la imagen, así que el síntoma
+        # real NO era ImagePullBackOff sino un rechazo inmediato de validación.
+        # Arreglo: containerPort: 80 (el puerto real que expone nginx).
+        - containerPort: 80
