@@ -291,13 +291,156 @@ function hasDeploymentStructure(rawText) {
   return spec >= 0 && template > spec && containers > template;
 }
 
+/**
+ * Quita los comentarios `#` pero CONSERVA la indentación y los saltos de línea. Las funciones
+ * que entienden la estructura del YAML (claves de un ConfigMap, selector de un Service, etc.)
+ * necesitan la sangría; stripComments() la borra, así que estas funciones reciben decomment().
+ */
+function decomment(text) {
+  return text
+    .split(/\r?\n/)
+    .map(line => (/^\s*#/.test(line) ? '' : line.replace(/\s+#.*$/, '')))
+    .join('\n');
+}
+
+/** Divide un manifiesto multi-documento en sus documentos YAML. */
+function yamlDocs(code) {
+  return code.split(/^\s*---\s*$/m);
+}
+
+/** Valor `app:` de la etiqueta de un selector de Service o del template de un workload. */
+function appLabel(doc) {
+  const m = doc.match(/app:\s*([A-Za-z0-9._-]+)/);
+  return m ? m[1] : null;
+}
+
+/**
+ * El selector del Service debe apuntar exactamente a la etiqueta de un workload del mismo
+ * archivo. Un regex abierto como /app:\s*kubecafe-barra/ aceptaba `kubecafe-barra-rota`,
+ * que deja los Endpoints vacíos.
+ */
+function serviceSelectorMatchesWorkload(code) {
+  const docs = yamlDocs(code);
+  const svc = docs.find(d => /kind:\s*Service/.test(d));
+  if (!svc) return false;
+  const sel = (svc.match(/selector:\s*\n\s*app:\s*([A-Za-z0-9._-]+)/) || [])[1];
+  if (!sel) return false;
+  const labels = docs
+    .filter(d => /kind:\s*(Deployment|Pod|ReplicaSet|StatefulSet)/.test(d))
+    .map(d => appLabel((d.match(/template:[\s\S]*/) || [d])[0]))
+    .filter(Boolean);
+  return labels.includes(sel);
+}
+
+/** El targetPort del Service (numérico o con nombre) debe existir como containerPort del workload. */
+function targetPortMatchesContainer(code) {
+  const docs = yamlDocs(code);
+  const svc = docs.find(d => /kind:\s*Service/.test(d));
+  const workloads = docs.filter(d => /kind:\s*(Deployment|Pod|ReplicaSet|StatefulSet)/.test(d));
+  if (!svc || workloads.length === 0) return false;
+  const target = (svc.match(/targetPort:\s*["']?([A-Za-z0-9-]+)/) || [])[1];
+  if (!target) return false;
+  for (const w of workloads) {
+    if (/^\d+$/.test(target)) {
+      if (new RegExp(`containerPort:\\s*${target}\\b`).test(w)) return true;
+    } else if (new RegExp(`name:\\s*${target}\\b`).test((w.match(/ports:[\s\S]*/) || [''])[0])) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Claves de un bloque `block:` (data, stringData) dentro de un documento decommentado.
+ * Toma las líneas indentadas justo bajo `block:`, al nivel inmediato, hasta que la indentación
+ * vuelve a ese nivel o menos.
+ */
+function dataKeys(doc, block) {
+  const lines = doc.split('\n');
+  const start = lines.findIndex(l => new RegExp(`^(\\s*)${block}:\\s*$`).test(l));
+  if (start < 0) return [];
+  const baseIndent = lines[start].match(/^\s*/)[0].length;
+  const keys = [];
+  let keyIndent = null;
+  for (let i = start + 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const indent = lines[i].match(/^\s*/)[0].length;
+    if (indent <= baseIndent) break;
+    if (keyIndent === null) keyIndent = indent;
+    if (indent === keyIndent) {
+      const m = lines[i].match(/^\s*([A-Za-z0-9._-]+):/);
+      if (m) keys.push(m[1]);
+    }
+  }
+  return keys;
+}
+
+/**
+ * Una referencia env (configMapKeyRef/secretKeyRef) debe apuntar a un recurso del mismo
+ * archivo y a una clave que exista en él. El validador solo miraba el texto de la clave, así
+ * que una referencia a un ConfigMap/Secret inexistente daba CreateContainerConfigError.
+ */
+function envRefResolves(code, refKind, resourceKind) {
+  const docs = yamlDocs(code);
+  const ref = code.match(new RegExp(`${refKind}:\\s*\\n\\s*name:\\s*([A-Za-z0-9._-]+)\\s*\\n\\s*key:\\s*([A-Za-z0-9._-]+)`, 'm'));
+  if (!ref) return false;
+  const [, resName, key] = ref;
+  const resource = docs.find(
+    d => new RegExp(`kind:\\s*${resourceKind}`).test(d) && new RegExp(`name:\\s*${resName}\\b`).test(d)
+  );
+  if (!resource) return false;
+  const keys = [...dataKeys(resource, 'data'), ...dataKeys(resource, 'stringData')];
+  return keys.includes(key);
+}
+
+/** Si un Secret usa `data:`, sus valores deben ser base64 válido (el reto se llama base64-roto). */
+function secretBase64Valid(code) {
+  const secret = yamlDocs(code).find(d => /kind:\s*Secret/.test(d));
+  if (!secret) return true;
+  if (!/^\s*data:\s*$/m.test(secret)) return true; // solo stringData: no necesita base64
+  const lines = secret.split('\n');
+  const start = lines.findIndex(l => /^\s*data:\s*$/.test(l));
+  const base = lines[start].match(/^\s*/)[0].length;
+  const values = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    if (lines[i].match(/^\s*/)[0].length <= base) break;
+    const m = lines[i].match(/^\s*[A-Za-z0-9._-]+:\s*["']?([^"'\n]*)/);
+    if (m) values.push(m[1].trim());
+  }
+  return values.every(v => {
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(v) || v.length % 4 !== 0) return false;
+    try {
+      return Buffer.from(v, 'base64').toString('base64').replace(/=+$/, '') === v.replace(/=+$/, '');
+    } catch {
+      return false;
+    }
+  });
+}
+
+/** Un volumen configMap debe apuntar a un ConfigMap del archivo y a claves que existan en él. */
+function configMapVolumeResolves(code) {
+  const docs = yamlDocs(code);
+  const pod = docs.find(d => /kind:\s*Pod/.test(d));
+  if (!pod) return false;
+  const vol = pod.match(/configMap:\s*\n\s*name:\s*([A-Za-z0-9._-]+)([\s\S]*?)(?=\n\s{0,8}-? ?name:|\n\S|$)/);
+  if (!vol) return false;
+  const cmName = vol[1];
+  const cm = docs.find(d => /kind:\s*ConfigMap/.test(d) && new RegExp(`name:\\s*${cmName}\\b`).test(d));
+  if (!cm) return false;
+  const available = dataKeys(cm, 'data');
+  const referenced = [...vol[2].matchAll(/key:\s*([A-Za-z0-9._-]+)/g)].map(x => x[1]);
+  if (referenced.length === 0) return available.length > 0; // monta todo el ConfigMap
+  return referenced.every(k => available.includes(k));
+}
+
 /** En un manifiesto con PV y PVC, la solicitud del PVC debe caber en la capacidad del PV. */
 function pvcFitsPv(code) {
   const docs = code.split(/^---$/m);
   const pv = docs.find(d => /kind:\s*PersistentVolume\s*$/m.test(d));
   const pvc = docs.find(d => /kind:\s*PersistentVolumeClaim/.test(d));
-  const capacity = pv && (pv.match(/capacity:\s*\nstorage:\s*["']?([\d.]+[KMGTi]*)/) || [])[1];
-  const request = pvc && (pvc.match(/requests:\s*\nstorage:\s*["']?([\d.]+[KMGTi]*)/) || [])[1];
+  const capacity = pv && (pv.match(/capacity:\s*\n\s*storage:\s*["']?([\d.]+[KMGTi]*)/) || [])[1];
+  const request = pvc && (pvc.match(/requests:\s*\n\s*storage:\s*["']?([\d.]+[KMGTi]*)/) || [])[1];
   if (!capacity || !request) return true;
   return toMiB(request) <= toMiB(capacity);
 }
@@ -584,7 +727,7 @@ const CHALLENGE_VALIDATORS = {
             isReto01 &&
             /kind:\s*Service/.test(code) &&
             !code.includes('barra-equivocada') &&
-            /app:\s*kubecafe-barra/.test(code)
+            serviceSelectorMatchesWorkload(decomment(f.content))
           );
         })
     },
@@ -599,7 +742,7 @@ const CHALLENGE_VALIDATORS = {
             isReto02 &&
             /kind:\s*Service/.test(code) &&
             !/targetPort:\s*9090\b/.test(code) &&
-            /targetPort:\s*80\b/.test(code)
+            targetPortMatchesContainer(decomment(f.content))
           );
         })
     },
@@ -650,7 +793,8 @@ const CHALLENGE_VALIDATORS = {
             isReto01 &&
             /kind:\s*ConfigMap/.test(code) &&
             !code.includes('PRECIO_ESPRESSO') &&
-            /key:\s*(PRECIO_TINTO|MONEDA)\b/.test(code)
+            /key:\s*(PRECIO_TINTO|MONEDA)\b/.test(code) &&
+            envRefResolves(decomment(f.content), 'configMapKeyRef', 'ConfigMap')
           );
         })
     },
@@ -667,7 +811,9 @@ const CHALLENGE_VALIDATORS = {
             !code.includes('secreto-inexistente') &&
             !code.includes('TOKEN_SECRETO') &&
             /name:\s*credenciales-kubecafe\b/.test(code) &&
-            /key:\s*API_TOKEN\b/.test(code)
+            /key:\s*API_TOKEN\b/.test(code) &&
+            envRefResolves(decomment(f.content), 'secretKeyRef', 'Secret') &&
+            secretBase64Valid(decomment(f.content))
           );
         })
     },
@@ -684,7 +830,7 @@ const CHALLENGE_VALIDATORS = {
             !code.includes('ssd-ultra-inexistente') &&
             !code.includes('50Gi') &&
             /storageClassName:\s*manual\b/.test(code) &&
-            pvcFitsPv(code)
+            pvcFitsPv(decomment(f.content))
           );
         })
     },
@@ -715,7 +861,10 @@ const CHALLENGE_VALIDATORS = {
             isReto05 &&
             /kind:\s*ConfigMap/.test(code) &&
             ((/pagina\.html:/.test(code) && /key:\s*pagina\.html\b/.test(code)) ||
-              (/menu\.html:/.test(code) && /key:\s*menu\.html\b/.test(code)))
+              (/menu\.html:/.test(code) && /key:\s*menu\.html\b/.test(code))) &&
+            // El volumen debe montar un ConfigMap que exista en el archivo con esa clave;
+            // si apunta a un ConfigMap inexistente el Pod se queda en ContainerCreating.
+            configMapVolumeResolves(decomment(f.content))
           );
         })
     }

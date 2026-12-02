@@ -85,6 +85,7 @@ for (const weekKey of Object.keys(CHALLENGE_VALIDATORS)) {
 // arreglos válidos que el bot rechazaba. Cada caso trae su id del informe de pruebas mutantes.
 const original = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const S02 = 'semana-02-deployments/2.reto-roto';
+const S03 = 'semana-03-services-gateway/2.reto-roto';
 const S04 = 'semana-04-configuracion-almacenamiento/2.reto-roto';
 const S05 = 'semana-05-operacion-seguridad/2.reto-roto';
 const nginxPod = (name, image) =>
@@ -126,7 +127,19 @@ const REGRESION = [
   ['B12', 'semana-05', '02', true, '02-pod-oomkilled-limite-bajo.yaml',
     original(`${S05}/02-pod-oomkilled-limite-bajo.yaml`).replace(/memory: "8Mi"/g, 'memory: "64M"')],
   ['V14', 'semana-05', '03', false, '03-security-context-root-bloqueado.yaml',
-    original(`${S05}/03-security-context-root-bloqueado.yaml`).replace('    runAsNonRoot: true', '    runAsNonRoot: true\n    runAsUser: 101')]
+    original(`${S05}/03-security-context-root-bloqueado.yaml`).replace('    runAsNonRoot: true', '    runAsNonRoot: true\n    runAsUser: 101')],
+  ['V16', 'semana-03', '01', false, '01-service-selector-roto.yaml',
+    original(`${S03}/01-service-selector-roto.yaml`).replace('app: barra-equivocada', 'app: kubecafe-barra-rota')],
+  ['V17', 'semana-03', '02', false, '02-service-targetport-incorrecto.yaml',
+    original(`${S03}/02-service-targetport-incorrecto.yaml`).replace('containerPort: 80', 'containerPort: 8080').replace('targetPort: 9090', 'targetPort: 80')],
+  ['V18', 'semana-04', '01', false, '01-configmap-clave-inexistente.yaml',
+    original(`${S04}/01-configmap-clave-inexistente.yaml`).replace('key: PRECIO_ESPRESSO', 'key: PRECIO_TINTO').replace('name: menu-precios-cfg\n              key', 'name: cfg-fantasma\n              key')],
+  ['V19', 'semana-04', '02', false, '02-secret-base64-roto.yaml',
+    'apiVersion: v1\nkind: Secret\nmetadata:\n  name: credenciales-kubecafe\ntype: Opaque\ndata:\n  API_TOKEN: "no-es-base64-valido!!!"\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  name: caja-reto-02\nspec:\n  containers:\n    - name: caja\n      image: busybox:1.36\n      env:\n        - name: TOKEN\n          valueFrom:\n            secretKeyRef:\n              name: credenciales-kubecafe\n              key: API_TOKEN\n'],
+  ['V20', 'semana-04', '05', false, '05-configmap-volumen-roto.yaml',
+    original(`${S04}/05-configmap-volumen-roto.yaml`).replace('key: menu.html', 'key: pagina.html').replace('name: menu-html-reto-05\n        items', 'name: cfg-que-no-existe\n        items')],
+  ['N05', 'semana-04', '01', true, '01-configmap-clave-inexistente.yaml',
+    original(`${S04}/01-configmap-clave-inexistente.yaml`).replace('key: PRECIO_ESPRESSO', 'key: MONEDA')]
 ];
 for (const [id, weekKey, retoId, expected, relPath, content] of REGRESION) {
   const v = CHALLENGE_VALIDATORS[weekKey].find(c => c.id === retoId);
