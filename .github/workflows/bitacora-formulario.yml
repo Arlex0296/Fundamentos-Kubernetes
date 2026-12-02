@@ -2,7 +2,7 @@ name: 📔 Bitácora Semanal y Portafolio Automático desde Formulario (Issue Fo
 
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   procesar-bitacora:
     name: Generar Bitácora, Actualizar Portafolio y Responder con Badges
-    if: contains(github.event.issue.labels.*.name, 'bitacora-semanal') || startsWith(github.event.issue.title, '📔 Bitácora')
+    if: contains(github.event.issue.labels.*.name, 'bitacora-semanal')
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio
@@ -135,13 +135,20 @@ jobs:
 
             const aprendizajeLoc = await localizeAttachments(aprendizaje);
             const desafioLoc = await localizeAttachments(desafio);
-            const comandosLoc = await localizeAttachments(comandos);
+            const rawComandosLoc = await localizeAttachments(comandos);
+            const comandosWithLocalImgs = rawComandosLoc.replace(
+              /<img\b[^>]*\bsrc=["'](\.\/assets\/[0-9a-f-]+\.(?:png|jpg|gif|webp))["'][^>]*>/gi,
+              '![captura]($1)'
+            );
+            const comandosSafe = sanitizeText(comandosWithLocalImgs)
+              .replace(/&#96;/g, '`')
+              .replace(/javascript:/gi, 'blocked:');
             const aplicacionLoc = await localizeAttachments(aplicacion);
             const dudasLoc = await localizeAttachments(dudas);
 
-            const hasRichMarkdown = /<img\s|!\[[^\]]*\]\(|```|^\s*#{1,6}\s|^\s*-\s+\*\*/m.test(comandosLoc);
-            const comandosBlock = comandosLoc
-              ? (hasRichMarkdown ? comandosLoc : `\`\`\`bash\n${comandosLoc}\n\`\`\``)
+            const hasRichMarkdown = /!\[[^\]]*\]\(|```|^\s*#{1,6}\s|^\s*-\s+\*\*/m.test(comandosSafe);
+            const comandosBlock = comandosSafe
+              ? (hasRichMarkdown ? comandosSafe : `\`\`\`bash\n${comandosSafe}\n\`\`\``)
               : `\`\`\`bash\nkubectl get pods -o wide\nkubectl describe pod <nombre-pod>\n\`\`\``;
             const aplicacionBlock = aplicacionLoc || 'Seguir practicando en los laboratorios del workshop y aplicando buenas prácticas Cloud Native.';
 
@@ -235,12 +242,13 @@ jobs:
           git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md
           if ! git diff --staged --quiet; then
             git commit -m "docs(portafolio): registrar bitácora ${WEEK_KEY} y actualizar portafolio de @${GH_USER} [skip ci]"
-            git pull --rebase origin ${{ github.event.repository.default_branch }}
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            git pull --rebase origin "${DEFAULT_BRANCH}"
+            git push origin "HEAD:${DEFAULT_BRANCH}"
           fi
         env:
           GH_USER: ${{ steps.bitacora.outputs.user }}
           WEEK_KEY: ${{ steps.bitacora.outputs.week_key }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: 🎉 Publicar Portafolio e Insignias para Redes Sociales y cerrar Issue
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9

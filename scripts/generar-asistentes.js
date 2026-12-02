@@ -122,10 +122,38 @@ function isValidGithubUsername(username) {
 function sanitizeText(str) {
   if (!str || typeof str !== 'string') return '';
   return str
-    .replace(/<[^>]*>/g, '')
+    .replace(/<[^>]*>?/g, '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/`/g, '&#96;')
     .trim();
+}
+
+function sanitizeUrlForMarkdown(rawUrl, allowedHosts = []) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || /\s/.test(trimmed)) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+    if (allowedHosts.length > 0) {
+      const host = parsed.hostname.toLowerCase();
+      const allowed = allowedHosts.some(h => host === h || host.endsWith(`.${h}`));
+      if (!allowed) return '';
+    }
+    return parsed
+      .toString()
+      .replace(/[()[\]<>"'\s]/g, ch => {
+        if (ch === '(') return '%28';
+        if (ch === ')') return '%29';
+        return encodeURIComponent(ch);
+      });
+  } catch {
+    return '';
+  }
 }
 
 function cleanLinkedin(url) {
@@ -151,13 +179,17 @@ function cleanLinkedin(url) {
       trimmed = 'https://' + trimmed;
     }
   }
-  return trimmed;
+  return sanitizeUrlForMarkdown(trimmed, ['linkedin.com']);
 }
 
 function parseExtraSocialLinks(input) {
   if (!input) return [];
   if (Array.isArray(input)) {
-    return input.map(s => String(s).trim()).filter(Boolean);
+    return input
+      .map(s => String(s).trim())
+      .filter(Boolean)
+      .map(s => sanitizeUrlForMarkdown(/^https?:\/\//i.test(s) ? s : `https://${s}`))
+      .filter(Boolean);
   }
   const str = String(input).trim();
   if (
@@ -174,7 +206,8 @@ function parseExtraSocialLinks(input) {
     .split(/[\r\n,;]+|\s+(?=https?:\/\/)/)
     .map(s => s.trim())
     .filter(s => s && !s.includes('tu-usuario') && !s.includes('tu-portafolio'))
-    .map(s => (/^https?:\/\//i.test(s) ? s : `https://${s}`));
+    .map(s => sanitizeUrlForMarkdown(/^https?:\/\//i.test(s) ? s : `https://${s}`))
+    .filter(Boolean);
 }
 
 function buildSocialBadge(url) {
@@ -939,10 +972,10 @@ function evaluateUserProgress(githubUser, officialChallenges) {
   }
 
   let rango = '⛵ Marinero';
-  if (completedWeeksCount >= 6) {
+  if (completedWeeksCount >= 7) {
     rango = '⚓ Capitán K8s';
   } else if (completedWeeksCount >= 2) {
-    rango = '🧭 Timonel';
+    rango = '🧭 Timonel K8s';
   }
 
   const summaryText =
@@ -1050,11 +1083,11 @@ function generateStudentPortfolioReadme(student, evalResult) {
   const userDir = path.join(SOLUCIONES_DIR, folderName);
   if (!fs.existsSync(userDir)) return;
 
-  const nombre = (student.nombre || user).trim();
-  const rol = (student.rol || 'Tripulante Cloud Native').trim();
+  const nombre = sanitizeText((student.nombre || user).replace(/\r?\n/g, ' '));
+  const rol = sanitizeText((student.rol || 'Tripulante Cloud Native').replace(/\r?\n/g, ' '));
   const rango = evalResult.rango;
   const points = evalResult.points;
-  const motivacion = (student.motivacion || 'Dominar contenedores y Kubernetes desde la práctica.').trim();
+  const motivacion = sanitizeText((student.motivacion || 'Dominar contenedores y Kubernetes desde la práctica.').replace(/\r?\n/g, ' '));
   const share = buildShareLinks(user, nombre, rango, points, true, folderName);
   const moduleStates = Object.entries(WEEK_METADATA).map(([wk, meta]) => {
     const rep = evalResult.detailedReport.find(r => r.weekKey === wk);
@@ -1476,40 +1509,40 @@ function updateReadmeWithMosaic(students, readmeContent, instructorsList = []) {
   const startMarker = '<!-- INICIO_MOSAICO_TRIPULACION -->';
   const endMarker = '<!-- FIN_MOSAICO_TRIPULACION -->';
 
-    if (updated.includes(startMarker) && updated.includes(endMarker)) {
-      const regex = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
-      return updated.replace(regex, mosaicBlock);
-    }
+  if (updated.includes(startMarker) && updated.includes(endMarker)) {
+    const regex = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
+    return updated.replace(regex, mosaicBlock);
+  }
 
-    const targetHeading = '## 🏆 Rangos de Navegación (Gamificación)';
-      if (updated.includes(targetHeading)) {
-        return updated.replace(targetHeading, `${mosaicBlock}\n\n---\n\n${targetHeading}`);
-      }
-      return updated + '\n\n' + mosaicBlock + '\n';
-    }
+  const targetHeading = '## 🏆 Rangos de Navegación (Gamificación)';
+  if (updated.includes(targetHeading)) {
+    return updated.replace(targetHeading, `${mosaicBlock}\n\n---\n\n${targetHeading}`);
+  }
+  return updated + '\n\n' + mosaicBlock + '\n';
+}
 
-    function renderAsistentesMarkdown(students, instructorsList, officialChallenges) {
-      const rows = students.map((s, idx) => buildStudentRow(s, idx + 1)).join('\n');
-      const totalPortfolios = students.filter(s => s.hasPortfolioDir).length;
-      const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán')).length;
-      const timonelesCount = students.filter(s => (s.rango || '').includes('Timonel')).length;
-      const marinerosCount = students.length - capitanesCount - timonelesCount;
+function renderAsistentesMarkdown(students, instructorsList, officialChallenges) {
+  const rows = students.map((s, idx) => buildStudentRow(s, idx + 1)).join('\n');
+  const totalPortfolios = students.filter(s => s.hasPortfolioDir).length;
+  const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán')).length;
+  const timonelesCount = students.filter(s => (s.rango || '').includes('Timonel')).length;
+  const marinerosCount = students.length - capitanesCount - timonelesCount;
 
-      const weekChallengesText = Object.entries(officialChallenges)
-        .map(([week, nums]) => `\`${week}\` (${nums.length} retos rotos)`)
-        .join(', ');
+  const weekChallengesText = Object.entries(officialChallenges)
+    .map(([week, nums]) => `\`${week}\` (${nums.length} retos rotos)`)
+    .join(', ');
 
-      let instructorCard = '';
-      if (instructorsList && instructorsList.length > 0) {
-        const instRows = instructorsList.map(inst => {
-          const u = cleanGithubUser(inst.github);
-          const nom = (inst.nombre || u).trim();
-          const rol = (inst.rol || '🤝 Colaborador').trim();
-          const mot = (inst.motivacion || 'Compartir conocimiento y fortalecer la comunidad Cloud Native en Medellín. 🏔️☕').trim();
-          const instBadges = buildSocialBadgesString(inst).replace(/<br>/g, ' &nbsp; ');
-          return `| <img src="https://github.com/${u}.png?size=80" width="44" height="44" alt="${u}"/> | **${nom}** | ${rol} | ${instBadges} | ${mot} |`;
-        }).join('\n');
-        instructorCard = `
+  let instructorCard = '';
+  if (instructorsList && instructorsList.length > 0) {
+    const instRows = instructorsList.map(inst => {
+      const u = cleanGithubUser(inst.github);
+      const nom = (inst.nombre || u).trim();
+      const rol = (inst.rol || '🤝 Colaborador').trim();
+      const mot = (inst.motivacion || 'Compartir conocimiento y fortalecer la comunidad Cloud Native en Medellín. 🏔️☕').trim();
+      const instBadges = buildSocialBadgesString(inst).replace(/<br>/g, ' &nbsp; ');
+      return `| <img src="https://github.com/${u}.png?size=80" width="44" height="44" alt="${u}"/> | **${nom}** | ${rol} | ${instBadges} | ${mot} |`;
+    }).join('\n');
+    instructorCard = `
 ## 👨‍🏫 Capitán y Colaboradores de la Nave (Equipo Organizador)
 
 | Foto | 👤 Integrante | 💼 Rol / Especialidad | 🌐 Redes Profesionales | 🎯 Misión en la Comunidad |
@@ -1518,9 +1551,9 @@ ${instRows}
 
 ---
 `;
-      }
+  }
 
-      return `# 🙌 Muro de Asistentes y Ranking de la Tripulación — Cloud Native Medellín 🏔️☕
+  return `# 🙌 Muro de Asistentes y Ranking de la Tripulación — Cloud Native Medellín 🏔️☕
 
 ¡Te damos la bienvenida a bordo! Este muro es el registro histórico, el **directorio de Portafolios Profesionales KubeCafé** y la **tabla de posiciones (Leaderboard)** de todas las personas que hacen parte de esta travesía de aprendizaje: **De Cero a Capitán en Kubernetes**.
 
@@ -1573,7 +1606,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
    - 👉 **[Abrir Formulario Visual de Bitácora Semanal](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)**
    - Elige la semana, escribe qué aprendiste y qué reto solucionaste, y haz clic en **\`Create\`**. El bot creará tu archivo \`bitacora.md\`, actualizará tu **🎓 Portafolio K8s** y te dará enlaces de 1 clic para compartir tu logro en LinkedIn, Instagram, WhatsApp y Telegram.
 3. **🛠️ Vía Pull Request desde tu terminal (Para practicar Git):**
-   - También puedes editar tu bloque en [\`asistentes.json\`](./asistentes.json) o copiar la [\`PLANTILLA-BITACORA.md\`](./aportes-comunidad/soluciones-retos/PLANTILLA-BITACORA.md) dentro de tu carpeta semanal.
+   - Para actualizar tu perfil usa el **Formulario de Registro** arriba (\`asistentes.json\` está protegido contra edición directa en PRs); para tus retos y bitácoras copia la [\`PLANTILLA-BITACORA.md\`](./aportes-comunidad/soluciones-retos/PLANTILLA-BITACORA.md) dentro de tu carpeta \`aportes-comunidad/soluciones-retos/TU-USUARIO/semana-XX/\`.
 
 </details>
 
@@ -1591,192 +1624,192 @@ ${rows}
 > **Impulsa tu Marca Profesional y Haz Networking:**  
 > Haz clic en el botón **\`🎓 Portafolio K8s\`** de los tripulantes para ver sus laboratorios verificados y bitácoras, y visita la [**🎖️ Guía de Portafolio e Insignias para LinkedIn y GitHub (\`recursos/portafolio-y-badges.md\`)**](./recursos/portafolio-y-badges.md) para agregar tu insignia oficial a tu perfil. 🤝🚀
 `;
-    }
+}
 
-    function processAndSortData(rawData) {
-      const officialChallenges = discoverOfficialChallenges();
-      const map = new Map();
+function processAndSortData(rawData) {
+  const officialChallenges = discoverOfficialChallenges();
+  const map = new Map();
 
-      for (const item of rawData) {
-        const cleanUser = cleanGithubUser(item.github);
-        const key = cleanUser.toLowerCase();
-        if (!map.has(key)) {
-          item.github = cleanUser;
-          item.linkedin = cleanLinkedin(item.linkedin);
-          item.redes = parseExtraSocialLinks(item.redes);
-          if (item.x && !item.redes.includes(item.x)) item.redes.push(item.x);
-          delete item.x;
-          map.set(key, item);
-        } else {
-          const existing = map.get(key);
-          if (item.linkedin && cleanLinkedin(item.linkedin)) existing.linkedin = cleanLinkedin(item.linkedin);
-          if (item.rol && item.rol !== 'Tripulante de la Comunidad') existing.rol = item.rol;
-          if (item.motivacion && !item.motivacion.startsWith('Aporte en PR')) existing.motivacion = item.motivacion;
-          if (item.redes) {
-            for (const r of parseExtraSocialLinks(item.redes)) {
-              if (!existing.redes.includes(r)) existing.redes.push(r);
-            }
-          }
+  for (const item of rawData) {
+    const cleanUser = cleanGithubUser(item.github);
+    const key = cleanUser.toLowerCase();
+    if (!map.has(key)) {
+      item.github = cleanUser;
+      item.linkedin = cleanLinkedin(item.linkedin);
+      item.redes = parseExtraSocialLinks(item.redes);
+      if (item.x && !item.redes.includes(item.x)) item.redes.push(item.x);
+      delete item.x;
+      map.set(key, item);
+    } else {
+      const existing = map.get(key);
+      if (item.linkedin && cleanLinkedin(item.linkedin)) existing.linkedin = cleanLinkedin(item.linkedin);
+      if (item.rol && item.rol !== 'Tripulante de la Comunidad') existing.rol = item.rol;
+      if (item.motivacion && !item.motivacion.startsWith('Aporte en PR')) existing.motivacion = item.motivacion;
+      if (item.redes) {
+        for (const r of parseExtraSocialLinks(item.redes)) {
+          if (!existing.redes.includes(r)) existing.redes.push(r);
         }
       }
-
-      const instructorsList = [];
-      const students = [];
-
-      let orderIndex = 0;
-      for (const item of map.values()) {
-        const isInstructor = INSTRUCTORS.includes(item.github.toLowerCase());
-        if (isInstructor) {
-          item.rango = '⚓ Capitán K8s';
-          instructorsList.push(item);
-        } else {
-          const evalResult = evaluateUserProgress(item.github, officialChallenges);
-          item.rango = evalResult.rango;
-          item.puntos = evalResult.points;
-          item.semanasCompletas = evalResult.completedWeeksCount;
-          item.progresoTexto = evalResult.summaryText;
-          item.hasPortfolioDir = evalResult.hasPortfolioDir;
-          item.userFolderName = evalResult.userFolderName;
-          item._evalResult = evalResult;
-          item._order = orderIndex++;
-          students.push(item);
-        }
-      }
-
-      students.sort((a, b) => {
-        if (b.puntos !== a.puntos) return b.puntos - a.puntos;
-        return a._order - b._order;
-      });
-
-      const cleanJsonList = [];
-      for (const inst of instructorsList) {
-        cleanJsonList.push({
-          github: inst.github,
-          nombre: inst.nombre,
-          rol: inst.rol,
-          linkedin: inst.linkedin || '',
-          redes: inst.redes || [],
-          rango: inst.rango,
-          motivacion: inst.motivacion
-        });
-      }
-      for (const s of students) {
-        cleanJsonList.push({
-          github: s.github,
-          nombre: s.nombre,
-          rol: s.rol,
-          linkedin: s.linkedin || '',
-          redes: s.redes || [],
-          rango: s.rango,
-          puntos: s.puntos,
-          motivacion: s.motivacion
-        });
-      }
-
-      return {
-        cleanJsonList,
-        students,
-        instructorsList,
-        officialChallenges
-      };
     }
+  }
 
-    const BADGE_VISUALS = {
-      'semana-00': {
-        label: 'DOCKER &amp; OCI',
-        sub: 'SEMANA 00',
-        gradStart: '#38BDF8',
-        gradEnd: '#0284C7',
-        icon: `<rect x="86" y="70" width="14" height="12" rx="2" fill="currentColor" opacity="0.95"/>
+  const instructorsList = [];
+  const students = [];
+
+  let orderIndex = 0;
+  for (const item of map.values()) {
+    const isInstructor = INSTRUCTORS.includes(item.github.toLowerCase());
+    if (isInstructor) {
+      item.rango = '⚓ Capitán K8s';
+      instructorsList.push(item);
+    } else {
+      const evalResult = evaluateUserProgress(item.github, officialChallenges);
+      item.rango = evalResult.rango;
+      item.puntos = evalResult.points;
+      item.semanasCompletas = evalResult.completedWeeksCount;
+      item.progresoTexto = evalResult.summaryText;
+      item.hasPortfolioDir = evalResult.hasPortfolioDir;
+      item.userFolderName = evalResult.userFolderName;
+      item._evalResult = evalResult;
+      item._order = orderIndex++;
+      students.push(item);
+    }
+  }
+
+  students.sort((a, b) => {
+    if (b.puntos !== a.puntos) return b.puntos - a.puntos;
+    return a._order - b._order;
+  });
+
+  const cleanJsonList = [];
+  for (const inst of instructorsList) {
+    cleanJsonList.push({
+      github: inst.github,
+      nombre: inst.nombre,
+      rol: inst.rol,
+      linkedin: inst.linkedin || '',
+      redes: inst.redes || [],
+      rango: inst.rango,
+      motivacion: inst.motivacion
+    });
+  }
+  for (const s of students) {
+    cleanJsonList.push({
+      github: s.github,
+      nombre: s.nombre,
+      rol: s.rol,
+      linkedin: s.linkedin || '',
+      redes: s.redes || [],
+      rango: s.rango,
+      puntos: s.puntos,
+      motivacion: s.motivacion
+    });
+  }
+
+  return {
+    cleanJsonList,
+    students,
+    instructorsList,
+    officialChallenges
+  };
+}
+
+const BADGE_VISUALS = {
+  'semana-00': {
+    label: 'DOCKER &amp; OCI',
+    sub: 'SEMANA 00',
+    gradStart: '#38BDF8',
+    gradEnd: '#0284C7',
+    icon: `<rect x="86" y="70" width="14" height="12" rx="2" fill="currentColor" opacity="0.95"/>
       <rect x="103" y="70" width="14" height="12" rx="2" fill="currentColor" opacity="0.95"/>
       <rect x="120" y="70" width="14" height="12" rx="2" fill="currentColor" opacity="0.85"/>
       <rect x="94" y="55" width="14" height="12" rx="2" fill="currentColor" opacity="0.85"/>
       <rect x="111" y="55" width="14" height="12" rx="2" fill="currentColor" opacity="0.95"/>
       <path d="M80 87 h60 c0 12 -10 21 -30 21 c-20 0 -30 -9 -30 -21 z" fill="currentColor" opacity="0.95"/>`
-      },
-      'semana-01': {
-        label: 'K8S PODS',
-        sub: 'SEMANA 01',
-        gradStart: '#60A5FA',
-        gradEnd: '#2563EB',
-        icon: `<circle cx="110" cy="82" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/>
+  },
+  'semana-01': {
+    label: 'K8S PODS',
+    sub: 'SEMANA 01',
+    gradStart: '#60A5FA',
+    gradEnd: '#2563EB',
+    icon: `<circle cx="110" cy="82" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/>
       <circle cx="110" cy="82" r="6" fill="currentColor"/>
       <line x1="110" y1="57" x2="110" y2="107" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
       <line x1="88" y1="70" x2="132" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
       <line x1="132" y1="70" x2="88" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>`
-      },
-      'semana-02': {
-        label: 'DEPLOYMENTS',
-        sub: 'SEMANA 02',
-        gradStart: '#34D399',
-        gradEnd: '#059669',
-        icon: `<path d="M90 76 a22 22 0 0 1 36 -8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+  },
+  'semana-02': {
+    label: 'DEPLOYMENTS',
+    sub: 'SEMANA 02',
+    gradStart: '#34D399',
+    gradEnd: '#059669',
+    icon: `<path d="M90 76 a22 22 0 0 1 36 -8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
       <polygon points="129,63 130,75 119,71" fill="currentColor"/>
       <path d="M130 88 a22 22 0 0 1 -36 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
       <polygon points="91,101 90,89 101,93" fill="currentColor"/>
       <rect x="103" y="75" width="14" height="14" rx="3" fill="currentColor"/>`
-      },
-      'semana-03': {
-        label: 'GATEWAY API',
-        sub: 'SEMANA 03',
-        gradStart: '#22D3EE',
-        gradEnd: '#0891B2',
-        icon: `<circle cx="110" cy="66" r="8" fill="currentColor"/>
+  },
+  'semana-03': {
+    label: 'GATEWAY API',
+    sub: 'SEMANA 03',
+    gradStart: '#22D3EE',
+    gradEnd: '#0891B2',
+    icon: `<circle cx="110" cy="66" r="8" fill="currentColor"/>
       <circle cx="86" cy="96" r="7" fill="currentColor" opacity="0.9"/>
       <circle cx="110" cy="99" r="7" fill="currentColor" opacity="0.9"/>
       <circle cx="134" cy="96" r="7" fill="currentColor" opacity="0.9"/>
       <line x1="110" y1="74" x2="86" y2="90" stroke="currentColor" stroke-width="3.5"/>
       <line x1="110" y1="74" x2="110" y2="92" stroke="currentColor" stroke-width="3.5"/>
       <line x1="110" y1="74" x2="134" y2="90" stroke="currentColor" stroke-width="3.5"/>`
-      },
-      'semana-04': {
-        label: 'CONFIG &amp; PV',
-        sub: 'SEMANA 04',
-        gradStart: '#A78BFA',
-        gradEnd: '#7C3AED',
-        icon: `<ellipse cx="110" cy="66" rx="22" ry="7" fill="currentColor" opacity="0.95"/>
+  },
+  'semana-04': {
+    label: 'CONFIG &amp; PV',
+    sub: 'SEMANA 04',
+    gradStart: '#A78BFA',
+    gradEnd: '#7C3AED',
+    icon: `<ellipse cx="110" cy="66" rx="22" ry="7" fill="currentColor" opacity="0.95"/>
       <path d="M88 66 v14 c0 4 10 7 22 7 s22 -3 22 -7 v-14" fill="none" stroke="currentColor" stroke-width="4"/>
       <path d="M88 80 v14 c0 4 10 7 22 7 s22 -3 22 -7 v-14" fill="none" stroke="currentColor" stroke-width="4"/>`
-      },
-      'semana-05': {
-        label: 'SECURITY RBAC',
-        sub: 'SEMANA 05',
-        gradStart: '#FBBF24',
-        gradEnd: '#D97706',
-        icon: `<path d="M110 57 L133 66 V83 C133 96 122 104 110 108 C98 104 87 96 87 83 V66 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+  },
+  'semana-05': {
+    label: 'SECURITY RBAC',
+    sub: 'SEMANA 05',
+    gradStart: '#FBBF24',
+    gradEnd: '#D97706',
+    icon: `<path d="M110 57 L133 66 V83 C133 96 122 104 110 108 C98 104 87 96 87 83 V66 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
       <path d="M101 82 L107 88 L120 74" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
-      },
-      'semana-06': {
-        label: 'HELM CHART',
-        sub: 'SEMANA 06',
-        gradStart: '#F472B6',
-        gradEnd: '#DB2777',
-        icon: `<polygon points="110,56 117,71 134,73 121,84 125,101 110,93 95,101 99,84 86,73 103,71" fill="currentColor" opacity="0.95"/>`
-      }
-    };
+  },
+  'semana-06': {
+    label: 'HELM CHART',
+    sub: 'SEMANA 06',
+    gradStart: '#F472B6',
+    gradEnd: '#DB2777',
+    icon: `<polygon points="110,56 117,71 134,73 121,84 125,101 110,93 95,101 99,84 86,73 103,71" fill="currentColor" opacity="0.95"/>`
+  }
+};
 
-    function buildModuleBadgeSvg(weekKey, state) {
-      const vis = BADGE_VISUALS[weekKey] || BADGE_VISUALS['semana-01'];
-      const isDone = state === 'completado';
-      const isProg = state === 'progreso';
+function buildModuleBadgeSvg(weekKey, state) {
+  const vis = BADGE_VISUALS[weekKey] || BADGE_VISUALS['semana-01'];
+  const isDone = state === 'completado';
+  const isProg = state === 'progreso';
 
-      const borderStart = isDone ? '#FDE047' : isProg ? '#FBBF24' : '#334155';
-      const borderEnd = isDone ? vis.gradStart : isProg ? '#D97706' : '#1E293B';
-      const bgTop = '#0B1120';
-      const bgBottom = isDone ? '#162238' : isProg ? '#1C1917' : '#111827';
-      const iconColor = isDone ? vis.gradStart : isProg ? '#FBBF24' : '#64748B';
-      const ribbonFill = isDone ? vis.gradEnd : isProg ? '#B45309' : '#1E293B';
-      const statusBg = isDone ? '#10B981' : isProg ? '#F59E0B' : '#334155';
-      const statusText = isDone ? '✓ VERIFICADO' : isProg ? '⏳ EN PROGRESO' : '🔒 PRÓXIMAMENTE';
-      const statusFg = isDone || isProg ? '#FFFFFF' : '#94A3B8';
-      const issuerColor = isDone ? '#FDE047' : isProg ? '#FDE68A' : '#94A3B8';
-      const subColor = isDone ? '#FDE047' : isProg ? '#FDE68A' : '#94A3B8';
-      const opacity = isDone || isProg ? '1' : '0.58';
-      const stars = isDone
-        ? `<text x="110" y="203" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" fill="#FDE047" letter-spacing="2.5">★ ★ ★</text>`
-        : '';
+  const borderStart = isDone ? '#FDE047' : isProg ? '#FBBF24' : '#334155';
+  const borderEnd = isDone ? vis.gradStart : isProg ? '#D97706' : '#1E293B';
+  const bgTop = '#0B1120';
+  const bgBottom = isDone ? '#162238' : isProg ? '#1C1917' : '#111827';
+  const iconColor = isDone ? vis.gradStart : isProg ? '#FBBF24' : '#64748B';
+  const ribbonFill = isDone ? vis.gradEnd : isProg ? '#B45309' : '#1E293B';
+  const statusBg = isDone ? '#10B981' : isProg ? '#F59E0B' : '#334155';
+  const statusText = isDone ? '✓ VERIFICADO' : isProg ? '⏳ EN PROGRESO' : '🔒 PRÓXIMAMENTE';
+  const statusFg = isDone || isProg ? '#FFFFFF' : '#94A3B8';
+  const issuerColor = isDone ? '#FDE047' : isProg ? '#FDE68A' : '#94A3B8';
+  const subColor = isDone ? '#FDE047' : isProg ? '#FDE68A' : '#94A3B8';
+  const opacity = isDone || isProg ? '1' : '0.58';
+  const stars = isDone
+    ? `<text x="110" y="203" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" fill="#FDE047" letter-spacing="2.5">★ ★ ★</text>`
+    : '';
 
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 245" width="220" height="245">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 245" width="220" height="245">
   <defs>
     <linearGradient id="b_${weekKey}_${state}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${borderStart}"/>
@@ -1806,75 +1839,75 @@ ${rows}
     ${stars}
   </g>
 </svg>\n`;
-    }
+}
 
-    const SPECIAL_HEX_BADGES = {
-      'rango-marinero': {
-        issuer: 'RANGO BRONCE',
-        sub: 'TRIPULACIÓN K8S',
-        label: 'MARINERO',
-        pill: '⛵ EN TRAVESÍA',
-        footer: 'KUBECAFÉ',
-        borderTop: '#FDBA74',
-        gradStart: '#EA580C',
-        gradEnd: '#9A3412',
-        pillBg: '#B45309',
-        accent: '#FDBA74',
-        stars: '★',
-        icon: `<path d="M110 56 L110 96 M110 58 L132 88 L110 88 Z M88 94 Q110 106 132 94 L126 104 Q110 110 94 104 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`
-      },
-      'rango-timonel': {
-        issuer: 'RANGO PLATA',
-        sub: 'TRIPULACIÓN K8S',
-        label: 'TIMONEL K8S',
-        pill: '🧭 NAVEGANTE',
-        footer: 'KUBECAFÉ',
-        borderTop: '#F8FAFC',
-        gradStart: '#CBD5E1',
-        gradEnd: '#475569',
-        pillBg: '#64748B',
-        accent: '#E2E8F0',
-        stars: '★ ★',
-        icon: `<circle cx="110" cy="82" r="20" fill="none" stroke="currentColor" stroke-width="4"/>
+const SPECIAL_HEX_BADGES = {
+  'rango-marinero': {
+    issuer: 'RANGO BRONCE',
+    sub: 'TRIPULACIÓN K8S',
+    label: 'MARINERO',
+    pill: '⛵ EN TRAVESÍA',
+    footer: 'KUBECAFÉ',
+    borderTop: '#FDBA74',
+    gradStart: '#EA580C',
+    gradEnd: '#9A3412',
+    pillBg: '#B45309',
+    accent: '#FDBA74',
+    stars: '★',
+    icon: `<path d="M110 56 L110 96 M110 58 L132 88 L110 88 Z M88 94 Q110 106 132 94 L126 104 Q110 110 94 104 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`
+  },
+  'rango-timonel': {
+    issuer: 'RANGO PLATA',
+    sub: 'TRIPULACIÓN K8S',
+    label: 'TIMONEL K8S',
+    pill: '🧭 NAVEGANTE',
+    footer: 'KUBECAFÉ',
+    borderTop: '#F8FAFC',
+    gradStart: '#CBD5E1',
+    gradEnd: '#475569',
+    pillBg: '#64748B',
+    accent: '#E2E8F0',
+    stars: '★ ★',
+    icon: `<circle cx="110" cy="82" r="20" fill="none" stroke="currentColor" stroke-width="4"/>
       <polygon points="110,65 115,82 110,99 105,82" fill="currentColor"/>
       <circle cx="110" cy="82" r="4" fill="#0B1120"/>`
-      },
-      'rango-capitan': {
-        issuer: 'RANGO ORO',
-        sub: 'MAESTRÍA K8S',
-        label: 'CAPITÁN K8S',
-        pill: '⚓ COMANDANTE',
-        footer: 'KUBECAFÉ',
-        borderTop: '#FEF08A',
-        gradStart: '#FACC15',
-        gradEnd: '#B45309',
-        pillBg: '#CA8A04',
-        accent: '#FDE047',
-        stars: '★ ★ ★',
-        icon: `<circle cx="110" cy="63" r="5" fill="none" stroke="currentColor" stroke-width="3.5"/>
+  },
+  'rango-capitan': {
+    issuer: 'RANGO ORO',
+    sub: 'MAESTRÍA K8S',
+    label: 'CAPITÁN K8S',
+    pill: '⚓ COMANDANTE',
+    footer: 'KUBECAFÉ',
+    borderTop: '#FEF08A',
+    gradStart: '#FACC15',
+    gradEnd: '#B45309',
+    pillBg: '#CA8A04',
+    accent: '#FDE047',
+    stars: '★ ★ ★',
+    icon: `<circle cx="110" cy="63" r="5" fill="none" stroke="currentColor" stroke-width="3.5"/>
       <line x1="110" y1="68" x2="110" y2="103" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
       <line x1="97" y1="76" x2="123" y2="76" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M90 90 Q110 108 130 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`
-      },
-      'cncf-medellin': {
-        issuer: 'CAPÍTULO OFICIAL',
-        sub: 'COLOMBIA',
-        label: 'CNCF MEDELLÍN',
-        pill: '🇨🇴 COMUNIDAD',
-        footer: 'CLOUD NATIVE',
-        borderTop: '#FDE047',
-        gradStart: '#2DD4BF',
-        gradEnd: '#0D9488',
-        pillBg: '#0D9488',
-        accent: '#FDE047',
-        stars: '★ ★ ★',
-        icon: `<rect x="89" y="64" width="42" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/>
+  },
+  'cncf-medellin': {
+    issuer: 'CAPÍTULO OFICIAL',
+    sub: 'COLOMBIA',
+    label: 'CNCF MEDELLÍN',
+    pill: '🇨🇴 COMUNIDAD',
+    footer: 'CLOUD NATIVE',
+    borderTop: '#FDE047',
+    gradStart: '#2DD4BF',
+    gradEnd: '#0D9488',
+    pillBg: '#0D9488',
+    accent: '#FDE047',
+    stars: '★ ★ ★',
+    icon: `<rect x="89" y="64" width="42" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/>
       <path d="M101 82 L107 88 L120 75" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
-      }
-    };
+  }
+};
 
-    function buildSpecialBadgeSvg(key, cfg) {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 245" width="220" height="245">
+function buildSpecialBadgeSvg(key, cfg) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 245" width="220" height="245">
   <defs>
     <linearGradient id="sb_${key}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${cfg.borderTop}"/>
@@ -1902,10 +1935,10 @@ ${rows}
   <text x="110" y="190" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7" font-weight="700" fill="#CBD5E1" opacity="0.95" letter-spacing="1.0">${cfg.footer}</text>
   <text x="110" y="203" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" fill="${cfg.accent}" letter-spacing="2.5">${cfg.stars}</text>
 </svg>\n`;
-    }
+}
 
-    function buildPortfolioBannerSvg() {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 135" width="900" height="135">
+function buildPortfolioBannerSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 135" width="900" height="135">
   <defs>
     <linearGradient id="bannerBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B1120"/>
@@ -1935,69 +1968,70 @@ ${rows}
   <rect x="260" y="88" width="380" height="2" rx="1" fill="url(#bannerAccent)" opacity="0.85"/>
   <text x="450" y="110" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700" fill="#93C5FD" letter-spacing="2.2">DE CERO A CAPITÁN EN KUBERNETES</text>
 </svg>\n`;
+}
+
+function ensureInsigniasSvgs() {
+  fs.mkdirSync(INSIGNIAS_DIR, { recursive: true });
+  const states = ['completado', 'progreso', 'bloqueado'];
+  for (const weekKey of Object.keys(WEEK_METADATA)) {
+    for (const state of states) {
+      const filePath = path.join(INSIGNIAS_DIR, `${weekKey}-${state}.svg`);
+      fs.writeFileSync(filePath, buildModuleBadgeSvg(weekKey, state), 'utf8');
     }
+  }
+  for (const [key, cfg] of Object.entries(SPECIAL_HEX_BADGES)) {
+    const filePath = path.join(INSIGNIAS_DIR, `${key}.svg`);
+    fs.writeFileSync(filePath, buildSpecialBadgeSvg(key, cfg), 'utf8');
+  }
+  fs.writeFileSync(path.join(INSIGNIAS_DIR, 'banner-portafolio.svg'), buildPortfolioBannerSvg(), 'utf8');
+}
 
-    function ensureInsigniasSvgs() {
-      fs.mkdirSync(INSIGNIAS_DIR, { recursive: true });
-      const states = ['completado', 'progreso', 'bloqueado'];
-      for (const weekKey of Object.keys(WEEK_METADATA)) {
-        for (const state of states) {
-          const filePath = path.join(INSIGNIAS_DIR, `${weekKey}-${state}.svg`);
-          fs.writeFileSync(filePath, buildModuleBadgeSvg(weekKey, state), 'utf8');
-        }
-      }
-      for (const [key, cfg] of Object.entries(SPECIAL_HEX_BADGES)) {
-        const filePath = path.join(INSIGNIAS_DIR, `${key}.svg`);
-        fs.writeFileSync(filePath, buildSpecialBadgeSvg(key, cfg), 'utf8');
-      }
-      fs.writeFileSync(path.join(INSIGNIAS_DIR, 'banner-portafolio.svg'), buildPortfolioBannerSvg(), 'utf8');
+function syncAllFiles(rawData) {
+  ensureInsigniasSvgs();
+  const { cleanJsonList, students, instructorsList, officialChallenges } = processAndSortData(rawData);
+  fs.writeFileSync(JSON_PATH, JSON.stringify(cleanJsonList, null, 2) + '\n', 'utf8');
+
+  // Generar el README.md de Portafolio Profesional para cada estudiante con carpeta en soluciones-retos/
+  for (const s of students) {
+    if (s.hasPortfolioDir && s._evalResult) {
+      generateStudentPortfolioReadme(s, s._evalResult);
     }
+  }
 
-    function syncAllFiles(rawData) {
-      ensureInsigniasSvgs();
-      const { cleanJsonList, students, instructorsList, officialChallenges } = processAndSortData(rawData);
-      fs.writeFileSync(JSON_PATH, JSON.stringify(cleanJsonList, null, 2) + '\n', 'utf8');
+  const md = renderAsistentesMarkdown(students, instructorsList, officialChallenges);
+  fs.writeFileSync(MD_PATH, md, 'utf8');
+  if (fs.existsSync(README_PATH)) {
+    const readme = fs.readFileSync(README_PATH, 'utf8');
+    fs.writeFileSync(README_PATH, updateReadmeWithMosaic(students, readme, instructorsList), 'utf8');
+  }
+  return { cleanJsonList, students, instructorsList, officialChallenges };
+}
 
-      // Generar el README.md de Portafolio Profesional para cada estudiante con carpeta en soluciones-retos/
-      for (const s of students) {
-        if (s.hasPortfolioDir && s._evalResult) {
-          generateStudentPortfolioReadme(s, s._evalResult);
-        }
-      }
+if (require.main === module) {
+  const data = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
+  const { students } = syncAllFiles(data);
+  const withPortfolio = students.filter(s => s.hasPortfolioDir).length;
+  console.log(`✅ ASISTENTES.md, README.md y ${withPortfolio} Portafolios Profesionales actualizados (${students.length} estudiantes).`);
+}
 
-      const md = renderAsistentesMarkdown(students, instructorsList, officialChallenges);
-      fs.writeFileSync(MD_PATH, md, 'utf8');
-      if (fs.existsSync(README_PATH)) {
-        const readme = fs.readFileSync(README_PATH, 'utf8');
-        fs.writeFileSync(README_PATH, updateReadmeWithMosaic(students, readme, instructorsList), 'utf8');
-      }
-      return { cleanJsonList, students, instructorsList, officialChallenges };
-    }
-
-    if (require.main === module) {
-      const data = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
-      const { students } = syncAllFiles(data);
-      const withPortfolio = students.filter(s => s.hasPortfolioDir).length;
-      console.log(`✅ ASISTENTES.md, README.md y ${withPortfolio} Portafolios Profesionales actualizados (${students.length} estudiantes).`);
-    }
-
-    module.exports = {
-      INSTRUCTORS,
-      WEEK_METADATA,
-      BITACORA_DROPDOWN_OPTIONS,
-      CHALLENGE_VALIDATORS,
-      cleanGithubUser,
-      isValidGithubUsername,
-      sanitizeText,
-      cleanLinkedin,
-      parseExtraSocialLinks,
-      discoverOfficialChallenges,
-      evaluateUserProgress,
-      buildShareLinks,
-      buildBitacoraIssueUrl,
-      generateStudentPortfolioReadme,
-      processAndSortData,
-      syncAllFiles,
-      updateReadmeWithMosaic,
-      renderAsistentesMarkdown
-    };
+module.exports = {
+  INSTRUCTORS,
+  WEEK_METADATA,
+  BITACORA_DROPDOWN_OPTIONS,
+  CHALLENGE_VALIDATORS,
+  cleanGithubUser,
+  isValidGithubUsername,
+  sanitizeText,
+  sanitizeUrlForMarkdown,
+  cleanLinkedin,
+  parseExtraSocialLinks,
+  discoverOfficialChallenges,
+  evaluateUserProgress,
+  buildShareLinks,
+  buildBitacoraIssueUrl,
+  generateStudentPortfolioReadme,
+  processAndSortData,
+  syncAllFiles,
+  updateReadmeWithMosaic,
+  renderAsistentesMarkdown
+};

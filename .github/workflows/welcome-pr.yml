@@ -17,8 +17,18 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
+            const marker = '<!-- welcome-pr-k8s -->';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              per_page: 50
+            });
+            if (comments.some(c => (c.body || '').includes(marker))) {
+              return;
+            }
             const user = context.payload.pull_request.user.login;
-            const comment = `### 🎉 ¡Hola @${user}! Gracias por tu aporte a Cloud Native Medellín 🏔️☕
+            const comment = `${marker}\n### 🎉 ¡Hola @${user}! Gracias por tu aporte a Cloud Native Medellín 🏔️☕
 
             ¡Qué alegría tenerte aprendiendo en comunidad en este workshop de **De Cero a Capitán en Kubernetes**!
 
