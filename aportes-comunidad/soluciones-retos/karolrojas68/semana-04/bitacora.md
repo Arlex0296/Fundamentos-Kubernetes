@@ -20,7 +20,6 @@ Lo más retador fue resolver el Reto 03 con un PVC atascado en estado `Pending`.
 
 ## 3️⃣ 💻 Comandos y herramientas que practiqué
 
-```bash
 ROTO 01-configmap-clave-inexistente
 
 diágnosticar Error:
@@ -144,7 +143,6 @@ Corrección:
 - **Causa raíz:** El Pod web-reto-05 quedaba bloqueado en ContainerCreating debido a que la proyección del volumen html-vol especificaba key: menu.html en volumes[0].configMap.items, mientras que el ConfigMap menu-html-reto-05 registraba el archivo bajo el identificador pagina.html.
 - **Solución:** Se alineó el atributo key a pagina.html manteniendo path: index.html para que el archivo se exponga como el index de Nginx, y se corrigió la sangría YAML.
 - **Aprendizaje:** Al proyectar selecciones específicas de un ConfigMap mediante items, Kubelet exige correspondencia exacta con las claves definidas en data. Mapear una clave inexistente interrumpe la fase de montaje del sistema de archivos previo a la inicialización del contenedor.
-```
 
 ---
 

@@ -23,7 +23,6 @@ Tambein creo que el tema de identación es algo en lo cual cualquier persona pue
 
 ## 3️⃣ 💻 Comandos y herramientas que practiqué
 
-```bash
 ROTO 01-deployment-selector-roto.yaml
 
 Con el archivo erroneo
@@ -91,7 +90,6 @@ Se valida deployments correctos
 Se validan pods de la app de pagos
 
 <img width="376" height="61" alt="image" src="https://github.com/user-attachments/assets/068be5f0-3f81-4666-b29a-c3d72061e156" />
-```
 
 ---
 

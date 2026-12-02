@@ -66,7 +66,7 @@ body:
     id: comandos
     attributes:
       label: "5️⃣ 💻 Comandos o herramientas que practicaste (Opcional)"
-      description: "Pega aquí los comandos de Docker, kubectl, Kind o herramientas de terminal que más te sirvieron esta semana."
+      description: "Pega aquí los comandos de Docker, kubectl, Kind o terminal que más te sirvieron esta semana. También puedes arrastrar capturas de pantalla o usar bloques Markdown."
       placeholder: |
         kubectl get pods -o wide
         kubectl describe pod reto-01-imagen

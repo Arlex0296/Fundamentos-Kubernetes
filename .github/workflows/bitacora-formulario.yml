@@ -90,8 +90,9 @@ jobs:
             fs.mkdirSync(weekDirPath, { recursive: true });
 
             const today = new Date().toISOString().split('T')[0];
+            const hasRichMarkdown = /<img\s|!\[[^\]]*\]\(|```|^\s*#{1,6}\s|^\s*-\s+\*\*/m.test(comandos);
             const comandosBlock = comandos
-              ? `\`\`\`bash\n${comandos}\n\`\`\``
+              ? (hasRichMarkdown ? comandos : `\`\`\`bash\n${comandos}\n\`\`\``)
               : `\`\`\`bash\nkubectl get pods -o wide\nkubectl describe pod <nombre-pod>\n\`\`\``;
             const aplicacionBlock = aplicacion || 'Seguir practicando en los laboratorios del workshop y aplicando buenas prácticas Cloud Native.';
 

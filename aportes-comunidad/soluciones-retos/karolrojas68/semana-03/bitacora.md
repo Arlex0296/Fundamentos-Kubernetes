@@ -20,7 +20,6 @@ Lo más retador fue diagnosticar el **Reto 04**, donde HTTPRoute no enrutaba tr�
 
 ## 3️⃣ 💻 Comandos y herramientas que practiqué
 
-```bash
 ROTO 01-service-selector-roto
 
 consultar los endpoints
@@ -108,7 +107,6 @@ Se corrige el puerto y gateway:
 - **Causa raíz:** El recurso `HTTPRoute` apuntaba en `parentRefs` a un Gateway inexistente (`gateway-fantasma`) y en `backendRefs` al puerto `8080`, cuando `cocina-svc` responde en el puerto `80`. Además, la API extendida requería la instalación previa de los CRDs de Gateway API (`gateway.networking.k8s.io/v1`).
 - **Solución:** Se instalaron los CRDs estándar de Gateway API, se reasignó `parentRefs.name` a `kubecafe-gateway`, se corrigió el puerto en `backendRefs.port` a `80` y se ajustó la sangría de YAML.
 - **Aprendizaje:** La Gateway API desacopla las responsabilidades de infraestructura y aplicación: el objeto `Gateway` maneja los puntos de entrada, mientras que los `HTTPRoute` enlazan las rutas URL (`/api`) con los servicios correspondientes mediante `parentRefs` (entrada) y `backendRefs` (destino).
-```
 
 ---
 

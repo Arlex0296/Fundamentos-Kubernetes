@@ -20,7 +20,6 @@ El reto más interesante fue el de recursos (reto-03), donde un Pod se quedaba e
 
 ## 3️⃣ 💻 Comandos y herramientas que practiqué
 
-```bash
 kubectl apply -f 
 kubectl get pods
 kubectl describe pod reto-03-exigente
@@ -31,7 +30,6 @@ kubectl logs reto-02-crash
 <img width="221" height="142" alt="image" src="https://github.com/user-attachments/assets/500681dd-505c-482d-94e5-ec24223f9f6f" />
 
 <img width="328" height="107" alt="image" src="https://github.com/user-attachments/assets/17200cf7-b9af-4596-836e-d7a5b96914d4" />
-```
 
 ---
 
