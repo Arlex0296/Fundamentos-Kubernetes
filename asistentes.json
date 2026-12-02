@@ -91,7 +91,7 @@
     "linkedin": "",
     "redes": [],
     "rango": "🧭 Timonel K8s",
-    "puntos": 260,
+    "puntos": 250,
     "motivacion": "Aporte en PR #109: Solución retos semana 00 - Arlex0296"
   },
   {
@@ -205,16 +205,6 @@
     "motivacion": "Aprender sobre Docker y Kubernete. Aprovechadno al maximo estos cursos"
   },
   {
-    "github": "jsanch89",
-    "nombre": "Julian Andres Sanchez Alzate",
-    "rol": "Backend developer",
-    "linkedin": "",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 60,
-    "motivacion": "Profundizar conceptos de Kubernetes."
-  },
-  {
     "github": "Erica1912",
     "nombre": "Erica Andrea Ruiz Tabarez",
     "rol": "DevOps Engineer",
@@ -235,13 +225,23 @@
     "motivacion": "Fortalecer conceptos básicos de Kubernetes y mejorar habilidades a través de ejercicios prácticos."
   },
   {
+    "github": "jsanch89",
+    "nombre": "Julian Andres Sanchez Alzate",
+    "rol": "Backend developer",
+    "linkedin": "",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 50,
+    "motivacion": "Profundizar conceptos de Kubernetes."
+  },
+  {
     "github": "sanjavier88",
     "nombre": "Jorge Alberto Monsalve Ruiz",
     "rol": "Estudiante",
     "linkedin": "",
     "redes": [],
     "rango": "⛵ Marinero",
-    "puntos": 50,
+    "puntos": 40,
     "motivacion": "No tengo conocimiento de la nube, así que con el curso espero poder aprender a utilizarla."
   },
   {

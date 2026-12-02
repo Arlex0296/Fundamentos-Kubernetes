@@ -26,12 +26,12 @@
     </td>
     <td align="center" width="140">
       <sub>⚡ <b>PUNTAJE TOTAL</b></sub><br/>
-      <h3><code>260 XP</code></h3>
+      <h3><code>250 XP</code></h3>
       <sub>Verificado • Cloud Native Medellín</sub>
     </td>
     <td align="center" width="140">
       <sub>🛠️ <b>RETOS RESUELTOS</b></sub><br/>
-      <h3><code>21</code></h3>
+      <h3><code>20</code></h3>
       <sub>Troubleshooting</sub>
     </td>
     <td align="center" width="140">
@@ -55,7 +55,7 @@
 
 <div align="center">
 
-<a href="./semana-00" title="🐳 Semana 00: Fundamentos de Docker (De Código a Contenedor)"><img src="../../../recursos/insignias/semana-00-completado.svg" width="175" alt="🐳 Semana 00: Fundamentos de Docker (De Código a Contenedor)"/></a>
+<a href="./semana-00" title="🐳 Semana 00: Fundamentos de Docker (De Código a Contenedor)"><img src="../../../recursos/insignias/semana-00-progreso.svg" width="175" alt="🐳 Semana 00: Fundamentos de Docker (De Código a Contenedor)"/></a>
 <a href="./semana-01" title="🌱 Semana 01: Arquitectura de Kubernetes y Pods"><img src="../../../recursos/insignias/semana-01-completado.svg" width="175" alt="🌱 Semana 01: Arquitectura de Kubernetes y Pods"/></a>
 <a href="./semana-02" title="🔄 Semana 02: Deployments, Réplicas y Autorreparación"><img src="../../../recursos/insignias/semana-02-completado.svg" width="175" alt="🔄 Semana 02: Deployments, Réplicas y Autorreparación"/></a>
 <a href="./semana-03" title="🌐 Semana 03: Redes en Kubernetes (Services y Gateway API)"><img src="../../../recursos/insignias/semana-03-completado.svg" width="175" alt="🌐 Semana 03: Redes en Kubernetes (Services y Gateway API)"/></a>
@@ -73,7 +73,7 @@ Cada entrega en este portafolio es validada automáticamente por el motor de int
 
 | Módulo & Habilidades Practicadas | Progreso | Evidencias | Bitácora (+10 XP) |
 | :--- | :---: | :---: | :---: |
-| **🐳 Semana 00: Fundamentos de Docker (De Código a Contenedor)**<br/><sub>Dockerfile, imágenes OCI, seguridad rootless, .dockerignore y redes en contenedores</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>5/5</b> · <code>+50 XP</code></sub> | [📂 Código](./semana-00) | [📔 Leer](./semana-00/bitacora.md) |
+| **🐳 Semana 00: Fundamentos de Docker (De Código a Contenedor)**<br/><sub>Dockerfile, imágenes OCI, seguridad rootless, .dockerignore y redes en contenedores</sub> | 🟨🟨🟨🟨⬜<br/><sub>⏳ <b>4/5</b> · <code>+40 XP</code></sub> | [📂 Código](./semana-00) | [📔 Leer](./semana-00/bitacora.md) |
 | **🌱 Semana 01: Arquitectura de Kubernetes y Pods**<br/><sub>Control Plane, Worker Nodes, kubectl, diagnóstico de Pods (ImagePullBackOff, CrashLoopBackOff, Pending)</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>4/4</b> · <code>+40 XP</code></sub> | [📂 Código](./semana-01) | [📔 Leer](./semana-01/bitacora.md) |
 | **🔄 Semana 02: Deployments, Réplicas y Autorreparación**<br/><sub>ReplicaSets, Deployments, Self-Healing, Rolling Updates con cero caídas y Rollbacks</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>4/4</b> · <code>+40 XP</code></sub> | [📂 Código](./semana-02) | [📔 Leer](./semana-02/bitacora.md) |
 | **🌐 Semana 03: Redes en Kubernetes (Services y Gateway API)**<br/><sub>ClusterIP, NodePort, CoreDNS y enrutamiento HTTP moderno con Gateway API (Gateway y HTTPRoute)</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>4/4</b> · <code>+40 XP</code></sub> | [📂 Código](./semana-03) | [📔 Leer](./semana-03/bitacora.md) |
@@ -122,7 +122,7 @@ Sigue estos **3 sencillos pasos**:
 ```text
 ☸️ ¡Sigo construyendo mi Portafolio Práctico de Docker y Kubernetes en el workshop "De Cero a Capitán en Kubernetes" con la comunidad Cloud Native Medellín (CNCF)! 🏔️☕
 ⠀
-🎖️ Rango actual: 🧭 Timonel K8s (260 XP)
+🎖️ Rango actual: 🧭 Timonel K8s (250 XP)
 ⠀
 📂 Mi Portafolio de Laboratorios y Bitácora verificada:
 https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/Arlex0296
@@ -140,12 +140,12 @@ Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por e
 #Kubernetes #Docker #CloudNative #DevOps #KubeCafe #CNCFMedellin #OpenSource
 ```
 
-2. **Descarga tu Tarjeta PNG en 1 clic** (lista en `1200×630` con tu rango **🧭 Timonel K8s**, tus **260 XP** y tus módulos) o toma una captura de tu cabecera.
+2. **Descarga tu Tarjeta PNG en 1 clic** (lista en `1200×630` con tu rango **🧭 Timonel K8s**, tus **250 XP** y tus módulos) o toma una captura de tu cabecera.
 3. **Pega en LinkedIn, etiqueta a la comunidad y adjunta tu imagen:** Haz clic en el botón de LinkedIn, pega el texto (`Ctrl+V` / `Cmd+V`), busca **`@Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)`** en el desplegable para etiquetarnos y sube tu tarjeta PNG:
 
 <div align="center">
 
-[![Descargar Tarjeta PNG](https://img.shields.io/badge/1._Descargar_Tarjeta_PNG-(1200x630)-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=Arlex0296&nombre=Arlex0296&rol=Tripulante%20de%20la%20Comunidad&rango=%F0%9F%A7%AD%20Timonel%20K8s&xp=260&retos=21&bitacoras=4&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI%2C%F0%9F%8C%B1%20K8s%20Pods%20%26%20Arquitectura%2C%F0%9F%94%84%20K8s%20Deployments%20%26%20Rollouts%2C%F0%9F%8C%90%20K8s%20Services%20%26%20Gateway%20API%2C%F0%9F%92%BE%20K8s%20Config%20%26%20Storage&badges=semana-00%3Acompletado%2Csemana-01%3Acompletado%2Csemana-02%3Acompletado%2Csemana-03%3Acompletado%2Csemana-04%3Aprogreso%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296)
+[![Descargar Tarjeta PNG](https://img.shields.io/badge/1._Descargar_Tarjeta_PNG-(1200x630)-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=Arlex0296&nombre=Arlex0296&rol=Tripulante%20de%20la%20Comunidad&rango=%F0%9F%A7%AD%20Timonel%20K8s&xp=250&retos=20&bitacoras=4&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI%2C%F0%9F%8C%B1%20K8s%20Pods%20%26%20Arquitectura%2C%F0%9F%94%84%20K8s%20Deployments%20%26%20Rollouts%2C%F0%9F%8C%90%20K8s%20Services%20%26%20Gateway%20API%2C%F0%9F%92%BE%20K8s%20Config%20%26%20Storage&badges=semana-00%3Aprogreso%2Csemana-01%3Acompletado%2Csemana-02%3Acompletado%2Csemana-03%3Acompletado%2Csemana-04%3Aprogreso%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296)
 [![Publicar en LinkedIn](https://img.shields.io/badge/2._Abrir_y_Crear_Post_en-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/feed/?shareActive=true)
 
 </div>
@@ -158,9 +158,9 @@ Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por e
 
 <div align="center">
 
-[![Tarjeta PNG](https://img.shields.io/badge/🖼️_Tarjeta_PNG-Para_Redes-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=Arlex0296&nombre=Arlex0296&rol=Tripulante%20de%20la%20Comunidad&rango=%F0%9F%A7%AD%20Timonel%20K8s&xp=260&retos=21&bitacoras=4&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI%2C%F0%9F%8C%B1%20K8s%20Pods%20%26%20Arquitectura%2C%F0%9F%94%84%20K8s%20Deployments%20%26%20Rollouts%2C%F0%9F%8C%90%20K8s%20Services%20%26%20Gateway%20API%2C%F0%9F%92%BE%20K8s%20Config%20%26%20Storage&badges=semana-00%3Acompletado%2Csemana-01%3Acompletado%2Csemana-02%3Acompletado%2Csemana-03%3Acompletado%2Csemana-04%3Aprogreso%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296)
-[![Compartir en WhatsApp](https://img.shields.io/badge/Compartir_en-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://api.whatsapp.com/send?text=%E2%98%B8%EF%B8%8F%20%C2%A1Sigo%20construyendo%20mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20el%20workshop%20%22De%20Cero%20a%20Capit%C3%A1n%20en%20Kubernetes%22%20con%20la%20comunidad%20Cloud%20Native%20Medell%C3%ADn%20(CNCF)!%20%F0%9F%8F%94%EF%B8%8F%E2%98%95%0A%E2%A0%80%0A%F0%9F%8E%96%EF%B8%8F%20Rango%20actual%3A%20%F0%9F%A7%AD%20Timonel%20K8s%20(260%20XP)%0A%E2%A0%80%0A%F0%9F%93%82%20Mi%20Portafolio%20de%20Laboratorios%20y%20Bit%C3%A1cora%20verificada%3A%0Ahttps%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296%0A%E2%A0%80%0AAgradecimientos%20a%20%40Cloud%20Native%20Colombia%20(Armenia%2C%20Bogota%2C%20Cali%2C%20Medellin)%20por%20este%20espacio%20de%20formaci%C3%B3n%20abierta%3A%0A%E2%A0%80%0A%F0%9F%8F%A2%20LinkedIn%3A%20https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fcloud-native-colombia%2F%0A%E2%A0%80%0A%F0%9F%93%B8%20Instagram%3A%20https%3A%2F%2Fwww.instagram.com%2Fcolombiacloudnative%2F%0A%E2%A0%80%0A%E2%96%B6%EF%B8%8F%20YouTube%3A%20https%3A%2F%2Fwww.youtube.com%2F%40CloudNativeColombia%0A%E2%A0%80%0A%F0%9F%94%97%20Cap%C3%ADtulo%20oficial%20CNCF%3A%20https%3A%2F%2Focgroups.dev%2Fcncf%2Fgroup%2F2majk4r%0A%E2%A0%80%0A%23Kubernetes%20%23Docker%20%23CloudNative%20%23DevOps%20%23KubeCafe%20%23CNCFMedellin%20%23OpenSource)
-[![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296&text=%E2%98%B8%EF%B8%8F%20Mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20Cloud%20Native%20Medell%C3%ADn%20(%F0%9F%A7%AD%20Timonel%20K8s%20%E2%80%A2%20260%20XP)%20%F0%9F%8F%94%EF%B8%8F%E2%98%95)
+[![Tarjeta PNG](https://img.shields.io/badge/🖼️_Tarjeta_PNG-Para_Redes-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=Arlex0296&nombre=Arlex0296&rol=Tripulante%20de%20la%20Comunidad&rango=%F0%9F%A7%AD%20Timonel%20K8s&xp=250&retos=20&bitacoras=4&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI%2C%F0%9F%8C%B1%20K8s%20Pods%20%26%20Arquitectura%2C%F0%9F%94%84%20K8s%20Deployments%20%26%20Rollouts%2C%F0%9F%8C%90%20K8s%20Services%20%26%20Gateway%20API%2C%F0%9F%92%BE%20K8s%20Config%20%26%20Storage&badges=semana-00%3Aprogreso%2Csemana-01%3Acompletado%2Csemana-02%3Acompletado%2Csemana-03%3Acompletado%2Csemana-04%3Aprogreso%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296)
+[![Compartir en WhatsApp](https://img.shields.io/badge/Compartir_en-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://api.whatsapp.com/send?text=%E2%98%B8%EF%B8%8F%20%C2%A1Sigo%20construyendo%20mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20el%20workshop%20%22De%20Cero%20a%20Capit%C3%A1n%20en%20Kubernetes%22%20con%20la%20comunidad%20Cloud%20Native%20Medell%C3%ADn%20(CNCF)!%20%F0%9F%8F%94%EF%B8%8F%E2%98%95%0A%E2%A0%80%0A%F0%9F%8E%96%EF%B8%8F%20Rango%20actual%3A%20%F0%9F%A7%AD%20Timonel%20K8s%20(250%20XP)%0A%E2%A0%80%0A%F0%9F%93%82%20Mi%20Portafolio%20de%20Laboratorios%20y%20Bit%C3%A1cora%20verificada%3A%0Ahttps%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296%0A%E2%A0%80%0AAgradecimientos%20a%20%40Cloud%20Native%20Colombia%20(Armenia%2C%20Bogota%2C%20Cali%2C%20Medellin)%20por%20este%20espacio%20de%20formaci%C3%B3n%20abierta%3A%0A%E2%A0%80%0A%F0%9F%8F%A2%20LinkedIn%3A%20https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fcloud-native-colombia%2F%0A%E2%A0%80%0A%F0%9F%93%B8%20Instagram%3A%20https%3A%2F%2Fwww.instagram.com%2Fcolombiacloudnative%2F%0A%E2%A0%80%0A%E2%96%B6%EF%B8%8F%20YouTube%3A%20https%3A%2F%2Fwww.youtube.com%2F%40CloudNativeColombia%0A%E2%A0%80%0A%F0%9F%94%97%20Cap%C3%ADtulo%20oficial%20CNCF%3A%20https%3A%2F%2Focgroups.dev%2Fcncf%2Fgroup%2F2majk4r%0A%E2%A0%80%0A%23Kubernetes%20%23Docker%20%23CloudNative%20%23DevOps%20%23KubeCafe%20%23CNCFMedellin%20%23OpenSource)
+[![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2FArlex0296&text=%E2%98%B8%EF%B8%8F%20Mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20Cloud%20Native%20Medell%C3%ADn%20(%F0%9F%A7%AD%20Timonel%20K8s%20%E2%80%A2%20250%20XP)%20%F0%9F%8F%94%EF%B8%8F%E2%98%95)
 
 </div>
 
