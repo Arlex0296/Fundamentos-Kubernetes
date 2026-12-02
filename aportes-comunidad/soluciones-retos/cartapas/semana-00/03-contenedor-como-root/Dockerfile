@@ -19,15 +19,15 @@ WORKDIR /app
 
 # - Crear usuario y grupo no privilegiado
 # - Usar ID 10001 para evitar colisiones con los existentes
-RUN addgroup -g 10001 -S labgroup && \
-    adduser -u 10001 -S labuser -G labgroup
+RUN addgroup -g 10001 -S appgroup && \
+    adduser -u 10001 -S appuser -G labgroup
 
 # Asignar la propiedad del archivo copiado al nuevo usuario:grupo 
-COPY --chown=labuser:labgroup app.py .
+COPY --chown=appuser:appgroup app.py .
 
 EXPOSE 8080
 
 # Ejecutar CMD con el usuario creado
-USER labuser
+USER appuser
 
 CMD ["python", "app.py"]
