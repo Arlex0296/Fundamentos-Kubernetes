@@ -749,11 +749,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/marnathali/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 140 XP">
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 180 XP">
         <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
         <sub><b>Cristian Guerra</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>140 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>180 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
