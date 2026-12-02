@@ -224,6 +224,101 @@ function stripComments(text) {
 }
 
 /**
+ * Indica si un archivo pertenece al reto `id`. El número debe aparecer como token en el
+ * primer segmento de la ruta (`01-...`, `reto-1.yaml`, `reto01/Dockerfile`), no como un dígito
+ * suelto: con `/0?1/` un archivo llamado `1234.yaml` contaba para los retos 1, 2, 3 y 4.
+ * `contentRe` permite reconocerlo también por el recurso oficial que declara.
+ */
+function belongsToReto(f, id, contentRe, useRawContent = false) {
+  const first = f.relPath.replace(/\\/g, '/').split('/')[0];
+  const token = new RegExp(`(^|[^0-9])0?${parseInt(id, 10)}([^0-9]|$)`);
+  if (token.test(first)) return true;
+  if (!contentRe) return false;
+  return contentRe.test(useRawContent ? f.content : stripComments(f.content));
+}
+
+/** Convierte una cantidad de memoria de Kubernetes (Ki, Mi, Gi, Ti, K, M, G, T o bytes) a MiB. */
+function toMiB(quantity) {
+  const m = String(quantity).trim().match(/^([\d.]+)\s*([KMGT]i?)?$/i);
+  if (!m) return NaN;
+  const value = parseFloat(m[1]);
+  const factors = {
+    ki: 1 / 1024, mi: 1, gi: 1024, ti: 1024 * 1024,
+    k: 1000 / 1048576, m: 1e6 / 1048576, g: 1e9 / 1048576, t: 1e12 / 1048576
+  };
+  return m[2] ? value * factors[m[2].toLowerCase()] : value / 1048576;
+}
+
+/** Convierte una cantidad de CPU de Kubernetes ("100m", "0.5", 2) a núcleos. */
+function toCores(quantity) {
+  const m = String(quantity).trim().match(/^([\d.]+)(m)?$/);
+  if (!m) return NaN;
+  return m[2] ? parseFloat(m[1]) / 1000 : parseFloat(m[1]);
+}
+
+/**
+ * Tags de nginx que existen en Docker Hub. Un patrón abierto como `1\.\d+` aceptaba
+ * `nginx:1.999`, que no existe y deja el Pod en ImagePullBackOff.
+ */
+const KNOWN_NGINX_TAG =
+  /^(latest|alpine|alpine-slim|stable|stable-alpine|stable-alpine-slim|mainline|mainline-alpine|1\.(?:[0-9]|[1-3][0-9])(?:\.\d{1,2})?(?:-alpine(?:-slim)?)?)$/;
+
+/** Devuelve la imagen del primer `image:` del manifiesto (sin comillas). */
+function firstImage(code) {
+  const m = code.match(/image:\s*["']?([^"'\s]+)/);
+  return m ? m[1] : '';
+}
+
+function isKnownNginxImage(image) {
+  const m = image.match(/^(?:docker\.io\/)?(?:library\/)?nginx:(.+)$/);
+  return Boolean(m && KNOWN_NGINX_TAG.test(m[1]));
+}
+
+/**
+ * Revisa la indentación que define la estructura de un Deployment: `template` debe quedar
+ * dentro de `spec` y `containers` dentro de `template.spec`. stripComments() borra la
+ * sangría, así que se mide sobre el texto original.
+ */
+function hasDeploymentStructure(rawText) {
+  const lines = rawText.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));
+  const indentOf = key => {
+    const line = lines.find(l => new RegExp(`^\\s*${key}:`).test(l));
+    return line ? line.match(/^\s*/)[0].length : -1;
+  };
+  const spec = indentOf('spec');
+  const template = indentOf('template');
+  const containers = indentOf('containers');
+  return spec >= 0 && template > spec && containers > template;
+}
+
+/** En un manifiesto con PV y PVC, la solicitud del PVC debe caber en la capacidad del PV. */
+function pvcFitsPv(code) {
+  const docs = code.split(/^---$/m);
+  const pv = docs.find(d => /kind:\s*PersistentVolume\s*$/m.test(d));
+  const pvc = docs.find(d => /kind:\s*PersistentVolumeClaim/.test(d));
+  const capacity = pv && (pv.match(/capacity:\s*\nstorage:\s*["']?([\d.]+[KMGTi]*)/) || [])[1];
+  const request = pvc && (pvc.match(/requests:\s*\nstorage:\s*["']?([\d.]+[KMGTi]*)/) || [])[1];
+  if (!capacity || !request) return true;
+  return toMiB(request) <= toMiB(capacity);
+}
+
+/**
+ * La livenessProbe del reto debe pegarle a una ruta que nginx sirve ("/" o "/index.html")
+ * y al puerto en el que escucha el contenedor.
+ */
+function livenessHitsNginx(code) {
+  const start = code.indexOf('livenessProbe:');
+  if (start < 0) return false;
+  const rest = code.slice(start + 'livenessProbe:'.length);
+  const end = rest.search(/^(readinessProbe|startupProbe|resources|securityContext|volumeMounts|env|ports|- name):?/m);
+  const block = end >= 0 ? rest.slice(0, end) : rest;
+  const probePath = (block.match(/path:\s*["']?(\S+?)["']?$/m) || [])[1];
+  const probePort = (block.match(/port:\s*["']?(\w+)["']?$/m) || [])[1];
+  const containerPort = (code.match(/containerPort:\s*(\d+)/) || [])[1] || '80';
+  return /^\/(index\.html?)?$/.test(probePath || '') && (probePort === containerPort || probePort === 'http');
+}
+
+/**
  * Reglas de validación de contenido real para cada reto roto del repositorio.
  * Evita que alguien suba un archivo cualquiera o deje el reto sin arreglar.
  */
@@ -235,25 +330,39 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          return /FROM\s+nginx/i.test(code) && /daemon\s+off/i.test(code);
+          // "daemon off" debe estar en la instrucción que arranca nginx, no en cualquier texto
+          // (un LABEL con esas palabras aprobaba un CMD ["nginx"] que sigue apagándose).
+          return (
+            /FROM\s+nginx/i.test(code) &&
+            /^(CMD|ENTRYPOINT|RUN)\b.*daemon\s+off/im.test(code)
+          );
         })
     },
     {
       id: '02',
       name: '02-variable-entorno-faltante',
       validate: (files, weekPath) => {
-        if (files.some(f => /ENV\s+APP_SECRET_TOKEN/i.test(stripComments(f.content)))) {
+        if (files.some(f => /^ENV\s+APP_SECRET_TOKEN\b/im.test(stripComments(f.content)))) {
           return true;
         }
+        // Solución 2 del reto: documentar `docker run -e APP_SECRET_TOKEN=...` en el README propio.
+        // El README oficial del reto ya trae esas palabras, así que una copia sin cambios no cuenta.
         if (weekPath && fs.existsSync(weekPath)) {
           const reto02Dir = fs
             .readdirSync(weekPath, { withFileTypes: true })
-            .find(d => d.isDirectory() && /0?2/.test(d.name));
+            .find(d => d.isDirectory() && /^0?2([^0-9]|$)/.test(d.name));
           if (reto02Dir) {
             const readmePath = path.join(weekPath, reto02Dir.name, 'README.md');
             if (fs.existsSync(readmePath)) {
               const md = fs.readFileSync(readmePath, 'utf8');
-              return /APP_SECRET_TOKEN/i.test(md) && /(-e\b|--env\b|--env-file\b|env_file)/i.test(md);
+              const officialPath = path.join(
+                ROOT,
+                'semana-00-fundamentos-docker/2.reto-roto/02-variable-entorno-faltante/README.md'
+              );
+              const normalize = s => s.replace(/\s+/g, ' ').trim();
+              const isUnchangedCopy =
+                fs.existsSync(officialPath) && normalize(md) === normalize(fs.readFileSync(officialPath, 'utf8'));
+              return !isUnchangedCopy && /(-e|--env)\s+["']?APP_SECRET_TOKEN=\S+/i.test(md);
             }
           }
         }
@@ -265,29 +374,40 @@ const CHALLENGE_VALIDATORS = {
       name: '03-contenedor-como-root',
       validate: files =>
         files.some(f => {
+          if (!belongsToReto(f, '03', /RETO\s*3/i, true) && !/root/i.test(f.relPath)) return false;
           const code = stripComments(f.content);
-          const isReto03File =
-            /0?3/.test(f.relPath) || /RETO\s*3/i.test(f.content) || /root/i.test(f.relPath);
-          return (
-            isReto03File &&
-            /FROM\s+python/i.test(code) &&
-            /USER\s+(appuser|10001)/i.test(code)
-          );
+          if (!/^FROM\s+python/im.test(code)) return false;
+          // Cuenta el ÚLTIMO USER: un "USER root" después de "USER appuser" deja el proceso como root.
+          const users = [...code.matchAll(/^USER\s+(\S+)/gim)].map(m => m[1].split(':')[0]);
+          if (users.length === 0) return false;
+          const last = users[users.length - 1];
+          if (/^(root|0)$/i.test(last)) return false;
+          if (/^\d+$/.test(last)) return true; // UID numérico distinto de 0
+          if (/^(nobody|guest)$/i.test(last)) return true; // usuarios sin privilegios que ya trae Alpine
+          // Un usuario con nombre debe crearse en la imagen; si no, el contenedor no arranca
+          // ("unable to find user").
+          return new RegExp(`\\b(adduser|useradd)\\b[^\\n]*\\b${last}\\b`, 'i').test(code);
         })
     },
     {
       id: '04',
       name: '04-dockerignore-y-archivos-secretos',
       validate: files => {
-        const hasDockerignore = files.some(
-          f =>
-            path.basename(f.relPath).toLowerCase().includes('dockerignore') &&
-            /\.env/.test(stripComments(f.content))
-        );
+        const hasDockerignore = files.some(f => {
+          if (!path.basename(f.relPath).toLowerCase().includes('dockerignore')) return false;
+          const lines = f.content
+            .split(/\r?\n/)
+            .map(l => l.trim())
+            .filter(l => l && !l.startsWith('#'));
+          const excludesEnv = lines.some(l => l === '*' || /^(\*\*\/)?\.env(\*|$)/.test(l));
+          // "!.env" vuelve a incluir el secreto en el contexto de build.
+          const reincludesEnv = lines.some(l => /^!.*\.env/.test(l));
+          return excludesEnv && !reincludesEnv;
+        });
         const hasFixedDockerfile = files.some(f => {
+          if (!belongsToReto(f, '04', /RETO\s*4|leak/i, true)) return false;
           const code = stripComments(f.content);
-          const isReto04 = /0?4/.test(f.relPath) || /RETO\s*4/i.test(f.content) || /leak/i.test(f.content);
-          return isReto04 && /COPY\s+(--chown=\S+\s+)?app\.py/i.test(code) && !/COPY\s+\.\s+\./i.test(code);
+          return /COPY\s+(--chown=\S+\s+)?app\.py/i.test(code) && !/COPY\s+\.\s+\./i.test(code);
         });
         return hasDockerignore || hasFixedDockerfile;
       }
@@ -297,9 +417,16 @@ const CHALLENGE_VALIDATORS = {
       name: '05-puerto-y-host-desalineado',
       validate: files =>
         files.some(f => {
+          // Solo archivos del reto 05: el app.py de los retos 02, 03 y 04 ya escucha en
+          // 0.0.0.0:8080 y aprobaba este reto sin tocarlo.
+          if (!belongsToReto(f, '05', /RETO\s*5/i, true)) return false;
           const code = stripComments(f.content);
-          const isReto05 = /0?5/.test(f.relPath) || /app\.py$/i.test(f.relPath) || /RETO\s*5/i.test(f.content);
-          return isReto05 && /0\.0\.0\.0/.test(code) && /8080/.test(code);
+          const hostLine = code.match(/^\s*HOST\s*=\s*(.+)$/m);
+          const hostOk = hostLine
+            ? /0\.0\.0\.0|["']{2}/.test(hostLine[1])
+            : /HTTPServer\(\(\s*["'](0\.0\.0\.0)?["']/.test(code);
+          const portOk = /^\s*PORT\s*=.*\b8080\b/m.test(code) || /HTTPServer\(\([^)]*\b8080\b/.test(code);
+          return hostOk && portOk;
         })
     }
   ],
@@ -310,9 +437,9 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto01 = /name:\s*reto-01-imagen/.test(code) || /0?1/.test(f.relPath);
-          const standardNginx =
-            /image:\s*nginx:(latest|alpine|1\.\d+)/.test(code) && /containerPort:\s*80\b/.test(code);
+          const isReto01 = /name:\s*reto-01-imagen/.test(code) || belongsToReto(f, '01');
+          // Tag que existe en Docker Hub: `1\.\d+` aceptaba nginx:1.999 (ImagePullBackOff).
+          const standardNginx = isKnownNginxImage(firstImage(code)) && /containerPort:\s*80\b/.test(code);
           const unprivilegedNginx =
             /image:\s*nginxinc\/nginx-unprivileged\b/.test(code) && /containerPort:\s*8080\b/.test(code);
           return (
@@ -330,7 +457,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto02 = /name:\s*reto-02-crash/.test(code) || /0?2/.test(f.relPath);
+          const isReto02 = /name:\s*reto-02-crash/.test(code) || belongsToReto(f, '02');
           return (
             isReto02 &&
             /kind:\s*Pod/.test(code) &&
@@ -345,13 +472,19 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto03 = /name:\s*reto-03-exigente/.test(code) || /0?3/.test(f.relPath);
+          const isReto03 = /name:\s*reto-03-exigente/.test(code) || belongsToReto(f, '03');
+          // Se comparan cantidades, no textos: "499Gi" o `cpu: 64` sin comillas seguían Pending.
+          // Tope razonable para un nodo de laboratorio (Kind, Codespaces, iximiuz): 2Gi y 2 CPU.
+          const mem = code.match(/requests:[\s\S]*?memory:\s*["']?([\d.]+[KMGTi]*)/);
+          const cpu = code.match(/requests:[\s\S]*?cpu:\s*["']?([\d.]+m?)/);
+          const memMi = mem ? toMiB(mem[1]) : NaN;
+          const cores = cpu ? toCores(cpu[1]) : 0;
           return (
             isReto03 &&
             /kind:\s*Pod/.test(code) &&
-            /memory:/.test(code) &&
-            !code.includes('500Gi') &&
-            !code.includes('"64"')
+            memMi > 0 &&
+            memMi <= 2048 &&
+            cores <= 2
           );
         })
     },
@@ -361,7 +494,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto04 = /name:\s*reto-04-sintaxis/.test(code) || /0?4/.test(f.relPath);
+          const isReto04 = /name:\s*reto-04-sintaxis/.test(code) || belongsToReto(f, '04');
           return (
             isReto04 &&
             /apiVersion:\s*v1\b/.test(code) &&
@@ -380,7 +513,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto01 = /reto-?01|kubecafe-pedidos-api/.test(code) || /0?1/.test(f.relPath);
+          const isReto01 = /reto-?01|kubecafe-pedidos-api/.test(code) || belongsToReto(f, '01');
           return (
             isReto01 &&
             /kind:\s*Deployment/.test(code) &&
@@ -395,12 +528,13 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto02 = /reto-?02|kubecafe-checkout-v2/.test(code) || /0?2/.test(f.relPath);
+          const isReto02 = /reto-?02|kubecafe-checkout-v2/.test(code) || belongsToReto(f, '02');
           return (
             isReto02 &&
             /kind:\s*Deployment/.test(code) &&
             !code.includes('version-fantasma-prod-999') &&
-            /image:\s*nginx/.test(code)
+            // Tag que existe: cambiar un dígito (version-fantasma-prod-998) seguía en ImagePullBackOff.
+            isKnownNginxImage(firstImage(code))
           );
         })
     },
@@ -410,7 +544,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto03 = /reto-?03|kubecafe-notificaciones/.test(code) || /0?3/.test(f.relPath);
+          const isReto03 = /reto-?03|kubecafe-notificaciones/.test(code) || belongsToReto(f, '03');
           return (
             isReto03 &&
             /kind:\s*Deployment/.test(code) &&
@@ -426,13 +560,14 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto04 = /reto-?04|kubecafe-fidelizacion/.test(code) || /0?4/.test(f.relPath);
+          const isReto04 = /reto-?04|kubecafe-fidelizacion/.test(code) || belongsToReto(f, '04');
           return (
             isReto04 &&
             /kind:\s*Deployment/.test(code) &&
             !/apiVersion:\s*v1\b/.test(code) &&
             /apiVersion:\s*apps\/v1/.test(code) &&
-            /replicas:\s*2/.test(code)
+            /replicas:\s*2\b/.test(code) &&
+            hasDeploymentStructure(f.content)
           );
         })
     }
@@ -444,7 +579,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto01 = /reto-?01|barra-svc|kubecafe-barra/.test(code) || /0?1/.test(f.relPath);
+          const isReto01 = /reto-?01|barra-svc|kubecafe-barra/.test(code) || belongsToReto(f, '01');
           return (
             isReto01 &&
             /kind:\s*Service/.test(code) &&
@@ -459,7 +594,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto02 = /reto-?02|caja-svc|kubecafe-caja/.test(code) || /0?2/.test(f.relPath);
+          const isReto02 = /reto-?02|caja-svc|kubecafe-caja/.test(code) || belongsToReto(f, '02');
           return (
             isReto02 &&
             /kind:\s*Service/.test(code) &&
@@ -474,7 +609,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto03 = /reto-?03|vitrina-svc/.test(code) || /0?3/.test(f.relPath);
+          const isReto03 = /reto-?03|vitrina-svc/.test(code) || belongsToReto(f, '03');
           const match = code.match(/nodePort:\s*(\d+)/);
           const port = match ? parseInt(match[1], 10) : 0;
           return (
@@ -492,7 +627,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto04 = /reto-?04|kubecafe-api-route/.test(code) || /0?4/.test(f.relPath);
+          const isReto04 = /reto-?04|kubecafe-api-route/.test(code) || belongsToReto(f, '04');
           return (
             isReto04 &&
             /kind:\s*HTTPRoute/.test(code) &&
@@ -510,7 +645,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto01 = /reto-?01|barista-reto-01|menu-precios-cfg/.test(code) || /0?1/.test(f.relPath);
+          const isReto01 = /reto-?01|barista-reto-01|menu-precios-cfg/.test(code) || belongsToReto(f, '01');
           return (
             isReto01 &&
             /kind:\s*ConfigMap/.test(code) &&
@@ -525,7 +660,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto02 = /reto-?02|caja-reto-02|credenciales-kubecafe/.test(code) || /0?2/.test(f.relPath);
+          const isReto02 = /reto-?02|caja-reto-02|credenciales-kubecafe/.test(code) || belongsToReto(f, '02');
           return (
             isReto02 &&
             /kind:\s*Secret/.test(code) &&
@@ -542,13 +677,14 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto03 = /reto-?03|bodega-reto-03/.test(code) || /0?3/.test(f.relPath);
+          const isReto03 = /reto-?03|bodega-reto-03/.test(code) || belongsToReto(f, '03');
           return (
             isReto03 &&
             /kind:\s*PersistentVolumeClaim/.test(code) &&
             !code.includes('ssd-ultra-inexistente') &&
             !code.includes('50Gi') &&
-            /storageClassName:\s*manual\b/.test(code)
+            /storageClassName:\s*manual\b/.test(code) &&
+            pvcFitsPv(code)
           );
         })
     },
@@ -558,7 +694,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto04 = /reto-?04|pod-volumen-reto-04/.test(code) || /0?4/.test(f.relPath);
+          const isReto04 = /reto-?04|pod-volumen-reto-04/.test(code) || belongsToReto(f, '04');
           if (!isReto04 || !/kind:\s*Pod/.test(code)) return false;
           const vmMatch = code.match(/volumeMounts:([\s\S]*?)volumes:/);
           const volMatch = code.match(/volumes:([\s\S]*)/);
@@ -574,7 +710,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto05 = /reto-?05|web-reto-05|menu-html-reto-05/.test(code) || /0?5/.test(f.relPath);
+          const isReto05 = /reto-?05|web-reto-05|menu-html-reto-05/.test(code) || belongsToReto(f, '05');
           return (
             isReto05 &&
             /kind:\s*ConfigMap/.test(code) &&
@@ -591,13 +727,12 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto01 = /reto-?01-probe/.test(code) || /0?1/.test(f.relPath);
+          const isReto01 = /reto-?01-probe/.test(code) || belongsToReto(f, '01');
           return (
             isReto01 &&
             /kind:\s*Pod/.test(code) &&
-            /livenessProbe:/.test(code) &&
-            /path:\s*\/\s*$/m.test(code) &&
-            !code.includes('ruta-inexistente-999')
+            !code.includes('ruta-inexistente-999') &&
+            livenessHitsNginx(code)
           );
         })
     },
@@ -607,13 +742,12 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto02 = /reto-?02-oom/.test(code) || /0?2/.test(f.relPath);
-          const limMatch = code.match(/limits:[\s\S]*?memory:\s*"?(\d+)(Mi|Gi)"?/i);
+          const isReto02 = /reto-?02-oom/.test(code) || belongsToReto(f, '02');
+          // Acepta todas las unidades de Kubernetes (64M, 65536Ki, 0.5Gi), no solo Mi y Gi.
+          // 32Mi deja margen: en Kind el proceso del reto ya es estable desde 28Mi.
+          const limMatch = code.match(/limits:[\s\S]*?memory:\s*["']?([\d.]+[KMGTi]*)/i);
           if (!isReto02 || !/kind:\s*Pod/.test(code) || !limMatch) return false;
-          const val = parseInt(limMatch[1], 10);
-          const unit = limMatch[2].toLowerCase();
-          const mb = unit === 'gi' ? val * 1024 : val;
-          return mb >= 32;
+          return toMiB(limMatch[1]) >= 32;
         })
     },
     {
@@ -622,10 +756,13 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto03 = /reto-?03-nonroot/.test(code) || /0?3/.test(f.relPath);
+          const isReto03 = /reto-?03-nonroot/.test(code) || belongsToReto(f, '03');
           const hasUnprivileged =
             /nginxinc\/nginx-unprivileged/i.test(code) && /containerPort:\s*8080\b/.test(code);
-          const hasNonZeroUser = /runAsUser:\s*[1-9]\d*/.test(code);
+          // Un runAsUser distinto de 0 con la imagen nginx normal entra en CrashLoopBackOff
+          // (mkdir /var/cache/nginx: Permission denied); con esa imagen hace falta nginx-unprivileged.
+          const plainNginx = /^(?:docker\.io\/)?(?:library\/)?nginx:/.test(firstImage(code));
+          const hasNonZeroUser = /runAsUser:\s*[1-9]\d*/.test(code) && !plainNginx;
           return isReto03 && /runAsNonRoot:\s*true/.test(code) && (hasUnprivileged || hasNonZeroUser);
         })
     },
@@ -635,7 +772,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isReto04 = /auditor-reto-04|auditor-pods-role/.test(code) || /0?4/.test(f.relPath);
+          const isReto04 = /auditor-reto-04|auditor-pods-role/.test(code) || belongsToReto(f, '04');
           return (
             isReto04 &&
             /kind:\s*Role\b/.test(code) &&
@@ -653,7 +790,8 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isChart = /chart\.ya?ml$/i.test(f.relPath) || /reto-01-chart/.test(code);
+          // Solo la carpeta del reto 01: los Chart.yaml válidos de los otros retos daban el crédito.
+          const isChart = (/chart\.ya?ml$/i.test(f.relPath) && belongsToReto(f, '01')) || /reto-01-chart/.test(code);
           return (
             isChart &&
             /apiVersion:\s*v2\b/.test(code) &&
@@ -667,7 +805,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isTpl = /deployment\.ya?ml$/i.test(f.relPath) || /reto-02/.test(code);
+          const isTpl = (/deployment\.ya?ml$/i.test(f.relPath) && belongsToReto(f, '02')) || /reto-02/.test(code);
           return (
             isTpl &&
             /\.Values\.image\.tag/.test(code) &&
@@ -681,7 +819,7 @@ const CHALLENGE_VALIDATORS = {
       validate: files =>
         files.some(f => {
           const code = stripComments(f.content);
-          const isTpl = /deployment\.ya?ml$/i.test(f.relPath) || /reto-03/.test(code);
+          const isTpl = (/deployment\.ya?ml$/i.test(f.relPath) && belongsToReto(f, '03')) || /reto-03/.test(code);
           return isTpl && /toYaml\s+\.Values\.resources\s*\|\s*nindent\s+\d+/.test(code);
         })
     },
@@ -690,14 +828,17 @@ const CHALLENGE_VALIDATORS = {
       name: '04-service-port-mismatch',
       validate: files => {
         const fixedSvc = files.some(f => {
+          if (!belongsToReto(f, '04')) return false;
           const code = stripComments(f.content);
           return /kind:\s*Service/.test(code) && /app:\s*reto-04-web\b/.test(code);
         });
         const fixedValues = files.some(f => {
+          if (!belongsToReto(f, '04')) return false;
           const code = stripComments(f.content);
           return /values\.ya?ml$/i.test(f.relPath) && /targetPort:\s*80\b/.test(code);
         });
         const directPort = files.some(f => {
+          if (!belongsToReto(f, '04')) return false;
           const code = stripComments(f.content);
           return /kind:\s*Service/.test(code) && /targetPort:\s*80\b/.test(code);
         });
@@ -709,6 +850,7 @@ const CHALLENGE_VALIDATORS = {
       name: '05-helm-hook-test-roto',
       validate: files =>
         files.some(f => {
+          if (!belongsToReto(f, '05')) return false;
           const code = stripComments(f.content);
           return (
             /helm\.sh\/hook["']?:\s*test/.test(code) &&
@@ -722,14 +864,16 @@ const CHALLENGE_VALIDATORS = {
       name: '06-helm-cli-upgrade-rollback',
       validate: files => {
         const fixedValues = files.some(f => {
+          if (!belongsToReto(f, '06')) return false;
           const code = stripComments(f.content);
           return (
             /values-prod\.ya?ml$/i.test(f.relPath) &&
-            /tag:\s*["']?(alpine|latest|1\.\d+)/.test(code) &&
+            KNOWN_NGINX_TAG.test((code.match(/tag:\s*["']?([^"'\s]+)/) || [])[1] || '') &&
             !code.includes('version-fantasma-999')
           );
         });
         const hasCliCommands = files.some(f => {
+          if (!belongsToReto(f, '06')) return false;
           const code = f.content;
           return (
             /helm\s+install\b/.test(code) &&

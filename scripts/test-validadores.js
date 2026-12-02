@@ -64,6 +64,79 @@ for (const weekKey of Object.keys(CHALLENGE_VALIDATORS)) {
   }
 }
 
+// Simular lo que de verdad sube un estudiante que copia la carpeta del reto sin arreglar nada
+// (cp -r ... 2.reto-roto/* a su carpeta): todos los archivos de la semana juntos y con weekPath.
+// Probar cada reto aislado no detectaba que el README del reto 02 o el app.py de otros retos
+// aprobaran retos rotos de la semana 00.
+for (const weekKey of Object.keys(CHALLENGE_VALIDATORS)) {
+  const dirEntry = weekDirs.find(d => d.name.startsWith(weekKey));
+  const retoDir = path.join(ROOT, dirEntry.name, '2.reto-roto');
+  const allFiles = readFilesRecursively(retoDir);
+  for (const v of CHALLENGE_VALIDATORS[weekKey]) {
+    assert.strictEqual(
+      v.validate(allFiles, retoDir),
+      false,
+      `El validador ${weekKey}/${v.name} aprobó la copia literal de la semana (archivos rotos + README)`
+    );
+  }
+}
+
+// Regresión: archivos que siguen rotos en Docker o en el clúster (comprobado en Kind) y
+// arreglos válidos que el bot rechazaba. Cada caso trae su id del informe de pruebas mutantes.
+const original = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const S02 = 'semana-02-deployments/2.reto-roto';
+const S04 = 'semana-04-configuracion-almacenamiento/2.reto-roto';
+const S05 = 'semana-05-operacion-seguridad/2.reto-roto';
+const nginxPod = (name, image) =>
+  `apiVersion: v1\nkind: Pod\nmetadata:\n  name: ${name}\nspec:\n  containers:\n    - name: web\n      image: ${image}\n      ports:\n        - containerPort: 80\n`;
+const REGRESION = [
+  ['V02', 'semana-00', '01', false, '01-dockerfile-roto/Dockerfile',
+    'FROM nginx:alpine\nLABEL nota="falta daemon off"\nCMD ["nginx"]\n'],
+  ['V03', 'semana-00', '03', false, '03-contenedor-como-root/Dockerfile',
+    'FROM python:3.12-alpine\nCOPY app.py .\nUSER appuser\nCMD ["python", "app.py"]\n'],
+  ['V04', 'semana-00', '04', false, '04-dockerignore-y-archivos-secretos/.dockerignore', '!.env\n'],
+  ['V05', 'semana-00', '05', false, '05-puerto-y-host-desalineado/app.py',
+    'PORT = 8080\nHOST = "127.0.0.1"\nNO_USADO = "0.0.0.0"\n'],
+  ['B07', 'semana-00', '03', false, '03-contenedor-como-root/Dockerfile',
+    'FROM python:3.12-alpine\nRUN adduser -u 10001 -S appuser\nUSER appuser\nUSER root\nCMD ["python", "app.py"]\n'],
+  ['N01', 'semana-00', '03', true, '03-contenedor-como-root/Dockerfile',
+    'FROM python:3.12-alpine\nCOPY app.py .\nUSER nobody\nCMD ["python", "app.py"]\n'],
+  ['V06', 'semana-01', '01', false, '01-pod-con-errores.yaml', nginxPod('reto-01-imagen', 'nginx:1.999')],
+  ['N02', 'semana-01', '01', true, '01-pod-con-errores.yaml', nginxPod('reto-01-imagen', 'nginx:stable-alpine')],
+  ['V07', 'semana-01', '03', false, '03-pod-pendiente-infinito.yaml',
+    nginxPod('reto-03-exigente', 'nginx:alpine') + '      resources:\n        requests:\n          memory: "499Gi"\n          cpu: "63"\n'],
+  ['B05', 'semana-01', '03', false, '03-pod-pendiente-infinito.yaml',
+    nginxPod('reto-03-exigente', 'nginx:alpine') + '      resources:\n        requests:\n          memory: "64Mi"\n          cpu: 64\n'],
+  ['V08', 'semana-01', '01', false, '1234.yaml',
+    nginxPod('uno-para-todos', 'nginx:alpine') + '      command: ["sh", "-c", "echo hola"]\n'],
+  ['V09', 'semana-02', '02', false, '02-deployment-imagen-caida-rollback.yaml',
+    original(`${S02}/02-deployment-imagen-caida-rollback.yaml`).replace('image: nginx:version-fantasma-prod-999', 'image: nginx:version-fantasma-prod-998')],
+  ['V13', 'semana-02', '04', false, '04-deployment-yaml-identacion.yaml',
+    original(`${S02}/04-deployment-yaml-identacion.yaml`).replace(/^apiVersion: v1.*$/m, 'apiVersion: apps/v1')],
+  ['V10', 'semana-04', '03', false, '03-pvc-pendiente-storageclass.yaml',
+    original(`${S04}/03-pvc-pendiente-storageclass.yaml`)
+      .replace('storageClassName: ssd-ultra-inexistente', 'storageClassName: manual')
+      .replace('storage: 50Gi', 'storage: 2Gi')],
+  ['V11', 'semana-05', '01', false, '01-liveness-probe-ruta-rota.yaml',
+    original(`${S05}/01-liveness-probe-ruta-rota.yaml`)
+      .replace('path: /ruta-inexistente-999', 'path: /')
+      .replace(/port: 80\n(\s+initialDelay)/, 'port: 8081\n$1')],
+  ['N03', 'semana-05', '01', true, '01-liveness-probe-ruta-rota.yaml',
+    original(`${S05}/01-liveness-probe-ruta-rota.yaml`).replace('path: /ruta-inexistente-999', 'path: /index.html')],
+  ['B12', 'semana-05', '02', true, '02-pod-oomkilled-limite-bajo.yaml',
+    original(`${S05}/02-pod-oomkilled-limite-bajo.yaml`).replace(/memory: "8Mi"/g, 'memory: "64M"')],
+  ['V14', 'semana-05', '03', false, '03-security-context-root-bloqueado.yaml',
+    original(`${S05}/03-security-context-root-bloqueado.yaml`).replace('    runAsNonRoot: true', '    runAsNonRoot: true\n    runAsUser: 101')]
+];
+for (const [id, weekKey, retoId, expected, relPath, content] of REGRESION) {
+  const v = CHALLENGE_VALIDATORS[weekKey].find(c => c.id === retoId);
+  assert.strictEqual(
+    v.validate([{ relPath, content }]),
+    expected,
+    `${id}: ${weekKey}/${v.name} debería ${expected ? 'aprobar' : 'rechazar'} ${relPath}`
+  );
+}
+
 // Verificar evaluación de progreso sin errores
 const sample = evaluateUserProgress('Arlex0296', official);
 assert(sample && typeof sample.points === 'number' && sample.points >= 10);
