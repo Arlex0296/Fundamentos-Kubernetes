@@ -279,27 +279,82 @@ kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
 - **`capabilities.drop: ["ALL"]`:** elimina todas las *Linux Capabilities* extra del contenedor (principio de mínimo privilegio a nivel de kernel).
 - **`volumeMounts: /tmp` (`emptyDir: {}`):** como el rootfs es de solo lectura, le damos una carpeta temporal (`emptyDir`) únicamente en `/tmp` si la app necesita escribir archivos temporales.
 
-### Paso 1: Despliega el Pod endurecido y comprueba su usuario
+### Paso 1: Despliega el Pod y valida usuario No-Root (`runAsNonRoot: true`, `runAsUser: 10001`, `runAsGroup: 10001`)
 ```bash
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml
 kubectl wait --for=condition=ready pod/pod-endurecido --timeout=60s
 
-# Comprueba el UID/GID con el que corre el proceso
+# 1. Comprueba el UID/GID con el que corre el proceso
 kubectl exec pod-endurecido -- id
-```
 
-### Paso 2: Prueba el sistema de archivos de solo lectura vs `/tmp`
-```bash
-# 1. Intentar escribir en /etc falla por readOnlyRootFilesystem
-kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
-
-# 2. Escribir en /tmp sí funciona gracias al emptyDir montado allí
-kubectl exec pod-endurecido -- touch /tmp/ok.txt && kubectl exec pod-endurecido -- ls -l /tmp/ok.txt
+# 2. Verifica el dueño del proceso activo y que no puede administrar usuarios
+kubectl exec pod-endurecido -- ps -o uid,gid,comm
+kubectl exec pod-endurecido -- adduser prueba 2>&1 || echo "Bloqueado: sin privilegios de root"
 ```
 > 💡 **Respuesta esperada:**
-> - `id` devuelve **`uid=10001 gid=10001`** (no-root).
-> - `touch /etc/prueba.txt` falla con **`Read-only file system`**.
-> - `touch /tmp/ok.txt` funciona porque `/tmp` tiene un volumen `emptyDir` escribible.
+> ```text
+> uid=10001 gid=10001 groups=10001
+> adduser: permission denied (or must be root)
+> Bloqueado: sin privilegios de root
+> ```
+> Confirma que el contenedor **no** corre como `root` (`uid=0`), aplicando `runAsNonRoot: true`, `runAsUser: 10001` y `runAsGroup: 10001`.
+
+### Paso 2: Prueba `readOnlyRootFilesystem: true` vs `/tmp` escribible (`emptyDir`)
+```bash
+# 1. Verifica a nivel de montaje que / está en solo lectura (ro) y /tmp en lectura-escritura (rw)
+kubectl exec pod-endurecido -- mount | grep -E " on / | on /tmp "
+
+# 2. Intentar escribir en /etc o modificar /bin falla por readOnlyRootFilesystem: true
+kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
+kubectl exec pod-endurecido -- sh -c 'echo hack > /bin/malicioso' 2>&1 || echo "Sistema de archivos protegido"
+
+# 3. Escribir en /tmp sí funciona gracias al emptyDir montado en /tmp
+kubectl exec pod-endurecido -- sh -c 'echo "dato temporal" > /tmp/ok.txt && cat /tmp/ok.txt && ls -l /tmp/ok.txt'
+```
+> 💡 **Respuesta esperada:**
+> ```text
+> ... on / ... (ro, ...)
+> ... on /tmp ... (rw, ...)
+> touch: /etc/prueba.txt: Read-only file system
+> Bloqueado por readOnlyRootFilesystem
+> dato temporal
+> -rw-r--r--    1 10001    10001           14 ... /tmp/ok.txt
+> ```
+> Cualquier escritura fuera de `/tmp` es rechazada por el kernel (`readOnlyRootFilesystem: true`), mientras `/tmp` funciona gracias al volumen temporal `emptyDir`.
+
+### Paso 3: Comprueba `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]` y `seccompProfile: RuntimeDefault`
+```bash
+# 1. Inspecciona los flags reales del proceso en el kernel Linux (/proc/self/status)
+kubectl exec pod-endurecido -- grep -E "NoNewPrivs|CapInh|CapPrm|CapEff|Seccomp" /proc/self/status
+
+# 2. Prueba práctica de capabilities.drop: ALL (ping requiere CAP_NET_RAW y es rechazado)
+kubectl exec pod-endurecido -- ping -c 1 127.0.0.1 2>&1 || echo "Bloqueado por capabilities.drop: ALL"
+```
+> 💡 **Respuesta esperada:**
+> ```text
+> NoNewPrivs:	1
+> CapInh:	0000000000000000
+> CapPrm:	0000000000000000
+> CapEff:	0000000000000000
+> Seccomp:	2
+> ping: permission denied (are you root?)
+> Bloqueado por capabilities.drop: ALL
+> ```
+> - `NoNewPrivs: 1` ➔ confirma **`allowPrivilegeEscalation: false`** (impide escalar privilegios aunque exista un binario `setuid`).
+> - `CapEff: 0000000000000000` y `ping` denegado ➔ confirma **`capabilities.drop: ["ALL"]`** (cero capacidades especiales de kernel, ni siquiera `CAP_NET_RAW`).
+> - `Seccomp: 2` ➔ confirma **`seccompProfile.type: RuntimeDefault`** activo en modo filtro de *syscalls*.
+
+### Paso 4: Inspecciona el `SecurityContext` aplicado y prueba negativa con `UID 0`
+```bash
+# 1. Revisa la política aplicada en el API Server
+kubectl get pod pod-endurecido -o jsonpath='{.spec.securityContext}{"\n"}{.spec.containers[0].securityContext}{"\n"}'
+
+# 2. Prueba negativa: si runAsNonRoot: true intenta arrancar con UID 0, Kubernetes lo rechaza
+kubectl run prueba-root-bloqueado --image=busybox:1.36 --restart=Never \
+  --overrides='{"spec":{"securityContext":{"runAsNonRoot":true,"runAsUser":0}}}' -- sleep 5 2>&1 || true
+kubectl delete pod prueba-root-bloqueado --ignore-not-found
+```
+> 💡 **Respuesta esperada:** el API Server / Kubelet bloquea el Pod (`runAsNonRoot` no permite `runAsUser: 0` ni imágenes que arranquen como `root`).
 
 ---
 
