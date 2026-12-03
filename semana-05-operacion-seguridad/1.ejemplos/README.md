@@ -175,16 +175,25 @@ kubectl logs -f deployment/oom-demo
 ```
 *(En otra terminal puedes observar el estado del Pod con `kubectl get pods -l app=oom-demo -w` y presionar `Ctrl+C` al ver `OOMKilled` / `CrashLoopBackOff`).*
 
-### Paso 2: Inspecciona el motivo exacto y opciones de métricas
+> 💡 **Comportamiento esperado en los Logs (`kubectl logs`):**
+> Verás crecer la memoria cada `3s` en bloques de `+2 MiB` (`Inicio | RAM cgroup: ~7 MiB / 32 MiB` → `Paso 1`, `Paso 2`...) hasta acercarse a **`32 MiB`**, momento en que el kernel Linux mata el proceso de golpe y la terminal se corta (`OOMKilled`).
+
+### Paso 2: Inspecciona el motivo exacto y compáralo con Grafana
 ```bash
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 ```
-> 💡 **Respuesta esperada:**
+> 💡 **Respuesta esperada en `kubectl describe`:**
 > ```text
 >     Last State:     Terminated
 >       Reason:       OOMKilled
 >       Exit Code:    137
 > ```
+>
+> 📊 **Comportamiento esperado si usas Grafana (Opción C):**
+> - **Línea naranja (`limits: 32 MiB`) y línea roja (`requests: 16 MiB`):** muestran el techo duro (`32 MiB`) y la memoria garantizada (`16 MiB`).
+> - **Línea verde (`stress-mem`) en "diente de sierra":** cada subida seguida de una caída brusca a `~3–4 MiB` corresponde a un ciclo de **`OOMKilled` + reinicio** (`CrashLoopBackOff`).
+> - **¿Por qué el pico verde suele verse debajo de `32 MiB` (ej. ~9–25 MiB)?** Porque Prometheus muestrea (*scrape interval*) cada `15–30s`. Como el script suma `+2 MiB` cada `3s` y muere al instante al tocar `32 MiB`, la muestra suele caer en plena subida y en la siguiente foto el contenedor ya reinició. Por eso `kubectl logs` (cada `3s`) muestra el techo real y Grafana muestra el patrón histórico de reinicios.
+> - **`CPU Usage` y `CPU Throttling`:** verás el consumo de CPU casi en `0` (`requests: 50m`, `limits: 200m`) y **`CPU Throttling: 0%`**, porque el script solo duerme (`time.sleep`) y reserva RAM; recuerda que falta de CPU produce *throttling* (lentitud), mientras que exceso de RAM produce **`OOMKilled`** (muerte inmediata).
 >
 > ⚠️ **¿Te salió `error: Metrics API not available` al usar `kubectl top`?**  
 > Kind no incluye `metrics-server` por defecto. Para habilitar `kubectl top pod` y las gráficas básicas de Headlamp:
