@@ -194,6 +194,20 @@ kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 > - **Línea verde (`stress-mem`) en "diente de sierra":** cada subida seguida de una caída brusca a `~3–4 MiB` corresponde a un ciclo de **`OOMKilled` + reinicio** (`CrashLoopBackOff`).
 > - **¿Por qué el pico verde suele verse debajo de `32 MiB` (ej. ~9–25 MiB)?** Porque Prometheus muestrea (*scrape interval*) cada `15–30s`. Como el script suma `+2 MiB` cada `3s` y muere al instante al tocar `32 MiB`, la muestra suele caer en plena subida y en la siguiente foto el contenedor ya reinició. Por eso `kubectl logs` (cada `3s`) muestra el techo real y Grafana muestra el patrón histórico de reinicios.
 > - **`CPU Usage` y `CPU Throttling`:** verás el consumo de CPU casi en `0` (`requests: 50m`, `limits: 200m`) y **`CPU Throttling: 0%`**, porque el script solo duerme (`time.sleep`) y reserva RAM; recuerda que falta de CPU produce *throttling* (lentitud), mientras que exceso de RAM produce **`OOMKilled`** (muerte inmediata).
+
+### Paso 3: ¿Cómo solucionarlo para estabilizar el Pod?
+El script `stress-mem` llega hasta `~40 MiB` (`~7–10 MiB` de Python + `15 × 2 MiB` = `30 MiB`) y luego duerme estable (`time.sleep(3600)`). Por eso `32Mi` no le alcanza, pero subir el límite a **`64Mi`** (y `requests` a `32Mi`) lo estabiliza por completo:
+
+```bash
+# 1. Ajusta requests (32Mi) y limits (64Mi) en el Deployment sin editar el YAML
+kubectl set resources deployment/oom-demo --requests=cpu=50m,memory=32Mi --limits=cpu=200m,memory=64Mi
+
+# 2. Espera a que el nuevo Pod quede listo y verifica que ya no reinicia
+kubectl rollout status deployment/oom-demo
+kubectl get pods -l app=oom-demo
+kubectl logs -f deployment/oom-demo
+```
+> 💡 **Resultado esperado:** verás completar los `15` pasos (`~38–40 MiB / 32 MiB` en el mensaje) sin morir, `STATUS: Running` (`1/1`) con `RESTARTS: 0`, y en **Grafana** la línea verde subirá hasta `~40 MiB` y quedará **plana y estable** debajo del nuevo límite naranja de `64 MiB`.
 >
 > ⚠️ **¿Te salió `error: Metrics API not available` al usar `kubectl top`?**  
 > Kind no incluye `metrics-server` por defecto. Para habilitar `kubectl top pod` y las gráficas básicas de Headlamp:
