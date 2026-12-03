@@ -102,8 +102,7 @@ function cleanGithubUser(input, fallbackUser = '') {
     !val ||
     val.toLowerCase() === '_no response_' ||
     val.toLowerCase() === 'no response' ||
-    val.toLowerCase() === 'tu-usuario' ||
-    val.toLowerCase().includes('tu-usuario')
+    val.toLowerCase() === 'tu-usuario'
   ) {
     return fallbackUser;
   }
@@ -413,13 +412,18 @@ function dataKeys(doc, block) {
  * archivo y a una clave que exista en él. El validador solo miraba el texto de la clave, así
  * que una referencia a un ConfigMap/Secret inexistente daba CreateContainerConfigError.
  */
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function envRefResolves(code, refKind, resourceKind) {
   const docs = yamlDocs(code);
   const ref = code.match(new RegExp(`${refKind}:\\s*\\n\\s*name:\\s*([A-Za-z0-9._-]+)\\s*\\n\\s*key:\\s*([A-Za-z0-9._-]+)`, 'm'));
   if (!ref) return false;
   const [, resName, key] = ref;
+  const nameRe = new RegExp(`name:\\s*["']?${escapeRegExp(resName)}["']?(?:\\s|$)`, 'm');
   const resource = docs.find(
-    d => new RegExp(`kind:\\s*${resourceKind}`).test(d) && new RegExp(`name:\\s*${resName}\\b`).test(d)
+    d => new RegExp(`kind:\\s*${escapeRegExp(resourceKind)}`).test(d) && nameRe.test(d)
   );
   if (!resource) return false;
   const keys = [...dataKeys(resource, 'data'), ...dataKeys(resource, 'stringData')];
@@ -459,7 +463,8 @@ function configMapVolumeResolves(code) {
   const vol = pod.match(/configMap:\s*\n\s*name:\s*([A-Za-z0-9._-]+)([\s\S]*?)(?=\n\s{0,8}-? ?name:|\n\S|$)/);
   if (!vol) return false;
   const cmName = vol[1];
-  const cm = docs.find(d => /kind:\s*ConfigMap/.test(d) && new RegExp(`name:\\s*${cmName}\\b`).test(d));
+  const cmNameRe = new RegExp(`name:\\s*["']?${escapeRegExp(cmName)}["']?(?:\\s|$)`, 'm');
+  const cm = docs.find(d => /kind:\s*ConfigMap/.test(d) && cmNameRe.test(d));
   if (!cm) return false;
   const available = dataKeys(cm, 'data');
   const referenced = [...vol[2].matchAll(/key:\s*([A-Za-z0-9._-]+)/g)].map(x => x[1]);
@@ -690,12 +695,13 @@ const CHALLENGE_VALIDATORS = {
         files.some(f => {
           const code = stripComments(f.content);
           const isReto01 = /reto-?01|kubecafe-pedidos-api/.test(code) || belongsToReto(f, '01');
-          return (
-            isReto01 &&
-            /kind:\s*Deployment/.test(code) &&
-            !code.includes('etiqueta-equivocada-web') &&
-            /app:\s*cafeteriamovil-api/.test(code)
-          );
+          if (!isReto01 || !/kind:\s*Deployment/.test(code)) return false;
+          const decomp = decomment(f.content);
+          const selBlock = (decomp.match(/selector:([\s\S]*?)template:/) || [])[1] || '';
+          const tplBlock = (decomp.match(/template:([\s\S]*?)\bspec:/) || [])[1] || '';
+          const selApp = (selBlock.match(/\bapp:\s*([A-Za-z0-9._-]+)/) || [])[1];
+          const tplApp = (tplBlock.match(/\bapp:\s*([A-Za-z0-9._-]+)/) || [])[1];
+          return Boolean(selApp && tplApp && selApp === tplApp && selApp !== 'etiqueta-equivocada-web');
         })
     },
     {
@@ -725,7 +731,7 @@ const CHALLENGE_VALIDATORS = {
             isReto03 &&
             /kind:\s*Deployment/.test(code) &&
             !code.includes('Rollingupdates') &&
-            /type:\s*RollingUpdate/.test(code) &&
+            /type:\s*RollingUpdate(?:\s|$)/.test(code) &&
             /rollingUpdate:/.test(code)
           );
         })
@@ -812,6 +818,7 @@ const CHALLENGE_VALIDATORS = {
             // /kubecafe-gateway/ aprobaba kubecafe-gateway-otro-inexistente, cuyo
             // HTTPRoute queda con status.parents vacío (Gateway inexistente).
             /name:\s*kubecafe-gateway\s*$/m.test(code) &&
+            /backendRefs:[\s\S]*?-\s*name:\s*cocina-svc\b/.test(decomment(f.content)) &&
             /port:\s*80\b/.test(code)
           );
         })
@@ -883,7 +890,7 @@ const CHALLENGE_VALIDATORS = {
           if (!vmMatch || !volMatch) return false;
           const vmNames = [...vmMatch[1].matchAll(/name:\s*([a-z0-9-]+)/gi)].map(m => m[1]);
           const volNames = [...volMatch[1].matchAll(/name:\s*([a-z0-9-]+)/gi)].map(m => m[1]);
-          return vmNames.some(n => volNames.includes(n));
+          return vmNames.length > 0 && vmNames.every(n => volNames.includes(n));
         })
     },
     {
@@ -977,10 +984,12 @@ const CHALLENGE_VALIDATORS = {
           const code = stripComments(f.content);
           // Solo la carpeta del reto 01: los Chart.yaml válidos de los otros retos daban el crédito.
           const isChart = (/chart\.ya?ml$/i.test(f.relPath) && belongsToReto(f, '01')) || /reto-01-chart/.test(code);
+          const versionLine = (code.match(/^version:\s*(.+)$/m) || [])[1] || '';
+          const validSemver = /^"?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:[-+][0-9A-Za-z.-]+)?"?\s*$/.test(versionLine.trim());
           return (
             isChart &&
             /apiVersion:\s*v2\b/.test(code) &&
-            /version:\s*"?\d+\.\d+\.\d+"?/.test(code)
+            validSemver
           );
         })
     },
@@ -993,8 +1002,9 @@ const CHALLENGE_VALIDATORS = {
           const isTpl = (/deployment\.ya?ml$/i.test(f.relPath) && belongsToReto(f, '02')) || /reto-02/.test(code);
           return (
             isTpl &&
-            /\.Values\.image\.tag/.test(code) &&
-            !/\.Values\.imagen\.tag/.test(code)
+            /image:\s*["']?[^"'\n]*\.Values\.image\.tag/.test(code) &&
+            !/\.Values\.imagen\.tag/.test(code) &&
+            !/\.Values\.foo\.tag/.test(code)
           );
         })
     },
@@ -1005,29 +1015,35 @@ const CHALLENGE_VALIDATORS = {
         files.some(f => {
           const code = stripComments(f.content);
           const isTpl = (/deployment\.ya?ml$/i.test(f.relPath) && belongsToReto(f, '03')) || /reto-03/.test(code);
-          return isTpl && /toYaml\s+\.Values\.resources\s*\|\s*nindent\s+\d+/.test(code);
+          return isTpl && /toYaml\s+\.Values\.resources\s*\|\s*nindent\s+12\b/.test(code);
         })
     },
     {
       id: '04',
       name: '04-service-port-mismatch',
       validate: files => {
-        const fixedSvc = files.some(f => {
-          if (!belongsToReto(f, '04')) return false;
-          const code = stripComments(f.content);
-          return /kind:\s*Service/.test(code) && /app:\s*reto-04-web\b/.test(code);
-        });
-        const fixedValues = files.some(f => {
-          if (!belongsToReto(f, '04')) return false;
-          const code = stripComments(f.content);
-          return /values\.ya?ml$/i.test(f.relPath) && /targetPort:\s*80\b/.test(code);
-        });
-        const directPort = files.some(f => {
-          if (!belongsToReto(f, '04')) return false;
-          const code = stripComments(f.content);
-          return /kind:\s*Service/.test(code) && /targetPort:\s*80\b/.test(code);
-        });
-        return fixedSvc && (fixedValues || directPort);
+        const reto04Files = files.filter(f => belongsToReto(f, '04'));
+        const svcFile = reto04Files.find(f => /kind:\s*Service/.test(stripComments(f.content)));
+        if (!svcFile) return false;
+        const svcDecomp = decomment(svcFile.content);
+        const fixedSvc = /selector:\s*\n\s*app:\s*reto-04-web\b/.test(svcDecomp);
+        if (!fixedSvc) return false;
+
+        const firstTarget = (svcDecomp.match(/targetPort:\s*["']?(\{\{[^}]+\}\}|[^\s"'\n]+)/) || [])[1] || '';
+        const valuesFile = reto04Files.find(f => /values\.ya?ml$/i.test(f.relPath));
+        const valTarget = valuesFile
+          ? (decomment(valuesFile.content).match(/targetPort:\s*["']?([^\s"'\n]+)/) || [])[1] || ''
+          : '';
+        const resolvedTarget = firstTarget.includes('.Values.') ? valTarget : firstTarget;
+        if (!resolvedTarget) return false;
+        if (resolvedTarget === '80') return true;
+
+        const depFile = reto04Files.find(f => /deployment\.ya?ml$/i.test(f.relPath));
+        if (!depFile) return false;
+        const depCode = stripComments(depFile.content);
+        return new RegExp(`name:\\s*${escapeRegExp(resolvedTarget)}\\b`).test(
+          (depCode.match(/ports:[\s\S]*/) || [''])[0]
+        );
       }
     },
     {
@@ -1040,6 +1056,7 @@ const CHALLENGE_VALIDATORS = {
           return (
             /helm\.sh\/hook["']?:\s*test/.test(code) &&
             !code.includes('9999') &&
+            /reto-05-svc\b/.test(code) &&
             (/\.Values\.service\.port/.test(code) || /:80\b/.test(code))
           );
         })
@@ -1157,47 +1174,64 @@ function evaluateUserProgress(githubUser, officialChallenges) {
     const solvedNums = [];
 
     if (userSolDir) {
-      const weekDirs = fs.readdirSync(userSolDir, { withFileTypes: true });
-      const matchingWeekDir = weekDirs.find(
-        d => d.isDirectory() && d.name.toLowerCase().startsWith(weekKey)
-      );
-      if (matchingWeekDir) {
-        weekDirName = matchingWeekDir.name;
-        const weekPath = path.join(userSolDir, matchingWeekDir.name);
-        const bitacoraFile = path.join(weekPath, 'bitacora.md');
-        if (fs.existsSync(bitacoraFile) && fs.readFileSync(bitacoraFile, 'utf8').trim().length > 40) {
-          hasBitacora = true;
-          totalBitacoras += 1;
-        }
-
-        const filePaths = listFilesRecursive(weekPath);
-        const files = filePaths.map(fp => ({
-          relPath: path.relative(weekPath, fp),
-          content: fs.readFileSync(fp, 'utf8')
-        }));
-
+      const weekDirs = fs
+        .readdirSync(userSolDir, { withFileTypes: true })
+        .filter(d => d.isDirectory() && d.name.toLowerCase().startsWith(weekKey));
+      if (weekDirs.length > 0) {
         const validators = CHALLENGE_VALIDATORS[weekKey];
-        if (validators) {
-          for (const v of validators) {
-            if (v.validate(files, weekPath)) {
-              solvedNums.push(v.id);
-            } else {
-              missingNums.push(`${v.id} (${v.name})`);
+        let bestCandidate = null;
+        for (const wd of weekDirs) {
+          const wPath = path.join(userSolDir, wd.name);
+          const bFile = path.join(wPath, 'bitacora.md');
+          const candHasBitacora =
+            fs.existsSync(bFile) && fs.readFileSync(bFile, 'utf8').trim().length > 40;
+          const fPaths = listFilesRecursive(wPath);
+          const wFiles = fPaths.map(fp => ({
+            relPath: path.relative(wPath, fp),
+            content: fs.readFileSync(fp, 'utf8')
+          }));
+          const candSolved = [];
+          const candMissing = [];
+          if (validators) {
+            for (const v of validators) {
+              if (v.validate(wFiles, wPath)) {
+                candSolved.push(v.id);
+              } else {
+                candMissing.push(`${v.id} (${v.name})`);
+              }
+            }
+          } else {
+            for (const num of expectedNums) {
+              const numInt = parseInt(num, 10);
+              const regex = new RegExp(`(^|[^0-9])(0?${numInt})([^0-9]|$)`);
+              if (wFiles.some(f => regex.test(f.relPath) && stripComments(f.content).length > 10)) {
+                candSolved.push(num);
+              } else {
+                candMissing.push(num);
+              }
             }
           }
-          solvedCount = solvedNums.length;
-        } else {
-          for (const num of expectedNums) {
-            const numInt = parseInt(num, 10);
-            const regex = new RegExp(`(^|[^0-9])(0?${numInt})([^0-9]|$)`);
-            if (files.some(f => regex.test(f.relPath) && stripComments(f.content).length > 10)) {
-              solvedNums.push(num);
-            } else {
-              missingNums.push(num);
-            }
+          if (
+            !bestCandidate ||
+            candSolved.length > bestCandidate.solvedNums.length ||
+            (candSolved.length === bestCandidate.solvedNums.length &&
+              candHasBitacora &&
+              !bestCandidate.hasBitacora)
+          ) {
+            bestCandidate = {
+              weekDirName: wd.name,
+              hasBitacora: candHasBitacora,
+              solvedNums: candSolved,
+              missingNums: candMissing
+            };
           }
-          solvedCount = solvedNums.length;
         }
+        weekDirName = bestCandidate.weekDirName;
+        hasBitacora = bestCandidate.hasBitacora;
+        if (hasBitacora) totalBitacoras += 1;
+        solvedNums.push(...bestCandidate.solvedNums);
+        missingNums.push(...bestCandidate.missingNums);
+        solvedCount = solvedNums.length;
       } else {
         missingNums.push(...expectedNums);
       }
