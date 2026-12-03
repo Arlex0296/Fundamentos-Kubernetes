@@ -145,6 +145,16 @@
     "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
   },
   {
+    "github": "santiagoalex",
+    "nombre": "Santiago Sanchez",
+    "rol": "Full Stack developer",
+    "linkedin": "https://linkedin.com/in/santiagoasz/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 160,
+    "motivacion": "Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos"
+  },
+  {
     "github": "devdavco",
     "nombre": "David Corrales",
     "rol": "Desarrollador Fullstack Java",
@@ -153,16 +163,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 120,
     "motivacion": "El conocimiento es la clave para mi avance tanto profesional como laboral."
-  },
-  {
-    "github": "santiagoalex",
-    "nombre": "Santiago Sanchez",
-    "rol": "Full Stack developer",
-    "linkedin": "https://linkedin.com/in/santiagoasz/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 120,
-    "motivacion": "Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos"
   },
   {
     "github": "StivenMunera",

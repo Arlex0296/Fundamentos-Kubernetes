@@ -757,20 +757,20 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/marnathali/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Santiago Sanchez (@santiagoalex) — 160 XP">
+        <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
+        <sub><b>Santiago Sanchez</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • <b>160 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/devdavco/README.md" title="David Corrales (@devdavco) — 120 XP">
         <img src="https://github.com/devdavco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="devdavco"/><br/>
         <sub><b>David Corrales</b></sub>
       </a><br/>
       <sub>🧭 Timonel K8s • <b>120 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/devdavco/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Santiago Sanchez (@santiagoalex) — 120 XP">
-        <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
-        <sub><b>Santiago Sanchez</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • <b>120 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
   <tr>
