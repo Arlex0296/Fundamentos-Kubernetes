@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: nginx:version-fantasma-prod-999
+          image: nginx:alpine
           ports:
             - containerPort: 80
           resources:
