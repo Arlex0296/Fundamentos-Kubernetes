@@ -33,9 +33,29 @@ En el **Lab 2** veremos cómo un contenedor consume memoria hasta morir por `OOM
 
 | Opción | Qué instala | ¿Guarda historial tras `OOMKilled`? | ¿Cuál escoger? |
 | :--- | :--- | :---: | :--- |
-| **A · Logs `cgroup` + Headlamp** | **Nada** *(0 RAM extra)* | En logs en vivo | Si tu clúster tiene poca RAM o quieres ir directo sin instalar nada. |
+| **A · Logs `cgroup` + [Headlamp](../../semana-01-arquitectura/headlamp.md)** | **Nada** *(0 RAM extra)* | En logs en vivo | Si tu clúster tiene poca RAM o quieres ir directo sin instalar nada ([ver guía paso a paso de Headlamp](../../semana-01-arquitectura/headlamp.md)). |
 | **B · `metrics-server`** | Solo API de `kubectl top` | **No** *(solo estado vivo cada 15–60s)* | Si solo quieres habilitar `kubectl top pods` y gráficas básicas en Headlamp. |
 | **C · Prometheus + Grafana (NodePort)** | Stack completo en `monitoring` | **Sí** *(curva completa en Grafana)* | **Recomendado si quieres ver la gráfica real** antes/después del `OOMKilled` *(conecta con el Lab 09 de `Blindando-Kubernetes`)*. |
+
+### Paso a paso para la Opción A (Logs en vivo + Headlamp)
+1. Si aún no tienes **Headlamp** abierto, sigue la [**Guía paso a paso de Headlamp**](../../semana-01-arquitectura/headlamp.md) (Desktop o Helm en el clúster).
+2. En el **Lab 2** simplemente aplica el Pod y observa la RAM en vivo desde su salida estándar (`kubectl logs -f -l app=oom-demo`) y los eventos en Headlamp (**Workloads ➔ Pods ➔ Events**).
+
+### Paso a paso para dejar lista la Opción B (`metrics-server` para `kubectl top` y Headlamp)
+```bash
+# Paso 1: Instalar el manifiesto oficial de metrics-server
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+# Paso 2 (Kind / Docker Desktop / Minikube): permitir certificados autofirmados del kubelet
+kubectl patch deployment metrics-server -n kube-system --type='json' \
+  -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+
+# Paso 3: Esperar a que esté disponible y comprobar métricas
+kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
+kubectl top nodes
+kubectl top pods -A
+```
+> 💡 **Nota:** Si usaste el script automático `setup-lab.sh` de la Semana 01, `metrics-server` y **Headlamp** ya vienen instalados por defecto.
 
 ### Paso a paso para dejar lista la Opción C (Prometheus + Grafana por NodePort `30300`)
 ```bash
