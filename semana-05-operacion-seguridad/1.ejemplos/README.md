@@ -369,27 +369,59 @@ kubectl delete pod prueba-root-bloqueado --ignore-not-found
   - `verbs: ["get", "list", "watch"]` (únicamente lectura, sin `create` ni `delete`).
 - **`RoleBinding: asignar-lector-pods`:** el puente que conecta el `subject` (`ServiceAccount: barista-readonly`) con el `roleRef` (`Role: lector-pods-role`). Sin un `RoleBinding`, el `Role` no aplica a nadie.
 
-### Paso 1: Crea la identidad, el rol y su vinculación
+### Paso 1: Crea el `ServiceAccount` (`05a-serviceaccount.yaml`) — identidad sin permisos aún
 ```bash
-kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml
-kubectl get serviceaccount,role,rolebinding | grep -E "barista|lector"
-```
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05a-serviceaccount.yaml
+kubectl get serviceaccount barista-readonly
 
-### Paso 2: Simula permisos con `kubectl auth can-i`
-```bash
-# 1. ¿Puede listar/leer Pods en default? -> SÍ
+# Comprueba que, aunque la identidad existe, todavía NO tiene ningún permiso
 kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
-
-# 2. ¿Puede borrar Pods? -> NO
-kubectl auth can-i delete pods --as=system:serviceaccount:default:barista-readonly
-
-# 3. ¿Puede leer Secrets? -> NO
-kubectl auth can-i get secrets --as=system:serviceaccount:default:barista-readonly
 ```
 > 💡 **Respuesta esperada:**
-> - `get pods` ➔ **`yes`**
-> - `delete pods` ➔ **`no`**
-> - `get secrets` ➔ **`no`**
+> ```text
+> serviceaccount/barista-readonly created
+> NAME               SECRETS   AGE
+> barista-readonly   0         ...
+> no
+> ```
+
+### Paso 2: Crea el `Role` (`05b-role.yaml`) — define los permisos en `default`
+```bash
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05b-role.yaml
+kubectl describe role lector-pods-role
+
+# Sigue respondiendo "no" porque el Role aún no está asignado al ServiceAccount
+kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
+```
+> 💡 **Respuesta esperada:** verás `PolicyRule: Resources: pods | Verbs: [get list watch]`, y `can-i` sigue en **`no`** hasta que exista el `RoleBinding`.
+
+### Paso 3: Crea el `RoleBinding` (`05c-rolebinding.yaml`) — conecta identidad + rol
+```bash
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05c-rolebinding.yaml
+kubectl describe rolebinding asignar-lector-pods
+```
+> 💡 **Respuesta esperada:** verás `Role: Role/lector-pods-role` vinculado a `Subjects: ServiceAccount barista-readonly (default)`.
+
+### Paso 4: Valida permisos positivos y negativos con `kubectl auth can-i`
+```bash
+# 1. ¿Puede leer y listar Pods en default? -> SÍ
+kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
+kubectl auth can-i list pods --as=system:serviceaccount:default:barista-readonly
+
+# 2. ¿Puede borrar Pods o leer Secrets? -> NO
+kubectl auth can-i delete pods --as=system:serviceaccount:default:barista-readonly
+kubectl auth can-i get secrets --as=system:serviceaccount:default:barista-readonly
+
+# 3. ¿Puede leer Pods en otro namespace (ej. kube-system)? -> NO (el Role es por namespace)
+kubectl auth can-i get pods -n kube-system --as=system:serviceaccount:default:barista-readonly
+
+# 4. Lista completa de permisos efectivos asignados al ServiceAccount
+kubectl auth can-i --list --as=system:serviceaccount:default:barista-readonly
+```
+> 💡 **Respuesta esperada:**
+> - `get pods` y `list pods` (en `default`) ➔ **`yes`**
+> - `delete pods`, `get secrets` y `get pods -n kube-system` ➔ **`no`**
+> - `can-i --list` muestra `pods` con `[get list watch]` (junto con permisos básicos de descubrimiento de API). *(También conservamos [`05-rbac-serviceaccount-role.yaml`](./05-rbac-serviceaccount-role.yaml) con los 3 recursos juntos para referencia o limpieza rápida).*
 
 ---
 

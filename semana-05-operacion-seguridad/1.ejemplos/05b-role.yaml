@@ -1,0 +1,10 @@
+# 🪪 Lab 5 (Paso 2): Role con permisos de solo lectura sobre Pods en default
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: lector-pods-role
+  namespace: default
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
