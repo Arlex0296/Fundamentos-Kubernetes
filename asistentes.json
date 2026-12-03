@@ -105,6 +105,16 @@
     "motivacion": "Aporte en PR #109: Solución retos semana 00 - Arlex0296"
   },
   {
+    "github": "parte193",
+    "nombre": "Johan Andrés López Zuluaga",
+    "rol": "Desarrollador Full-Stack",
+    "linkedin": "https://www.linkedin.com/in/johan-andres-lopez-zuluaga",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 230,
+    "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
+  },
+  {
     "github": "calichem26",
     "nombre": "Carlos Andres Montoya Alzate",
     "rol": "Devops",
@@ -123,16 +133,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 180,
     "motivacion": "Reforzar conocimiento y aportar a la comunidad."
-  },
-  {
-    "github": "parte193",
-    "nombre": "Johan Andrés López Zuluaga",
-    "rol": "Desarrollador Full-Stack",
-    "linkedin": "https://www.linkedin.com/in/johan-andres-lopez-zuluaga",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 180,
-    "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
   },
   {
     "github": "marnathali",
