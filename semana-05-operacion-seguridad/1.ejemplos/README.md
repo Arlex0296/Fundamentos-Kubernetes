@@ -332,17 +332,18 @@ kubectl exec pod-endurecido -- ping -c 1 127.0.0.1 2>&1 || echo "Bloqueado por c
 ```
 > 💡 **Respuesta esperada:**
 > ```text
-> NoNewPrivs:	1
-> CapInh:	0000000000000000
-> CapPrm:	0000000000000000
-> CapEff:	0000000000000000
-> Seccomp:	2
+> CapInh: 0000000000000000
+> CapPrm: 0000000000000000
+> CapEff: 0000000000000000
+> NoNewPrivs:     1
+> Seccomp:        2
+> Seccomp_filters:        1
 > ping: permission denied (are you root?)
 > Bloqueado por capabilities.drop: ALL
 > ```
-> - `NoNewPrivs: 1` ➔ confirma **`allowPrivilegeEscalation: false`** (impide escalar privilegios aunque exista un binario `setuid`).
-> - `CapEff: 0000000000000000` y `ping` denegado ➔ confirma **`capabilities.drop: ["ALL"]`** (cero capacidades especiales de kernel, ni siquiera `CAP_NET_RAW`).
-> - `Seccomp: 2` ➔ confirma **`seccompProfile.type: RuntimeDefault`** activo en modo filtro de *syscalls*.
+> - **`CapInh`, `CapPrm`, `CapEff: 0000000000000000`** ➔ **`capabilities.drop: ["ALL"]`**: en Linux, las *capabilities* dividen los poderes de `root` en permisos individuales (`CAP_NET_RAW`, `CAP_CHOWN`, `CAP_SYS_ADMIN`, etc.). Esos 16 ceros en hexadecimal indican **0 bits activos** (ni heredables `CapInh`, ni permitidas `CapPrm`, ni efectivas `CapEff`). Por eso `ping` falla al no tener `CAP_NET_RAW`.
+> - **`NoNewPrivs: 1`** ➔ **`allowPrivilegeEscalation: false`**: `1` significa activado; ni este proceso ni ningún subproceso hijo podrá ganar más privilegios jamás (ni siquiera usando binarios con bit `setuid`).
+> - **`Seccomp: 2` y `Seccomp_filters: 1`** ➔ **`seccompProfile.type: RuntimeDefault`**: `0` = desactivado, `1` = estricto, **`2` = modo filtro**; `Seccomp_filters: 1` confirma que `containerd` aplicó **1 filtro activo** de *syscalls* para bloquear llamadas peligrosas al kernel.
 
 ### Paso 4: Inspecciona el `SecurityContext` aplicado y prueba negativa con `UID 0`
 ```bash
