@@ -45,6 +45,16 @@
     "motivacion": "Apoyar y acompañar a la comunidad Cloud Native Medellín en su travesía por Kubernetes. 🏔️☕"
   },
   {
+    "github": "criguex",
+    "nombre": "Cristian Guerra",
+    "rol": "Senior SDET / QA Automation Engineer",
+    "linkedin": "https://www.linkedin.com/in/criguex/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 330,
+    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
+  },
+  {
     "github": "eandreaja",
     "nombre": "Andrea Jaramillo",
     "rol": "Python Developer · Data Science en formación",
@@ -83,16 +93,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 280,
     "motivacion": "Aprovechar al maximo esta oportunidad de aprender"
-  },
-  {
-    "github": "criguex",
-    "nombre": "Cristian Guerra",
-    "rol": "Senior SDET / QA Automation Engineer",
-    "linkedin": "https://www.linkedin.com/in/criguex/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 270,
-    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
   },
   {
     "github": "Arlex0296",
