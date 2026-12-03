@@ -233,24 +233,39 @@ kubectl logs -f deployment/oom-demo
 - **`LimitRange: limites-defecto-sucursal`:** red de seguridad por contenedor. Si alguien crea un Pod sin `resources`, inyecta automáticamente **`defaultRequest`** (`50m` CPU / `64Mi` RAM) y **`default`** (`150m` CPU / `128Mi` RAM).
 - **`Pod: barista-con-limites`:** Pod intencionalmente creado **sin** sección `resources` para comprobar que el `LimitRange` los agrega solo.
 
-### Paso 1: Aplica el Namespace, las cuotas y el Pod
+### Paso 1: Crea el `Namespace` (`03a-namespace.yaml`)
 ```bash
-kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml
-kubectl wait --for=condition=ready pod/barista-con-limites -n kubecafe-sucursal --timeout=60s
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03a-namespace.yaml
+kubectl get namespace kubecafe-sucursal
 ```
+> 💡 **Qué observar:** el `Namespace` se crea vacío (`STATUS: Active`), listo para aislar los recursos de la sucursal.
 
-### Paso 2: Verifica la cuota acumulada y los límites inyectados
+### Paso 2: Aplica el `ResourceQuota` (`03b-resourcequota.yaml`)
 ```bash
-# 1. Lista el ResourceQuota y el LimitRange del namespace
-kubectl get quota,limitrange -n kubecafe-sucursal
-
-# 2. Revisa cuánto de la cuota global está usando el Pod actual
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03b-resourcequota.yaml
 kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
-
-# 3. Comprueba que barista-con-limites recibió Limits y Requests automáticamente
-kubectl describe pod barista-con-limites -n kubecafe-sucursal | grep -A 6 "Limits"
 ```
-> 💡 **Respuesta esperada:** aunque `barista-con-limites` no declaró `resources`, verás `Limits: cpu 150m, memory 128Mi` y `Requests: cpu 50m, memory 64Mi` inyectados por el `LimitRange`, y el `ResourceQuota` mostrando `pods: 1 / 4` y el consumo acumulado.
+> 💡 **Qué observar:** el presupuesto global queda activo con **`Used: 0`** frente a los topes **`Hard`** (`pods: 4`, `requests.cpu: 500m`, `requests.memory: 256Mi`, `limits.cpu: 1`, `limits.memory: 512Mi`).
+
+### Paso 3: Aplica el `LimitRange` (`03c-limitrange.yaml`)
+```bash
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03c-limitrange.yaml
+kubectl describe limitrange limites-defecto-sucursal -n kubecafe-sucursal
+```
+> 💡 **Qué observar:** verás configurados **`Default Request`** (`cpu: 50m`, `memory: 64Mi`) y **`Default Limit`** (`cpu: 150m`, `memory: 128Mi`) para cualquier contenedor que no declare `resources`.
+
+### Paso 4: Despliega el `Pod` sin `resources` (`03d-pod-sin-limites.yaml`) y valida la inyección
+```bash
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03d-pod-sin-limites.yaml
+kubectl wait --for=condition=ready pod/barista-con-limites -n kubecafe-sucursal --timeout=60s
+
+# 1. Comprueba que barista-con-limites recibió Limits y Requests automáticamente
+kubectl describe pod barista-con-limites -n kubecafe-sucursal | grep -A 6 "Limits"
+
+# 2. Revisa cómo subió el consumo acumulado en el ResourceQuota (de 0 a 1/4 pods)
+kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
+```
+> 💡 **Respuesta esperada:** aunque `03d-pod-sin-limites.yaml` no declara `resources`, verás `Limits: cpu 150m, memory 128Mi` y `Requests: cpu 50m, memory 64Mi` inyectados por el `LimitRange`, y el `ResourceQuota` mostrando `pods: 1 / 4` junto con el consumo acumulado. *(También conservamos [`03-namespace-resourcequota-limitrange.yaml`](./03-namespace-resourcequota-limitrange.yaml) con los 4 recursos juntos para referencia o limpieza rápida).*
 
 ---
 
