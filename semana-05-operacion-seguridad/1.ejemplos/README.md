@@ -22,8 +22,8 @@ git pull origin main
 | [`02-recursos-limits-oomkilled.yaml`](./02-recursos-limits-oomkilled.yaml) | `requests`, `limits` y `OOMKilled` (`137`) | Tope máximo de agua/energía por mesa para no tumbar el local. |
 | [`03-namespace-resourcequota-limitrange.yaml`](./03-namespace-resourcequota-limitrange.yaml) | `Namespace`, `ResourceQuota` y `LimitRange` | Presupuesto total asignado a una sucursal de KubeCafé. |
 | [`04-security-context-nonroot.yaml`](./04-security-context-nonroot.yaml) | `SecurityContext` no-root y rootfs `readOnly` | Barista trabajando con equipo de protección y sin llaves maestras. |
-| [`05-rbac-serviceaccount-role.yaml`](./05-rbac-serviceaccount-role.yaml) | `ServiceAccount`, `Role` y `RoleBinding` | Carnet de empleado con permiso solo para consultar pedidos, no borrarlos. |
-| [`06-networkpolicy-aislamiento.yaml`](./06-networkpolicy-aislamiento.yaml) | `NetworkPolicy` nativa de Kubernetes (`Pod-a-Pod`) | Puerta de acceso a la caja fuerte: solo entra el Backend autorizado. |
+| [`05a`](./05a-serviceaccount.yaml)–[`05c`](./05c-rolebinding.yaml) | `ServiceAccount`, `Role` y `RoleBinding` | Carnet de empleado con permiso solo para consultar pedidos, no borrarlos. |
+| [`06a`](./06a-pods-y-servicio.yaml)–[`06d`](./06d-ns-externo-y-politica.yaml) | `NetworkPolicy` (Pod-a-Pod, *Default Deny* y Namespaces) | Puerta de acceso a la caja fuerte: solo entra el Backend o Namespace autorizado. |
 
 ---
 
@@ -361,7 +361,7 @@ kubectl delete pod prueba-root-bloqueado --ignore-not-found
 
 ## 🪪 Lab 5: Control de Acceso `RBAC` (`ServiceAccount` + `Role` + `RoleBinding`)
 
-### 🧩 ¿Qué es cada ítem en `05-rbac-serviceaccount-role.yaml`?
+### 🧩 ¿Qué es cada recurso en el Lab 5 (`05a`–`05c`)?
 - **`ServiceAccount: barista-readonly`:** la identidad (carnet) dentro del namespace `default` que usará un Pod o aplicación para hablar con el API Server.
 - **`Role: lector-pods-role`:** define **qué se puede hacer** dentro del namespace `default`:
   - `apiGroups: [""]` (grupo *core* de Kubernetes).
@@ -421,7 +421,7 @@ kubectl auth can-i --list --as=system:serviceaccount:default:barista-readonly
 > 💡 **Respuesta esperada:**
 > - `get pods` y `list pods` (en `default`) ➔ **`yes`**
 > - `delete pods`, `get secrets` y `get pods -n kube-system` ➔ **`no`**
-> - `can-i --list` muestra `pods` con `[get list watch]` (junto con permisos básicos de descubrimiento de API). *(También conservamos [`05-rbac-serviceaccount-role.yaml`](./05-rbac-serviceaccount-role.yaml) con los 3 recursos juntos para referencia o limpieza rápida).*
+> - `can-i --list` muestra `pods` con `[get list watch]` (junto con permisos básicos de descubrimiento de API).
 
 ---
 
@@ -510,7 +510,9 @@ kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-poli
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06c-netpol-default-deny.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06b-netpol-solo-backend.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml --ignore-not-found
-kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05c-rolebinding.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05b-role.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05a-serviceaccount.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml --ignore-not-found
