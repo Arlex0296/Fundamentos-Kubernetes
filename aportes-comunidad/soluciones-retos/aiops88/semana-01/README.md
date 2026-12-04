@@ -31,4 +31,12 @@ kubectl apply -f 01-pod-con-errores.yaml
 kubectl get pods -w
 kubectl describe pod reto-01-imagen
 ```
+## Reto 02 — Pod en CrashLoopBackOff
 
+| Evidencia | Fuente | Diagnóstico |
+| --- | --- | --- |
+| `sh: echho: not found` | `kubectl logs` | Comando inexistente en el `command` del contenedor |
+| `Exit Code: 127` | `kubectl describe` → `Last State` | Convención de shell para *command not found* |
+| `RESTARTS` en aumento | `kubectl get pods -w` | `restartPolicy: Always` reinicia el contenedor con backoff |
+
+**Corrección:** `echo` en lugar de `echho`. `describe` muestra el estado desde Kubernetes; `logs` muestra la salida de la aplicación. Ante un reinicio, `kubectl logs --previous` recupera la salida del contenedor anterior.
