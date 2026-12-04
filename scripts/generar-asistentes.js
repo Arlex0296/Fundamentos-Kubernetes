@@ -2233,6 +2233,24 @@ const SPECIAL_HEX_BADGES = {
     stars: '★ ★ ★',
     icon: `<rect x="89" y="64" width="42" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4"/>
       <path d="M101 82 L107 88 L120 75" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+  },
+  'proyecto-final': {
+    issuer: 'PROYECTO FINAL',
+    sub: 'KUBECAFÉ EXPRESS',
+    label: 'ARQUITECTO K8S',
+    pill: '🎓 GITOPS &amp; HELM',
+    footer: 'CNCF MEDELLÍN',
+    borderTop: '#FDE047',
+    gradStart: '#38BDF8',
+    gradEnd: '#0369A1',
+    pillBg: '#0284C7',
+    accent: '#FDE047',
+    stars: '★ ★ ★',
+    icon: `<circle cx="110" cy="82" r="18" fill="none" stroke="currentColor" stroke-width="3.8"/>
+      <circle cx="110" cy="82" r="6" fill="currentColor"/>
+      <line x1="110" y1="58" x2="110" y2="106" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="88" y1="70" x2="132" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="132" y1="70" x2="88" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>`
   }
 };
 
@@ -2363,5 +2381,6 @@ module.exports = {
   processAndSortData,
   syncAllFiles,
   updateReadmeWithMosaic,
-  renderAsistentesMarkdown
+  renderAsistentesMarkdown,
+  ensureInsigniasSvgs
 };

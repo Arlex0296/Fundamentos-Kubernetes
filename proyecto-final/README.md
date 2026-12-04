@@ -1,5 +1,9 @@
 # 🎓 Proyecto Final: KubeCafé Express — *Abre tu Sucursal Cloud Native & Sello Capitán K8s* 🥇
 
+<p align="center">
+  <img src="../recursos/insignias/proyecto-final.svg" width="180" alt="Insignia Proyecto Final: KubeCafé Express — Arquitecto K8s" />
+</p>
+
 ¡Felicidades por llegar al **Proyecto Final** del workshop **Fundamentos de Kubernetes (7 Semanas)**! 🚀  
 Aquí integrarás **todo lo aprendido** en una arquitectura real de producción con **Docker**, **Kind + Cilium**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **Observabilidad (`/metrics`)** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
 
