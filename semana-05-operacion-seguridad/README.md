@@ -15,7 +15,7 @@ Al finalizar esta semana serás capaz de:
 2. Dimensionar **`requests`** y **`limits`** de CPU/RAM, diagnosticar **`OOMKilled` (`Exit Code 137`)** y aplicar **`ResourceQuota`** + **`LimitRange`** por `Namespace`.
 3. Endurecer contenedores con **`securityContext`** (`runAsNonRoot`, `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]`, `readOnlyRootFilesystem`).
 4. Aplicar el principio de mínimo privilegio con **`RBAC`** (`ServiceAccount`, `Role`, `RoleBinding`) y validar permisos con `kubectl auth can-i`.
-5. Aislar tráfico entre Pods con **`NetworkPolicy`** sobre **Cilium CNI**.
+5. Aislar tráfico entre Pods con **`NetworkPolicy` nativa de Kubernetes** (`networking.k8s.io/v1`).
 6. Resolver los **4 Retos Rotos** en [`2.reto-roto/`](./2.reto-roto) para sumar **+40 XP**.
 
 ---

@@ -67,7 +67,7 @@ while IFS= read -r -d '' yml; do
       YAML_ERRORS=$((YAML_ERRORS + 1))
     fi
   elif command -v ruby >/dev/null 2>&1; then
-    if ! ruby -ryaml -e "YAML.load_stream(File.read('$yml'))" >/dev/null 2>&1; then
+    if ! ruby -ryaml -e 'YAML.load_stream(File.read(ARGV[0]))' "$yml" >/dev/null 2>&1; then
       echo "   ❌ Error de sintaxis YAML: $yml"
       YAML_ERRORS=$((YAML_ERRORS + 1))
     fi

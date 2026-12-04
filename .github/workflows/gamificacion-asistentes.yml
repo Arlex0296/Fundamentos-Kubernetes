@@ -46,6 +46,7 @@ jobs:
             const {
               INSTRUCTORS,
               cleanLinkedin,
+              sanitizeText,
               discoverOfficialChallenges,
               evaluateUserProgress,
               syncAllFiles
@@ -125,14 +126,15 @@ jobs:
                 if (parts.length >= 6) {
                   const nameMatch = (parts[1] + ' ' + parts[2]).match(/\*\*(.+?)\*\*/);
                   const linkedinMatch = line.match(/linkedin\.com\/[^\s)"]+/i);
+                  const safeTitle = sanitizeText(pr.title.replace(/\|/g, ''));
                   manualEntry = {
                     github: user,
-                    nombre: nameMatch ? nameMatch[1].trim() : user,
-                    rol: parts[2] || 'Tripulante de la Comunidad',
+                    nombre: sanitizeText(nameMatch ? nameMatch[1].trim() : user) || user,
+                    rol: sanitizeText(parts[2] || 'Tripulante de la Comunidad') || 'Tripulante de la Comunidad',
                     linkedin: linkedinMatch ? cleanLinkedin('https://' + linkedinMatch[0]) : '',
                     redes: [],
                     rango: '⛵ Marinero',
-                    motivacion: parts[parts.length - 2] || `Aporte en PR #${pr.number}: ${pr.title.replace(/\|/g, '')}`
+                    motivacion: sanitizeText(parts[parts.length - 2] || '') || `Aporte en PR #${pr.number}: ${safeTitle}`
                   };
                 }
               }
@@ -143,12 +145,12 @@ jobs:
               data.push(
                 manualEntry || {
                   github: user,
-                  nombre: pr.user.name || user,
+                  nombre: sanitizeText(pr.user.name || user) || user,
                   rol: 'Tripulante de la Comunidad',
                   linkedin: '',
                   redes: [],
                   rango: '⛵ Marinero',
-                  motivacion: `Aporte en PR #${pr.number}: ${pr.title.replace(/\|/g, '')}`
+                  motivacion: `Aporte en PR #${pr.number}: ${sanitizeText(pr.title.replace(/\|/g, ''))}`
                 }
               );
             }

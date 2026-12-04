@@ -2,7 +2,7 @@ name: 📝 Registro y Actualización Automática desde Formulario (Issue Form)
 
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   procesar-registro:
     name: Procesar Formulario y Actualizar Ranking
-    if: contains(github.event.issue.labels.*.name, 'registro-asistente') || startsWith(github.event.issue.title, '⛵ Registro')
+    if: contains(github.event.issue.labels.*.name, 'registro-asistente')
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio
@@ -114,12 +114,13 @@ jobs:
           git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md
           if ! git diff --staged --quiet; then
             git commit -m "chore(asistentes): ${ACTION_TYPE} tripulante @${GH_USER} desde formulario [skip ci]"
-            git pull --rebase origin ${{ github.event.repository.default_branch }}
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            git pull --rebase origin "${DEFAULT_BRANCH}"
+            git push origin "HEAD:${DEFAULT_BRANCH}"
           fi
         env:
           GH_USER: ${{ steps.registro.outputs.user }}
           ACTION_TYPE: ${{ steps.registro.outputs.action_type }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: 🎉 Confirmar registro y cerrar el Issue
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9

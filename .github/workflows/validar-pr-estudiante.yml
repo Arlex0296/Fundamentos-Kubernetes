@@ -68,7 +68,11 @@ jobs:
                   ref: pr.head.sha
                 });
                 if (data && data.content) {
-                  const dest = path.join(process.cwd(), f.filename);
+                  const baseDir = path.resolve(process.cwd());
+                  const dest = path.resolve(baseDir, f.filename);
+                  if (f.filename.includes('..') || path.isAbsolute(f.filename) || !dest.startsWith(baseDir + path.sep)) {
+                    continue;
+                  }
                   fs.mkdirSync(path.dirname(dest), { recursive: true });
                   fs.writeFileSync(dest, Buffer.from(data.content, 'base64').toString('utf8'));
                 }

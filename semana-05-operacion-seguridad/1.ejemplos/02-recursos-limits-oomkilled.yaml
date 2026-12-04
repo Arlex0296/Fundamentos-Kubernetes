@@ -20,12 +20,19 @@ spec:
             - python3
             - -c
             - |
-              import time
-              print("Iniciando consumo gradual de memoria...")
+              import os, time
+              def ram_mib():
+                  for p in ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"):
+                      if os.path.exists(p):
+                          return int(open(p).read().strip()) / (1024 * 1024)
+                  return 0.0
+              print(f"Inicio | RAM cgroup: {ram_mib():.1f} MiB / 32 MiB", flush=True)
+              time.sleep(10)
               data = []
-              for i in range(10):
-                  data.append("A" * (5 * 1024 * 1024))
-                  time.sleep(1)
+              for i in range(15):
+                  data.append("A" * (2 * 1024 * 1024))
+                  print(f"Paso {i+1} | RAM cgroup: {ram_mib():.1f} MiB / 32 MiB", flush=True)
+                  time.sleep(3)
               time.sleep(3600)
           resources:
             requests:

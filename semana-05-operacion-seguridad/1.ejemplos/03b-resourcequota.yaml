@@ -1,0 +1,13 @@
+# 🏢 Lab 3 (Paso 2): ResourceQuota global del Namespace
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cuota-sucursal
+  namespace: kubecafe-sucursal
+spec:
+  hard:
+    pods: "4"
+    requests.cpu: "500m"
+    requests.memory: "256Mi"
+    limits.cpu: "1"
+    limits.memory: "512Mi"

@@ -84,7 +84,7 @@
 > Todo lo que aprenderás desde la **Semana 00** hasta la **Semana 06** está conectado mediante la operación de una cafetería de especialidad de alta escala (**KubeCafé**).  
 > * 🎮 **Simulador Interactivo paso a paso:** [**Abrir Simulador en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`recursos/simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))*  
 > * 📖 Guía interactiva con diagramas y retos: [**☕ Kubernetes explicado con la Analogía del Café (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md)  
-> * 📊 Presentaciones en PDF: [**🐳 Semana 00 — Fundamentos de Docker**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | [**☕ Semana 01 — KubeCafé: De Docker a Kubernetes**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | [**☕ Semana 02 — KubeCafé: De un Pod al Deployment**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | [**☕ Semana 03 — KubeCafé: Services y Gateway API**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | [**💾 Semana 04 — KubeCafé: Configuración y Almacenamiento**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf)
+> * 📊 Presentaciones en PDF: [**🐳 Semana 00 — Fundamentos de Docker**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | [**☕ Semana 01 — KubeCafé: De Docker a Kubernetes**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | [**☕ Semana 02 — KubeCafé: De un Pod al Deployment**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | [**☕ Semana 03 — KubeCafé: Services y Gateway API**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | [**💾 Semana 04 — KubeCafé: Configuración y Almacenamiento**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | [**🛡️ Semana 05 — KubeCafé: Operación, Salud y Seguridad**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
 
 > [!IMPORTANT]
 > 📢 **¿Hiciste Fork de este repositorio antes?**  
@@ -183,12 +183,12 @@
         <a href="./semana-05-operacion-seguridad"><code>semana-05-operacion-seguridad/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-Disponible-F59E0B?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad Disponible"/></a><br/>
+        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-En_Curso-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad En Curso"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
         Sondas <code>Startup/Liveness/Readiness</code>, <code>OOMKilled</code>, <code>ResourceQuotas</code>, <code>SecurityContext</code>, <code>RBAC</code> y <code>NetworkPolicies</code>.<br/>
-        <sub><a href="./semana-05-operacion-seguridad/README.md">📖 Guía</a> • <a href="./semana-05-operacion-seguridad/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-05-operacion-seguridad/2.reto-roto">💥 Retos</a></sub>
+        <sub><a href="./semana-05-operacion-seguridad/README.md">📖 Guía</a> • <a href="./semana-05-operacion-seguridad/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-05-operacion-seguridad/2.reto-roto">💥 Retos</a> • <a href="./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf">📊 PDF</a></sub>
       </td>
     </tr>
     <tr>
@@ -257,21 +257,21 @@
   <tr>
     <td align="center" width="175">
       <b>🥇 #1</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Portafolio de Cristian Guerra (@criguex)">
+        <img src="https://github.com/criguex.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="criguex"/><br/>
+        <b>Cristian Guerra</b>
+      </a><br/>
+      <sub>⚓ Capitán K8s • <b>400 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md"><b>🎓 Ver Portafolio</b></a>
+    </td>
+    <td align="center" width="175">
+      <b>🥈 #2</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md" title="Portafolio de Andrea Jaramillo (@eandreaja)">
         <img src="https://github.com/eandreaja.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="eandreaja"/><br/>
         <b>Andrea Jaramillo</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md"><b>🎓 Ver Portafolio</b></a>
-    </td>
-    <td align="center" width="175">
-      <b>🥈 #2</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Portafolio de Arlex0296 (@Arlex0296)">
-        <img src="https://github.com/Arlex0296.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="Arlex0296"/><br/>
-        <b>Arlex0296</b>
-      </a><br/>
-      <sub>🧭 Timonel • <b>260 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
       <b>🥉 #3</b><br/>
@@ -279,26 +279,26 @@
         <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>240 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
       <b>🏅 #4</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md" title="Portafolio de Karol Rojas (@karolrojas68)">
+        <img src="https://github.com/karolrojas68.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="karolrojas68"/><br/>
+        <b>Karol Rojas</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md"><b>🎓 Ver Portafolio</b></a>
+    </td>
+    <td align="center" width="175">
+      <b>🏅 #5</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Portafolio de Yorman Agudelo (@Cuburi)">
         <img src="https://github.com/Cuburi.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <b>Yorman Agudelo</b>
       </a><br/>
-      <sub>🧭 Timonel • <b>220 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md"><b>🎓 Ver Portafolio</b></a>
-    </td>
-    <td align="center" width="175">
-      <b>🏅 #5</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md" title="Portafolio de Carlos Andres Montoya Alzate (@calichem26)">
-        <img src="https://github.com/calichem26.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="calichem26"/><br/>
-        <b>Carlos Andres</b>
-      </a><br/>
-      <sub>🧭 Timonel • <b>220 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
   </tr>
 </table>
@@ -316,13 +316,13 @@
 
 <div align="center">
 
-[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Semana_04_(Configuración_y_Almacenamiento)-8B5CF6?style=for-the-badge)](./semana-04-configuracion-almacenamiento)
+[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Semana_05_(Salud,_Límites_y_Seguridad)-0EA5E9?style=for-the-badge)](./semana-05-operacion-seguridad)
 [![XP Desbloqueable Hoy](https://img.shields.io/badge/⚡_XP_Disponible_Hoy-320_XP_Retos_+_70_XP_Bitácoras-f59e0b?style=for-the-badge)](./ASISTENTES.md)
 [![Abrir Simulador KubeCafé](https://img.shields.io/badge/🎮_Probar_en_Vivo-Simulador_KubeCafé-326CE5?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 [![Panel Interactivo 360](https://img.shields.io/badge/☕_Panel_360°-Las_7_Semanas_Interactivas-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
 
 **Progreso de la Travesía Cloud Native (7 de 7 módulos activos):**  
-`🟢 Semana 00` ━━━▶ `🟢 Semana 01` ━━━▶ `🟢 Semana 02` ━━━▶ `🟢 Semana 03` ━━━▶ `🟢 Semana 04` ━━━▶ `🟢 Semana 05` ━━━▶ `🟢 Semana 06`
+`✅ Semana 00` ━━━▶ `✅ Semana 01` ━━━▶ `✅ Semana 02` ━━━▶ `✅ Semana 03` ━━━▶ `✅ Semana 04` ━━━▶ `🔥 Semana 05` ━━━▶ `🟢 Semana 06`
 
 </div>
 
@@ -331,21 +331,21 @@ Así evolucionaremos paso a paso desde el **grano de café crudo** empaquetado c
 ```mermaid
 flowchart LR
     subgraph F1["01 • CONTENEDORES"]
-        S0["🐳 SEMANA 00 · DISPONIBLE\nFundamentos de Docker\n☕ Grano a Taza · +50 XP"]
+        S0["🐳 SEMANA 00 · COMPLETADA\nFundamentos de Docker\n☕ Grano a Taza · +50 XP"]
     end
 
     subgraph F2["02 • NÚCLEO KUBERNETES"]
-        S1["🌱 SEMANA 01 · DISPONIBLE\nArquitectura y Pods\n☕ Mesas y Gerencia · +40 XP"]
-        S2["🔄 SEMANA 02 · DISPONIBLE\nDeployments y Réplicas\n☕ Supervisor y Rollouts · +40 XP"]
+        S1["🌱 SEMANA 01 · COMPLETADA\nArquitectura y Pods\n☕ Mesas y Gerencia · +40 XP"]
+        S2["🔄 SEMANA 02 · COMPLETADA\nDeployments y Réplicas\n☕ Supervisor y Rollouts · +40 XP"]
     end
 
     subgraph F3["03 • RED Y PERSISTENCIA"]
-        S3["🌐 SEMANA 03 · DISPONIBLE\nServices y Gateway API\n☕ Mesero y Recepción · +40 XP"]
-        S4["💾 SEMANA 04 · EN CURSO\nConfigMaps, Secrets y PV\n☕ Especias y Bodega · +50 XP"]
+        S3["🌐 SEMANA 03 · COMPLETADA\nServices y Gateway API\n☕ Mesero y Recepción · +40 XP"]
+        S4["💾 SEMANA 04 · COMPLETADA\nConfigMaps, Secrets y PV\n☕ Especias y Bodega · +50 XP"]
     end
 
     subgraph F4["04 • PRODUCCIÓN Y HELM"]
-        S5["🛡️ SEMANA 05 · DISPONIBLE\nProbes, Recursos y RBAC\n☕ Termómetro y Carnets · +40 XP"]
+        S5["🛡️ SEMANA 05 · EN CURSO\nProbes, Recursos y RBAC\n☕ Termómetro y Carnets · +40 XP"]
         S6["⚓ SEMANA 06 · DISPONIBLE\nEmpaquetado con Helm\n☕ Kit de Franquicia · +60 XP"]
     end
 
@@ -353,7 +353,7 @@ flowchart LR
     S0 ==> S2
     S1 ==> S3
     S2 ==> S4
-    S3 -.-> S5
+    S3 ==> S5
     S4 -.-> S6
 
     click S0 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker" "Ir a Semana 00: Fundamentos de Docker"
@@ -361,21 +361,22 @@ flowchart LR
     click S2 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments" "Ir a Semana 02: Deployments y Réplicas"
     click S3 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway" "Ir a Semana 03: Services y Gateway API"
     click S4 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento" "Ir a Semana 04: Configuración y Almacenamiento"
+    click S5 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad" "Ir a Semana 05: Operación y Seguridad"
+    click S6 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm" "Ir a Semana 06: Empaquetado con Helm"
 
     classDef done fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5;
     classDef active fill:#1E3A8A,stroke:#00F0FF,stroke-width:3px,color:#FFFFFF;
     classDef next fill:#0F172A,stroke:#475569,stroke-width:1.5px,stroke-dasharray: 4 4,color:#CBD5E1;
     classDef final fill:#3B0764,stroke:#C084FC,stroke-width:2px,stroke-dasharray: 4 4,color:#F3E8FF;
 
-    class S0,S1,S2,S3 done;
-    class S4 active;
-    class S5 next;
+    class S0,S1,S2,S3,S4 done;
+    class S5 active;
     class S6 final;
 
     style F1 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
     style F2 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
-    style F3 fill:#0B1120,stroke:#00F0FF,stroke-width:2px,color:#00F0FF
-    style F4 fill:#0B1120,stroke:#A855F7,stroke-width:1.5px,stroke-dasharray: 5 5,color:#C084FC
+    style F3 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
+    style F4 fill:#0B1120,stroke:#00F0FF,stroke-width:2px,color:#00F0FF
 ```
 
 ---
@@ -474,8 +475,8 @@ flowchart LR
 * 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 </details>
 
-<details>
-<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🟢 Disponible — Gana +40 XP)</b></summary>
+<details open>
+<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🔥 En curso — Gana +40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Instalamos **termómetros de salud (`Startup/Readiness/Liveness Probes`)**, topes de agua y electricidad (`Limits` y `ResourceQuotas`), baristas sin privilegios (`SecurityContext`), carnets de permisos (`RBAC`) y aislamiento de red (`NetworkPolicies`).
@@ -485,11 +486,11 @@ flowchart LR
   2. [`02-recursos-limits-oomkilled.yaml`](./semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml) — Simulación y diagnóstico de `OOMKilled` (`Exit Code 137`).
   3. [`03-namespace-resourcequota-limitrange.yaml`](./semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml) — Cuotas y límites por defecto por `Namespace`.
   4. [`04-security-context-nonroot.yaml`](./semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml) — Contenedor no-root y sistema de archivos `readOnly`.
-  5. [`05-rbac-serviceaccount-role.yaml`](./semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml) — `ServiceAccount`, `Role`, `RoleBinding` y `kubectl auth can-i`.
-  6. [`06-networkpolicy-aislamiento.yaml`](./semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml) — Aislamiento Pod-a-Pod con `NetworkPolicy` y Cilium.
+  5. [`05a`](./semana-05-operacion-seguridad/1.ejemplos/05a-serviceaccount.yaml)–[`05c`](./semana-05-operacion-seguridad/1.ejemplos/05c-rolebinding.yaml) — `ServiceAccount`, `Role`, `RoleBinding` y validación `kubectl auth can-i` paso a paso.
+  6. [`06a`](./semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml)–[`06d`](./semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-politica.yaml) — Aislamiento con `NetworkPolicy` (3 ejercicios: Pod-a-Pod, *Default Deny* y entre Namespaces).
 * 💥 **Los 4 Retos Rotos ([`semana-05-operacion-seguridad/2.reto-roto`](./semana-05-operacion-seguridad/2.reto-roto)):**
   `01-liveness-probe-ruta-rota.yaml` • `02-pod-oomkilled-limite-bajo.yaml` • `03-security-context-root-bloqueado.yaml` • `04-rbac-permisos-insuficientes.yaml`
-* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto)
+* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
 </details>
 
 <details>
@@ -604,11 +605,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 ---
 
 <!-- INICIO_MOSAICO_TRIPULACION -->
-## 👥 Tripulación a Bordo y Ranking (54 Tripulantes)
+## 👥 Tripulación a Bordo y Ranking (56 Tripulantes)
 
 <div align="center">
 
-[![Tripulantes a Bordo](https://img.shields.io/badge/⛵_Tripulantes_a_Bordo-54-00C7B7?style=for-the-badge)](./ASISTENTES.md)
+[![Tripulantes a Bordo](https://img.shields.io/badge/⛵_Tripulantes_a_Bordo-56-00C7B7?style=for-the-badge)](./ASISTENTES.md)
 [![Registrarme en 30 seg](https://img.shields.io/badge/➕_¡Regístrate_Aquí!_(Formulario_Visual)-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
 [![Registrar Bitácora Semanal](https://img.shields.io/badge/📔_Bitácora_Semanal_y_Portafolio-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
 [![Actualizar mis Datos](https://img.shields.io/badge/✏️_Actualizar_mis_Datos_o_Redes-f57c00?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
@@ -668,99 +669,117 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </details>
 
 <details>
-<summary><b>🏆 Ver Mosaico Completo de la Tripulación (54 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
+<summary><b>🏆 Ver Mosaico Completo de la Tripulación (56 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
 <br>
 
 <table>
   <tr>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 400 XP">
+        <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
+        <sub><b>🥇 Cristian Guerra</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md" title="Andrea Jaramillo (@eandreaja) — 280 XP">
         <img src="https://github.com/eandreaja.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="eandreaja"/><br/>
-        <sub><b>🥇 Andrea Jaramillo</b></sub>
+        <sub><b>🥈 Andrea Jaramillo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Arlex0296 (@Arlex0296) — 260 XP">
-        <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
-        <sub><b>🥈 Arlex0296</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel • <b>260 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 240 XP">
+      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 280 XP">
         <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <sub><b>🥉 Juan José</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>240 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Yorman Agudelo (@Cuburi) — 220 XP">
+      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md" title="Karol Rojas (@karolrojas68) — 280 XP">
+        <img src="https://github.com/karolrojas68.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
+        <sub><b>Karol Rojas</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Yorman Agudelo (@Cuburi) — 280 XP">
         <img src="https://github.com/Cuburi.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <sub><b>Yorman Agudelo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>220 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Arlex0296 (@Arlex0296) — 250 XP">
+        <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
+        <sub><b>Arlex0296</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • <b>250 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 230 XP">
+        <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
+        <sub><b>Johan Andrés</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • <b>230 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/parte193/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md" title="Carlos Andres Montoya Alzate (@calichem26) — 220 XP">
         <img src="https://github.com/calichem26.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="calichem26"/><br/>
         <sub><b>Carlos Andres</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>220 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>220 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/calichem26/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 180 XP">
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 220 XP">
         <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <sub><b>Fernando Avila</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>180 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>220 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 180 XP">
-        <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
-        <sub><b>Johan Andrés</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel • <b>180 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/parte193/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/marnathali/README.md" title="Nathali Anzola (@marnathali) — 180 XP">
         <img src="https://github.com/marnathali.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="marnathali"/><br/>
         <sub><b>Nathali Anzola</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>180 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>180 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/marnathali/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md" title="Karol Rojas (@karolrojas68) — 170 XP">
-        <img src="https://github.com/karolrojas68.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
-        <sub><b>Karol Rojas</b></sub>
+      <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Santiago Sanchez (@santiagoalex) — 160 XP">
+        <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
+        <sub><b>Santiago Sanchez</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>170 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
+      <sub>🧭 Timonel K8s • <b>160 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/devdavco/README.md" title="David Corrales (@devdavco) — 120 XP">
         <img src="https://github.com/devdavco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="devdavco"/><br/>
         <sub><b>David Corrales</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>120 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>120 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/devdavco/README.md">🎓 Portafolio</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md" title="Stiven Munera (@StivenMunera) — 100 XP">
         <img src="https://github.com/StivenMunera.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="StivenMunera"/><br/>
         <sub><b>Stiven Munera</b></sub>
       </a><br/>
-      <sub>🧭 Timonel • <b>100 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • <b>100 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -771,8 +790,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • <b>70 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md" title="Juan Jose Jaramillo (@jujo23z) — 60 XP">
         <img src="https://github.com/jujo23z.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jujo23z"/><br/>
@@ -798,14 +815,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/Camilogigom/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md" title="Julian Andres Sanchez Alzate (@jsanch89) — 60 XP">
-        <img src="https://github.com/jsanch89.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jsanch89"/><br/>
-        <sub><b>Julian Andres</b></sub>
-      </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md" title="Erica Andrea Ruiz Tabarez (@Erica1912) — 60 XP">
         <img src="https://github.com/Erica1912.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Erica1912"/><br/>
         <sub><b>Erica Andrea</b></sub>
@@ -813,16 +822,32 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md">🎓 Portafolio</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md" title="Jorge Alberto Monsalve Ruiz (@sanjavier88) — 50 XP">
+      <a href="./aportes-comunidad/soluciones-retos/cartapas/README.md" title="Carlos Tapasco (@cartapas) — 60 XP">
+        <img src="https://github.com/cartapas.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="cartapas"/><br/>
+        <sub><b>Carlos Tapasco</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/cartapas/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md" title="Julian Andres Sanchez Alzate (@jsanch89) — 50 XP">
+        <img src="https://github.com/jsanch89.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jsanch89"/><br/>
+        <sub><b>Julian Andres</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • <b>50 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md" title="Jorge Alberto Monsalve Ruiz (@sanjavier88) — 40 XP">
         <img src="https://github.com/sanjavier88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="sanjavier88"/><br/>
         <sub><b>Jorge Alberto</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>50 XP</b></sub><br/>
+      <sub>⛵ Marinero • <b>40 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md">🎓 Portafolio</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md" title="Gloria Gaviria (@glgaviria64) — 30 XP">
         <img src="https://github.com/glgaviria64.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="glgaviria64"/><br/>
@@ -845,6 +870,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/dlapaz" title="Eduardo D. La paz (@VivaGarp) — 10 XP">
         <img src="https://github.com/VivaGarp.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="VivaGarp"/><br/>
@@ -866,8 +893,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/kevindazar" title="Kevin Daza (@kevindazardev) — 10 XP">
         <img src="https://github.com/kevindazardev.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="kevindazardev"/><br/>
@@ -889,6 +914,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/ymqc01" title="Yeison Mateo Quintero Carmona (@mateoqc123) — 10 XP">
         <img src="https://github.com/mateoqc123.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="mateoqc123"/><br/>
@@ -910,8 +937,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/danielestebanosoriodavid/" title="Daniel Esteban (@da237) — 10 XP">
         <img src="https://github.com/da237.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="da237"/><br/>
@@ -933,17 +958,12 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/cristian-gonzalez-9b646a265/" title="Cristian Gonzalez (@CristianCGonzalezO) — 10 XP">
         <img src="https://github.com/CristianCGonzalezO.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="CristianCGonzalezO"/><br/>
         <sub><b>Cristian Gonzalez</b></sub>
-      </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="https://linkedin.com/in/santiagoasz/" title="Santiago Sanchez (@santiagoalex) — 10 XP">
-        <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
-        <sub><b>Santiago Sanchez</b></sub>
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
@@ -954,8 +974,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/wilfredo-gonzalez-ortiz-5718a2161/" title="Wilfredo Gonzalez (@wilfredogonzalez05) — 10 XP">
         <img src="https://github.com/wilfredogonzalez05.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="wilfredogonzalez05"/><br/>
@@ -984,6 +1002,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/mateo-orozco-cano-21bb90437/" title="Mateo Orozco Cano (@MateoOrozcoCano) — 10 XP">
         <img src="https://github.com/MateoOrozcoCano.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="MateoOrozcoCano"/><br/>
@@ -998,8 +1018,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/edwinalexanderrg" title="Edwin Restrepo (@edwin8855) — 10 XP">
         <img src="https://github.com/edwin8855.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="edwin8855"/><br/>
@@ -1028,6 +1046,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/sergio-andres-garcia-jaramillo" title="Sergio Andres Garcia Jaramillo (@sergiogarciaj01) — 10 XP">
         <img src="https://github.com/sergiogarciaj01.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="sergiogarciaj01"/><br/>
@@ -1042,8 +1062,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/josedavid9316/" title="Jose David Moncada Arango (@josedavid9316) — 10 XP">
         <img src="https://github.com/josedavid9316.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="josedavid9316"/><br/>
@@ -1072,6 +1090,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/valentinacastrillonaguilar/" title="Valen Castrillon (@valencastrillon) — 10 XP">
         <img src="https://github.com/valencastrillon.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="valencastrillon"/><br/>
@@ -1080,9 +1100,9 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
-      <a href="https://www.linkedin.com/in/carlos-tapasco/" title="Carlos Tapasco (@cartapas) — 10 XP">
-        <img src="https://github.com/cartapas.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="cartapas"/><br/>
-        <sub><b>Carlos Tapasco</b></sub>
+      <a href="https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/" title="Brayan Landa (@BrayanLanda) — 10 XP">
+        <img src="https://github.com/BrayanLanda.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="BrayanLanda"/><br/>
+        <sub><b>Brayan Landa</b></sub>
       </a><br/>
       <sub>⛵ Marinero • <b>10 XP</b></sub>
     </td>
