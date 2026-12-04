@@ -112,12 +112,14 @@ helm upgrade --install kubecafe ./chart/kubecafe-express \
 # 4. Verifica el StatefulSet y el aprovisionamiento dinámico (PVC -> StorageClass -> PV)
 kubectl get sts,pods,pvc,pv,sc -n kubecafe-express
 
-# 5. Ejecuta la prueba automatizada de Helm y consulta métricas Prometheus
+# 5. Ejecuta la prueba automatizada de Helm y obtén la URL NodePort del Mostrador
 helm test kubecafe -n kubecafe-express
-kubectl port-forward -n kubecafe-express svc/kubecafe-mostrador 8080:80
+export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+export MOSTRADOR_PORT=$(kubectl get svc kubecafe-mostrador -n kubecafe-express -o jsonpath='{.spec.ports[0].nodePort}')
+echo "☕ Mostrador KubeCafé: http://$NODE_IP:$MOSTRADOR_PORT"
 ```
 
-Abre **`http://localhost:8080`** y verifica que los 6 controles del **Sello de Inspección Capitán K8s** estén en verde (`✅`). *(También puedes inspeccionar las métricas en `http://localhost:8080/api/metrics`)*.
+Abre **`http://$NODE_IP:$MOSTRADOR_PORT`** *(por defecto puerto `30080`)* y verifica que los 6 controles del **Sello de Inspección Capitán K8s** estén en verde (`✅`). *(También puedes inspeccionar las métricas en `http://$NODE_IP:$MOSTRADOR_PORT/api/metrics`)*.
 
 ---
 

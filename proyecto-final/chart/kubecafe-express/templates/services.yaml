@@ -23,7 +23,7 @@ metadata:
     app: kubecafe-mostrador
     release: {{ .Release.Name }}
 spec:
-  type: ClusterIP
+  type: {{ .Values.mostrador.serviceType | default "NodePort" }}
   selector:
     app: kubecafe-mostrador
     release: {{ .Release.Name }}
@@ -31,3 +31,6 @@ spec:
     - name: http
       port: {{ .Values.mostrador.servicePort }}
       targetPort: 8080
+      {{- if eq (default "NodePort" .Values.mostrador.serviceType) "NodePort" }}
+      nodePort: {{ .Values.mostrador.nodePort | default 30080 }}
+      {{- end }}

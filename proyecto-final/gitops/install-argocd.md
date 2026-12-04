@@ -17,17 +17,24 @@ kubectl wait --for=condition=Available deployment/argocd-repo-server -n argocd -
 kubectl get pods -n argocd
 ```
 
-## 2️⃣ Obtener la Contraseña Inicial y Abrir la UI
+## 2️⃣ Exponer Argo CD con `NodePort` y Obtener la Contraseña Inicial
 
 ```bash
-# 1. Obtener la contraseña del usuario 'admin'
+# 1. Cambiar el Service argocd-server a NodePort
+kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
+
+# 2. Obtener la IP del nodo y el puerto HTTPS asignado
+export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==443)].nodePort}')
+echo "🐙 Argo CD UI: https://$NODE_IP:$ARGO_PORT"
+
+# 3. Obtener la contraseña inicial del usuario 'admin'
 kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath="{.data.password}" | base64 -d; echo
-
-# 2. Abrir la interfaz web por port-forward (en otra terminal)
-kubectl port-forward svc/argocd-server -n argocd 8443:443
 ```
-Abre **`https://localhost:8443`** en tu navegador *(acepta el certificado autofirmado)*, usuario **`admin`**.
+Abre **`https://$NODE_IP:$ARGO_PORT`** en tu navegador *(acepta el certificado autofirmado)* e inicia sesión con usuario **`admin`** y la contraseña obtenida.
+
+> 💡 **¿Estás en iximiuz Labs?** Puedes abrir `https://$NODE_IP:$ARGO_PORT` desde el navegador Firefox del playground o exponer el puerto `ARGO_PORT` en **Expose HTTP(S) Ports**.
 
 ---
 
