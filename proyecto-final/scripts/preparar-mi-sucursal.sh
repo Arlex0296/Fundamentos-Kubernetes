@@ -148,5 +148,9 @@ readme = f"""# 🎓 Proyecto Final KubeCafé Express — @{owner_github}
 """
 (target_dir / "README.md").write_text(readme, encoding="utf-8")
 
+bitacora_tpl = (repo_root / "proyecto-final" / "bitacora.md").read_text(encoding="utf-8")
+bitacora_user = bitacora_tpl.replace("TU-USUARIO-GITHUB", owner_github).replace("<Tu Nombre>", owner_name)
+(target_dir / "bitacora.md").write_text(bitacora_user, encoding="utf-8")
+
 print(f"🎉 Archivos generados en: {target_dir}")
 PYEOF

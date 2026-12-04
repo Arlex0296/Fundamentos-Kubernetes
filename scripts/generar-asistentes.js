@@ -1301,6 +1301,24 @@ function evaluateUserProgress(githubUser, officialChallenges) {
     }
   }
 
+  let hasProyectoFinal = false;
+  if (userSolDir) {
+    const pfDir = path.join(userSolDir, 'proyecto-final');
+    const pfSucursal = path.join(pfDir, 'mi-sucursal.yaml');
+    const pfArgo = path.join(pfDir, 'argocd-application.yaml');
+    const pfReadme = path.join(pfDir, 'README.md');
+    if (
+      fs.existsSync(pfSucursal) &&
+      fs.existsSync(pfArgo) &&
+      fs.existsSync(pfReadme) &&
+      fs.readFileSync(pfReadme, 'utf8').trim().length > 200
+    ) {
+      hasProyectoFinal = true;
+      points += 200; // +200 XP por completar el Proyecto Final KubeCafé Express
+      weekSummaries.push('🎓 Proyecto Final (+200 XP)');
+    }
+  }
+
   let rango = '⛵ Marinero';
   if (completedWeeksCount >= 7) {
     rango = '⚓ Capitán K8s';
@@ -1318,6 +1336,7 @@ function evaluateUserProgress(githubUser, officialChallenges) {
     completedWeeksCount,
     totalSolvedChallenges,
     totalBitacoras,
+    hasProyectoFinal,
     rango,
     summaryText,
     detailedReport,
@@ -1541,7 +1560,16 @@ ${socialLinksBar.join(' ')}
       <a href="https://ocgroups.dev/cncf/group/2majk4r" title="Capítulo Oficial CNCF Medellín">
         <img src="../../../recursos/insignias/cncf-medellin.svg" width="140" alt="CNCF Medellín"/>
       </a>
-    </td>
+    </td>${
+      evalResult.hasProyectoFinal
+        ? `
+    <td align="center" width="165">
+      <a href="./proyecto-final/README.md" title="Proyecto Final KubeCafé Express (+200 XP)">
+        <img src="../../../recursos/insignias/proyecto-final.svg" width="140" alt="Proyecto Final KubeCafé Express"/>
+      </a>
+    </td>`
+        : ''
+    }
   </tr>
 </table>
 

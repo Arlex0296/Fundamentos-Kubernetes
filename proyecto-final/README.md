@@ -41,16 +41,18 @@ flowchart LR
 
 ---
 
-## 🏆 Rúbrica de Evaluación (`+100 XP` ➔ ⚓ Capitán K8s 🥇)
+## 🏆 Rúbrica de Evaluación (`+200 XP` ➔ ⚓ Capitán K8s 🥇)
 
-| Misión | Entregable / Verificación | Puntos |
-| :--- | :--- | :---: |
-| **Misión 1 · Tu Marca Real** | Generar `mi-sucursal.yaml` y `argocd-application.yaml` con tu perfil de `asistentes.json` | — |
-| **Misión 2 · Containerización** | Construir las 3 imágenes (`UID 10001`, multi-stage) y probar con `docker compose up` | **+20 XP** |
-| **Misión 3 · Kind + Helm + StatefulSet** | `kind load`, `helm lint`, despliegue con `StorageClass` dinámico y `helm test` en verde | **+25 XP** |
-| **Misión 4 · Pruebas de Fuego** | Escalar `barista` (`1 ➔ 3`), borrar `kubecafe-bodega-db-0` sin perder datos y validar bloqueo `5432` | **+20 XP** |
-| **Misión 5 · GitOps con Argo CD** | Aprovisionar desde tu Fork y demostrar `Auto-Sync` + `Self-Heal` | **+25 XP** |
-| **Misión 6 · Bitácora y Comunidad** | `verificar-proyecto-final.sh` en verde, captura del Certificado + Argo CD y PR en `aportes-comunidad/` | **+10 XP** |
+Los puntos escalan según la **complejidad técnica** de cada misión:
+
+| Misión | Dificultad | Entregable / Verificación | Puntos |
+| :--- | :---: | :--- | :---: |
+| **Misión 1 · Tu Marca Real** | ⭐ | Generar `mi-sucursal.yaml` y `argocd-application.yaml` con tu perfil de `asistentes.json` | **+10 XP** |
+| **Misión 2 · Containerización** | ⭐⭐ | Construir las 3 imágenes (`UID 10001`, multi-stage) y probar con `docker compose up` | **+25 XP** |
+| **Misión 3 · Kind + Helm + StatefulSet** | ⭐⭐⭐ | `kind load`, `helm lint`, despliegue con `StorageClass` dinámico y `helm test` en verde | **+40 XP** |
+| **Misión 4 · Pruebas de Fuego (CKA/CKAD/CKS)** | ⭐⭐⭐⭐ | Escalar `barista` (`1 ➔ 3`), borrar `kubecafe-bodega-db-0` sin perder datos y validar bloqueo `5432` | **+55 XP** |
+| **Misión 5 · GitOps con Argo CD** | ⭐⭐⭐⭐⭐ | Aprovisionar desde tu Fork y demostrar `Auto-Sync` + `Self-Heal` | **+60 XP** |
+| **Misión 6 · Bitácora y Comunidad** | ⭐⭐ | `verificar-proyecto-final.sh` en verde, captura del Certificado + Argo CD y PR en `aportes-comunidad/` | **+10 XP** |
 
 ---
 
@@ -166,9 +168,9 @@ Sigue la guía dedicada en [**`gitops/install-argocd.md`**](./gitops/install-arg
 
 ### Misión 6️⃣ Certificado, Validador, PR y LinkedIn
 
-1. En `http://localhost:8080`, haz clic en **`📸 Modo Certificado`** y guarda la captura en `evidencias/sello-capitan-k8s.png`.
+1. En `http://$NODE_IP:$MOSTRADOR_PORT` (`NodePort` `30080`), haz clic en **`📸 Modo Certificado`** y guarda la captura en `evidencias/sello-capitan-k8s.png`.
 2. Toma captura de Argo CD en verde (`Synced & Healthy`) y guárdala en `evidencias/argocd-synced.png`.
-3. Completa las 4 respuestas técnicas en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/README.md`.
+3. Completa las 4 respuestas técnicas en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/README.md` y registra tu avance paso a paso en `bitacora.md` (basado en [`proyecto-final/bitacora.md`](./bitacora.md)).
 4. Ejecuta el validador automático antes de abrir tu PR:
    ```bash
    ./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB
