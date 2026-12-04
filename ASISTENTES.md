@@ -33,13 +33,16 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | **1. Registro en el Muro** | **+10 XP** | Por registrarte en el formulario o vía Pull Request. |
 | **2. Reto Roto Resuelto y Validado** | **+10 XP por reto** | Cada ejercicio de `2.reto-roto/` (`semana-00` (5 retos rotos), `semana-01` (4 retos rotos), `semana-02` (4 retos rotos), `semana-03` (4 retos rotos), `semana-04` (5 retos rotos), `semana-05` (4 retos rotos), `semana-06` (6 retos rotos)) que resuelvas y pase la validación de contenido suma **+10 XP** en la tabla de posiciones. |
 | **3. Bitácora de Navegación y Portafolio KubeCafé** | **+10 XP + 🎓 Portafolio** | Registra lo aprendido en el **[📔 Formulario Visual de Bitácora](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)** (o incluye `bitacora.md` en tu PR) para desbloquear tu **Portafolio Profesional K8s**. |
+| **4. Proyecto Final KubeCafé Express + Bitácora** | **+250 XP** | Entrega tu sucursal Helm + Argo CD en `proyecto-final/` (**+200 XP**) y su `bitacora.md` paso a paso (**+50 XP**). |
+| **5. Ruta Bonus a los 1,000 XP (Producción & Comunidad)** | **+350 XP** | Bonus Producción HPA/Grafana/Gateway (**+100 XP**), Video Demo (**+100 XP**), Post en LinkedIn/Redes (**+50 XP**), Peer Review (**+50 XP**) y Contribución PR (**+50 XP**) vía `comunidad-bonus.json`. |
 
 ### 🎖️ Requisitos para subir de Rango:
 | Insignia Oficial | Rango | Requisito | Lo que representa en la travesía |
 | :---: | :---: | :---: | :--- |
 | <img src="./recursos/insignias/rango-marinero.svg" width="84" alt="Marinero Bronce"/> | **⛵ Marinero**<br><sub>🥉 Bronce</sub> | Registro inicial (**10 XP**) | Te registraste en este muro y zarpó tu primer Pod en el clúster. |
 | <img src="./recursos/insignias/rango-timonel.svg" width="84" alt="Timonel Plata"/> | **🧭 Timonel K8s**<br><sub>🥈 Plata</sub> | **2+ Semanas al 100%** | Resolviste y validaste **todos** los ejercicios de los _Retos Rotos_ de al menos 2 semanas. |
-| <img src="./recursos/insignias/rango-capitan.svg" width="84" alt="Capitán Oro"/> | **⚓ Capitán K8s**<br><sub>🥇 Oro</sub> | **7 Semanas al 100%** | Dominas la navegación del clúster, completaste todos los ejercicios de las 7 semanas y el proyecto final. |
+| <img src="./recursos/insignias/rango-capitan.svg" width="84" alt="Capitán Oro"/> | **⚓ Capitán K8s**<br><sub>🥇 Oro</sub> | **7 Semanas al 100%** | Dominas la navegación del clúster y completaste todos los ejercicios de las 7 semanas. |
+| <img src="./recursos/insignias/rango-almirante.svg" width="84" alt="Almirante Élite"/> | **🏆 Almirante K8s**<br><sub>💎 1,000 XP</sub> | **7 Semanas + 1,000 XP** | Completaste las 7 semanas, el Proyecto Final con bonus de producción, video demo y aportes a la comunidad. |
 
 <details>
 <summary>📝 <b>¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (Haz clic para ver los 3 pasos)</b></summary>
