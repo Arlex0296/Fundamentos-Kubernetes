@@ -40,3 +40,12 @@ kubectl describe pod reto-01-imagen
 | `RESTARTS` en aumento | `kubectl get pods -w` | `restartPolicy: Always` reinicia el contenedor con backoff |
 
 **Corrección:** `echo` en lugar de `echho`. `describe` muestra el estado desde Kubernetes; `logs` muestra la salida de la aplicación. Ante un reinicio, `kubectl logs --previous` recupera la salida del contenedor anterior.
+
+## Reto 03 — Pod en Pending
+
+| Evidencia | Fuente | Diagnóstico |
+| --- | --- | --- |
+| `NODE <none>`, estado `Pending` | `kubectl get pod -o wide` | El Scheduler no asignó nodo |
+| `0/1 nodes are available: Insufficient cpu, Insufficient memory` | `kubectl describe pod` → Events | `requests` de 64 CPU y 500Gi superan el `Allocatable` del nodo (14 CPU, ~7.5Gi) |
+
+**Corrección:** `requests` de `cpu: 100m` y `memory: 16Mi`, dimensionados al consumo real de nginx en reposo. El Scheduler decide con la suma de `requests` contra el `Allocatable` del nodo, no con el uso real.
