@@ -1,0 +1,34 @@
+# Semana 01 — Arquitectura de Kubernetes y Pods
+
+## Modelo de diagnóstico
+
+```
+kubectl apply
+    │
+    ▼
+① API Server ── ¿el YAML es VÁLIDO? (tipos, rangos, campos)  ──► ❌ rechazo inmediato
+    │ (lo guarda en etcd)
+    ▼
+② Scheduler ─── ¿en qué NODO entra?                           ──► ❌ Pending
+    │
+    ▼
+③ Kubelet ───── baja la imagen y arranca el contenedor        ──► ❌ ErrImagePull / CrashLoop
+```
+
+Cada componente valida solo su responsabilidad, por lo que las fallas aparecen en capas. La columna `From` de los eventos identifica qué componente reportó cada una.
+
+## Reto 01 — Pod con errores
+
+| Capa | Síntoma | Componente | Corrección |
+| --- | --- | --- | --- |
+| 1 | `containerPort: Invalid value: 80809` | API Server | `containerPort: 80` (rango válido 1–65535) |
+| 2 | `ErrImagePull` / `ImagePullBackOff` | Kubelet | `nginx:1.27-alpine` (tag existente y versionado) |
+
+**Falla de entorno adicional:** el mismo `ErrImagePull` persistió con una imagen válida. El mensaje mostraba una falla de DNS (`lookup auth.docker.io on 192.168.65.254:53`). La prueba interna contra externa (`docker pull` desde el host funcionaba, `getent hosts` desde el nodo no) aisló el problema en el resolver de la red de kind. Se corrigió apuntando el `resolv.conf` del nodo a resolvers públicos. Conclusión: el `STATUS` indica la categoría de la falla; la causa está en el mensaje del evento.
+
+```bash
+kubectl apply -f 01-pod-con-errores.yaml
+kubectl get pods -w
+kubectl describe pod reto-01-imagen
+```
+
