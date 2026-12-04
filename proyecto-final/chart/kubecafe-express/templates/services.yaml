@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubecafe-caja
+  labels:
+    app: kubecafe-caja
+    release: {{ .Release.Name }}
+spec:
+  type: ClusterIP
+  selector:
+    app: kubecafe-caja
+    release: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: {{ .Values.caja.servicePort }}
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubecafe-mostrador
+  labels:
+    app: kubecafe-mostrador
+    release: {{ .Release.Name }}
+spec:
+  type: {{ .Values.mostrador.serviceType | default "NodePort" }}
+  selector:
+    app: kubecafe-mostrador
+    release: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: {{ .Values.mostrador.servicePort }}
+      targetPort: 8080
+      {{- if eq (default "NodePort" .Values.mostrador.serviceType) "NodePort" }}
+      nodePort: {{ .Values.mostrador.nodePort | default 30080 }}
+      {{- end }}

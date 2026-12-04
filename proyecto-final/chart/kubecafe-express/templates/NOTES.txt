@@ -1,0 +1,12 @@
+☕ ¡{{ .Release.Name }} desplegado en {{ .Release.Namespace }}!
+
+1. Abre el Mostrador de KubeCafé Express en tu navegador (NodePort):
+   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+   export MOSTRADOR_PORT=$(kubectl get svc kubecafe-mostrador -n {{ .Release.Namespace }} -o jsonpath='{.spec.ports[0].nodePort}')
+   echo "☕ Mostrador: http://$NODE_IP:$MOSTRADOR_PORT"
+
+2. Verifica el StatefulSet y el StorageClass dinámico:
+   kubectl get sts,pvc,pv,sc -n {{ .Release.Namespace }}
+
+3. Ejecuta las pruebas automáticas de Helm:
+   helm test {{ .Release.Name }} -n {{ .Release.Namespace }}
