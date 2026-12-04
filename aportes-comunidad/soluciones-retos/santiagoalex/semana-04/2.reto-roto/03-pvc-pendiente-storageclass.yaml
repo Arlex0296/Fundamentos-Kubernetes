@@ -22,7 +22,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: ssd-ultra-inexistente
+  storageClassName: manual
   resources:
     requests:
       storage: 1Gi
