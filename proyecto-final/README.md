@@ -41,7 +41,7 @@ flowchart LR
 
 ---
 
-## 🏆 Rúbrica de Evaluación (`+200 XP` ➔ ⚓ Capitán K8s 🥇)
+## 🏆 Rúbrica de Evaluación (`+250 XP` ➔ ⚓ Capitán K8s 🥇)
 
 Los puntos escalan según la **complejidad técnica** de cada misión:
 
@@ -52,7 +52,18 @@ Los puntos escalan según la **complejidad técnica** de cada misión:
 | **Misión 3 · Kind + Helm + StatefulSet** | ⭐⭐⭐ | `kind load`, `helm lint`, despliegue con `StorageClass` dinámico y `helm test` en verde | **+40 XP** |
 | **Misión 4 · Pruebas de Fuego (CKA/CKAD/CKS)** | ⭐⭐⭐⭐ | Escalar `barista` (`1 ➔ 3`), borrar `kubecafe-bodega-db-0` sin perder datos y validar bloqueo `5432` | **+55 XP** |
 | **Misión 5 · GitOps con Argo CD** | ⭐⭐⭐⭐⭐ | Aprovisionar desde tu Fork y demostrar `Auto-Sync` + `Self-Heal` | **+60 XP** |
-| **Misión 6 · Bitácora y Comunidad** | ⭐⭐ | `verificar-proyecto-final.sh` en verde, captura del Certificado + Argo CD y PR en `aportes-comunidad/` | **+10 XP** |
+| **Misión 6 · Bitácora Paso a Paso y Comunidad** | ⭐⭐⭐⭐ | `bitacora.md` completa (**+50 XP**), `verificar-proyecto-final.sh` en verde, capturas y PR (**+10 XP**) | **+60 XP** |
+
+### 🚀 Ruta Bonus a los `1,000 XP` (Rango Máximo: 🏆 Almirante K8s)
+Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **`650 XP`**. Para sumar los **`+350 XP` adicionales** y llegar a **`1,000 XP`**:
+
+| Bonus | Qué entregar | Puntos |
+| :--- | :--- | :---: |
+| **Bonus Producción** | Activar `hpa.enabled: true`, `serviceMonitor.enabled: true` o `gateway.enabled: true` en `mi-sucursal.yaml` + captura en `evidencias/` | **+100 XP** |
+| **Video Demo Completo** | Grabar un video mostrando todo tu proyecto KubeCafé Express funcionando (Kind + Helm + Argo CD) y poner la URL en `comunidad-bonus.json` (`video_demo_url`) | **+100 XP** |
+| **Publicación en Redes** | Compartir tu logro en LinkedIn/X/Instagram con `#CloudNativeMedellin` y poner la URL en `comunidad-bonus.json` (`social_post_url`) | **+50 XP** |
+| **Peer Review / Ayuda** | Revisar un PR o ayudar en un Issue del repo y registrar la URL en `comunidad-bonus.json` (`peer_review_url`) | **+50 XP** |
+| **Contribución PR** | Abrir un PR de mejora al workshop (guía, fix, test o lab) y registrar la URL en `comunidad-bonus.json` (`contribucion_pr_url`) | **+50 XP** |
 
 ---
 

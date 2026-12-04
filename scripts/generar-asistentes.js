@@ -1307,6 +1307,7 @@ function evaluateUserProgress(githubUser, officialChallenges) {
     const pfSucursal = path.join(pfDir, 'mi-sucursal.yaml');
     const pfArgo = path.join(pfDir, 'argocd-application.yaml');
     const pfReadme = path.join(pfDir, 'README.md');
+    const pfBitacora = path.join(pfDir, 'bitacora.md');
     if (
       fs.existsSync(pfSucursal) &&
       fs.existsSync(pfArgo) &&
@@ -1316,11 +1317,80 @@ function evaluateUserProgress(githubUser, officialChallenges) {
       hasProyectoFinal = true;
       points += 200; // +200 XP por completar el Proyecto Final KubeCafé Express
       weekSummaries.push('🎓 Proyecto Final (+200 XP)');
+      if (fs.existsSync(pfBitacora) && fs.readFileSync(pfBitacora, 'utf8').trim().length > 200) {
+        totalBitacoras += 1;
+        points += 50; // +50 XP por documentar la bitácora paso a paso del Proyecto Final
+        weekSummaries.push('📔 Bitácora Proyecto Final (+50 XP)');
+      }
+
+      // Bonus Producción (+100 XP): HPA, ServiceMonitor o Gateway API activado + evidencia visual
+      const sucursalText = fs.readFileSync(pfSucursal, 'utf8');
+      const hasProdAddon = /(?:hpa|serviceMonitor|gateway)\s*:\s*\n\s*enabled\s*:\s*true/i.test(sucursalText);
+      const evidenciasDir = path.join(pfDir, 'evidencias');
+      const hasProdEvidence =
+        fs.existsSync(evidenciasDir) &&
+        fs.readdirSync(evidenciasDir).some(f => /\.(png|jpe?g|webp)$/i.test(f));
+      if (hasProdAddon && hasProdEvidence) {
+        points += 100;
+        weekSummaries.push('🚀 Bonus Producción (+100 XP)');
+      }
+    }
+
+    // Bonus Comunidad / 1,000 XP (comunidad-bonus.json en carpeta del usuario o proyecto-final)
+    const bonusCandidates = [
+      path.join(pfDir, 'comunidad-bonus.json'),
+      path.join(userSolDir, 'comunidad-bonus.json')
+    ];
+    const bonusFile = bonusCandidates.find(p => fs.existsSync(p));
+    if (bonusFile) {
+      try {
+        const bonus = JSON.parse(fs.readFileSync(bonusFile, 'utf8'));
+        if (bonus && typeof bonus === 'object') {
+          const socialUrl = sanitizeUrlForMarkdown(bonus.social_post_url, [
+            'linkedin.com',
+            'x.com',
+            'twitter.com',
+            'instagram.com'
+          ]);
+          if (socialUrl) {
+            points += 50;
+            weekSummaries.push('📣 Post Redes (+50 XP)');
+          }
+
+          const videoUrl = sanitizeUrlForMarkdown(bonus.video_demo_url, [
+            'youtube.com',
+            'youtu.be',
+            'linkedin.com',
+            'loom.com',
+            'vimeo.com'
+          ]);
+          if (videoUrl) {
+            points += 100;
+            weekSummaries.push('🎬 Video Demo (+100 XP)');
+          }
+
+          const peerUrl = sanitizeUrlForMarkdown(bonus.peer_review_url, ['github.com']);
+          if (peerUrl && peerUrl.toLowerCase().includes('github.com/edwinbermudez91/fundamentos-kubernetes/')) {
+            points += 50;
+            weekSummaries.push('🤝 Peer Review (+50 XP)');
+          }
+
+          const prUrl = sanitizeUrlForMarkdown(bonus.contribucion_pr_url, ['github.com']);
+          if (prUrl && prUrl.toLowerCase().includes('github.com/edwinbermudez91/fundamentos-kubernetes/pull/')) {
+            points += 50;
+            weekSummaries.push('🛠️ Contribución PR (+50 XP)');
+          }
+        }
+      } catch {
+        // Ignorar JSON malformado en comunidad-bonus.json sin romper la ejecución
+      }
     }
   }
 
   let rango = '⛵ Marinero';
-  if (completedWeeksCount >= 7) {
+  if (completedWeeksCount >= 7 && points >= 1000) {
+    rango = '🏆 Almirante K8s';
+  } else if (completedWeeksCount >= 7) {
     rango = '⚓ Capitán K8s';
   } else if (completedWeeksCount >= 2) {
     rango = '🧭 Timonel K8s';
@@ -1355,8 +1425,9 @@ function buildShareLinks(user, nombre, rango, points, hasPortfolioDir = false, f
     ? `${REPO_URL}/tree/main/aportes-comunidad/soluciones-retos/${targetFolder}`
     : `${REPO_URL}/blob/main/ASISTENTES.md`;
 
-  const rankBadgeUrl =
-    rango.includes('Capitán')
+  const rankBadgeUrl = rango.includes('Almirante')
+    ? `https://img.shields.io/badge/KubeCafé_CNCF-🏆_Almirante_K8s_(${points}_XP)-6b21a8?style=for-the-badge&logo=kubernetes&logoColor=white`
+    : rango.includes('Capitán')
       ? `https://img.shields.io/badge/KubeCafé_CNCF-⚓_Capitán_K8s_(${points}_XP)-f59e0b?style=for-the-badge&logo=kubernetes&logoColor=white`
       : rango.includes('Timonel')
         ? `https://img.shields.io/badge/KubeCafé_CNCF-🧭_Timonel_K8s_(${points}_XP)-7c3aed?style=for-the-badge&logo=kubernetes&logoColor=white`
@@ -1538,7 +1609,7 @@ ${socialLinksBar.join(' ')}
   <tr>
     <td align="center" width="165">
       <a href="${REPO_URL}/blob/main/ASISTENTES.md" title="Rango Oficial: ${rango}">
-        <img src="../../../recursos/insignias/${rango.includes('Capitán') ? 'rango-capitan.svg' : rango.includes('Timonel') ? 'rango-timonel.svg' : 'rango-marinero.svg'}" width="140" alt="${rango}"/>
+        <img src="../../../recursos/insignias/${rango.includes('Almirante') ? 'rango-almirante.svg' : rango.includes('Capitán') ? 'rango-capitan.svg' : rango.includes('Timonel') ? 'rango-timonel.svg' : 'rango-marinero.svg'}" width="140" alt="${rango}"/>
       </a>
     </td>
     <td align="center" width="140">
@@ -1882,7 +1953,7 @@ function updateReadmeWithMosaic(students, readmeContent, instructorsList = []) {
 function renderAsistentesMarkdown(students, instructorsList, officialChallenges) {
   const rows = students.map((s, idx) => buildStudentRow(s, idx + 1)).join('\n');
   const totalPortfolios = students.filter(s => s.hasPortfolioDir).length;
-  const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán')).length;
+  const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán') || (s.rango || '').includes('Almirante')).length;
   const timonelesCount = students.filter(s => (s.rango || '').includes('Timonel')).length;
   const marinerosCount = students.length - capitanesCount - timonelesCount;
 
@@ -1946,13 +2017,16 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | **1. Registro en el Muro** | **+10 XP** | Por registrarte en el formulario o vía Pull Request. |
 | **2. Reto Roto Resuelto y Validado** | **+10 XP por reto** | Cada ejercicio de \`2.reto-roto/\` (${weekChallengesText}) que resuelvas y pase la validación de contenido suma **+10 XP** en la tabla de posiciones. |
 | **3. Bitácora de Navegación y Portafolio KubeCafé** | **+10 XP + 🎓 Portafolio** | Registra lo aprendido en el **[📔 Formulario Visual de Bitácora](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)** (o incluye \`bitacora.md\` en tu PR) para desbloquear tu **Portafolio Profesional K8s**. |
+| **4. Proyecto Final KubeCafé Express + Bitácora** | **+250 XP** | Entrega tu sucursal Helm + Argo CD en \`proyecto-final/\` (**+200 XP**) y su \`bitacora.md\` paso a paso (**+50 XP**). |
+| **5. Ruta Bonus a los 1,000 XP (Producción & Comunidad)** | **+350 XP** | Bonus Producción HPA/Grafana/Gateway (**+100 XP**), Video Demo (**+100 XP**), Post en LinkedIn/Redes (**+50 XP**), Peer Review (**+50 XP**) y Contribución PR (**+50 XP**) vía \`comunidad-bonus.json\`. |
 
 ### 🎖️ Requisitos para subir de Rango:
 | Insignia Oficial | Rango | Requisito | Lo que representa en la travesía |
 | :---: | :---: | :---: | :--- |
 | <img src="./recursos/insignias/rango-marinero.svg" width="84" alt="Marinero Bronce"/> | **⛵ Marinero**<br><sub>🥉 Bronce</sub> | Registro inicial (**10 XP**) | Te registraste en este muro y zarpó tu primer Pod en el clúster. |
 | <img src="./recursos/insignias/rango-timonel.svg" width="84" alt="Timonel Plata"/> | **🧭 Timonel K8s**<br><sub>🥈 Plata</sub> | **2+ Semanas al 100%** | Resolviste y validaste **todos** los ejercicios de los _Retos Rotos_ de al menos 2 semanas. |
-| <img src="./recursos/insignias/rango-capitan.svg" width="84" alt="Capitán Oro"/> | **⚓ Capitán K8s**<br><sub>🥇 Oro</sub> | **7 Semanas al 100%** | Dominas la navegación del clúster, completaste todos los ejercicios de las 7 semanas y el proyecto final. |
+| <img src="./recursos/insignias/rango-capitan.svg" width="84" alt="Capitán Oro"/> | **⚓ Capitán K8s**<br><sub>🥇 Oro</sub> | **7 Semanas al 100%** | Dominas la navegación del clúster y completaste todos los ejercicios de las 7 semanas. |
+| <img src="./recursos/insignias/rango-almirante.svg" width="84" alt="Almirante Élite"/> | **🏆 Almirante K8s**<br><sub>💎 1,000 XP</sub> | **7 Semanas + 1,000 XP** | Completaste las 7 semanas, el Proyecto Final con bonus de producción, video demo y aportes a la comunidad. |
 
 <details>
 <summary>📝 <b>¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (Haz clic para ver los 3 pasos)</b></summary>
@@ -2279,6 +2353,20 @@ const SPECIAL_HEX_BADGES = {
       <line x1="110" y1="58" x2="110" y2="106" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
       <line x1="88" y1="70" x2="132" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
       <line x1="132" y1="70" x2="88" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>`
+  },
+  'rango-almirante': {
+    issuer: 'RANGO MÁXIMO',
+    sub: '1,000 XP • LEYENDA',
+    label: 'ALMIRANTE K8S',
+    pill: '🏆 ÉLITE CLOUD',
+    footer: 'CNCF MEDELLÍN',
+    borderTop: '#FDE047',
+    gradStart: '#C084FC',
+    gradEnd: '#6B21A8',
+    pillBg: '#7E22CE',
+    accent: '#FDE047',
+    stars: '★ ★ ★ ★',
+    icon: `<polygon points="110,58 117,74 134,76 121,88 125,105 110,96 95,105 99,88 86,76 103,74" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`
   }
 };
 

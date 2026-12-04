@@ -152,5 +152,16 @@ bitacora_tpl = (repo_root / "proyecto-final" / "bitacora.md").read_text(encoding
 bitacora_user = bitacora_tpl.replace("TU-USUARIO-GITHUB", owner_github).replace("<Tu Nombre>", owner_name)
 (target_dir / "bitacora.md").write_text(bitacora_user, encoding="utf-8")
 
+bonus_tpl = {
+    "social_post_url": "",
+    "video_demo_url": "",
+    "peer_review_url": "",
+    "contribucion_pr_url": ""
+}
+(target_dir / "comunidad-bonus.json").write_text(
+    json.dumps(bonus_tpl, indent=2, ensure_ascii=False) + "\n",
+    encoding="utf-8",
+)
+
 print(f"🎉 Archivos generados en: {target_dir}")
 PYEOF

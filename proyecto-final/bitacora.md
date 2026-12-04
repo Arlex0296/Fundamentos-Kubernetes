@@ -1,6 +1,6 @@
 # 📔 Bitácora Paso a Paso — Proyecto Final: KubeCafé Express
 
-Usa esta bitácora como plantilla para documentar tu progreso en cada una de las **6 Misiones** del Proyecto Final (`+200 XP`).
+Usa esta bitácora como plantilla para documentar tu progreso en cada una de las **6 Misiones** del Proyecto Final (**`+250 XP` totales**, de los cuales **`+50 XP`** corresponden a esta bitácora detallada).
 
 - **Participante:** `<Tu Nombre>` (`@TU-USUARIO-GITHUB`)
 - **Sucursal:** `KubeCafé by TU-USUARIO-GITHUB`
@@ -41,7 +41,7 @@ Usa esta bitácora como plantilla para documentar tu progreso en cada una de las
 - **Prueba A (`Auto-Sync` desde tu Fork):** `...`
 - **Prueba B (`Self-Heal` tras borrar `kubecafe-mostrador`):** `...`
 
-### Misión 6 · Bitácora, Validador y PR (`+10 XP`)
+### Misión 6 · Bitácora, Validador y PR (`+60 XP` — `+50 XP` bitácora + `+10 XP` PR/evidencias)
 - **Validador (`./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB`):** `...`
 - **Capturas guardadas en `evidencias/`:**
   - [ ] `evidencias/sello-capitan-k8s.png`
