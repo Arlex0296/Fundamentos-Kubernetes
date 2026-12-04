@@ -96,6 +96,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _read_json(self):
         length = int(self.headers.get("Content-Length", "0"))
+        if length < 0 or length > 65536:
+            raise ValueError("Invalid Content-Length")
         raw = self.rfile.read(length) if length > 0 else b"{}"
         return json.loads(raw.decode("utf-8"))
 
@@ -242,8 +244,8 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if self.path == "/orders":
-            drink = str(data.get("drink", "")).strip() or PROFILE["signature_drink"]
-            customer = str(data.get("customer", "")).strip()
+            drink = (str(data.get("drink", "")).strip() or PROFILE["signature_drink"])[:60]
+            customer = str(data.get("customer", "")).strip()[:80]
             if not customer:
                 self._send_json(400, {"error": "El campo 'customer' es obligatorio"})
                 return
@@ -322,16 +324,19 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if self.path == "/internal/complete":
-            order_id = data.get("id")
-            if not order_id:
-                self._send_json(400, {"error": "Missing order id"})
+            try:
+                order_id = int(data.get("id"))
+            except (TypeError, ValueError):
+                order_id = 0
+            if order_id <= 0:
+                self._send_json(400, {"error": "Invalid order id"})
                 return
             conn = get_conn()
             try:
                 cur = conn.cursor()
                 cur.execute(
                     "UPDATE orders SET status = 'listo', updated_at = NOW() WHERE id = %s",
-                    (int(order_id),),
+                    (order_id,),
                 )
                 conn.commit()
             finally:

@@ -98,9 +98,15 @@
     let signatureAdded = false;
 
     function renderProfile(p) {
-      document.getElementById("avatar").src = `https://github.com/${p.owner_github}.png`;
+      const safeGh = String(p.owner_github || "").replace(/[^a-zA-Z0-9-]/g, "");
+      document.getElementById("avatar").src = `https://github.com/${safeGh}.png`;
       document.getElementById("cafeTitle").textContent = `☕ ${p.cafe_name} — ${p.city}`;
-      document.getElementById("ownerLine").innerHTML = `<b>${p.owner_name}</b> (@${p.owner_github}) · ${p.owner_role}`;
+      const ownerEl = document.getElementById("ownerLine");
+      ownerEl.textContent = "";
+      const bOwner = document.createElement("b");
+      bOwner.textContent = p.owner_name;
+      ownerEl.appendChild(bOwner);
+      ownerEl.appendChild(document.createTextNode(` (@${safeGh}) · ${p.owner_role}`));
       document.getElementById("motivation").textContent = `"${p.owner_motivation}"`;
 
       const pills = document.getElementById("profilePills");
@@ -154,7 +160,13 @@
             const d = document.createElement("div");
             d.className = "order";
             const who = o.barista_pod ? `👨‍🍳 ${o.barista_pod}` : "Esperando Barista...";
-            d.innerHTML = `<b>#${o.id} · ${o.drink}</b> — ${o.customer}<small>${who} · ${o.time}</small>`;
+            const bOrder = document.createElement("b");
+            bOrder.textContent = `#${o.id} · ${o.drink}`;
+            const sm = document.createElement("small");
+            sm.textContent = `${who} · ${o.time}`;
+            d.appendChild(bOrder);
+            d.appendChild(document.createTextNode(` — ${o.customer}`));
+            d.appendChild(sm);
             el.appendChild(d);
           }
         }
@@ -174,7 +186,17 @@
         for (const [k, v] of Object.entries(insData.checks)) {
           const card = document.createElement("div");
           card.className = `chk ${v.ok ? "pass" : "fail"}`;
-          card.innerHTML = `<div>${v.ok ? "✅" : "⚠️"} <b>${labels[k] || k}</b></div><div style="color:var(--muted);margin-top:0.2rem;">${v.detail}</div>`;
+          const titleRow = document.createElement("div");
+          titleRow.appendChild(document.createTextNode(`${v.ok ? "✅" : "⚠️"} `));
+          const bLabel = document.createElement("b");
+          bLabel.textContent = labels[k] || k;
+          titleRow.appendChild(bLabel);
+          const detailRow = document.createElement("div");
+          detailRow.style.color = "var(--muted)";
+          detailRow.style.marginTop = "0.2rem";
+          detailRow.textContent = v.detail;
+          card.appendChild(titleRow);
+          card.appendChild(detailRow);
           grid.appendChild(card);
 
           const p = document.createElement("span");
