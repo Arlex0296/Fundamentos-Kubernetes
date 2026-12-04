@@ -14,3 +14,8 @@ spec:
       image: nginx:1.27-alpine
       ports:
         - containerPort: 80
+
+#Cambio Airy: containerPort de 80809 a 80. Un puerto es un número de 16 bits (1-65535), por eso el API Server rechazaba el YAML antes de guardarlo en etcd (fail-fast).
+#La imagen nginx:version-fantasma-999 no existe en Docker Hub. El Scheduler asignaba el nodo sin mirar la imagen y el Kubelet fallaba al bajarla (ErrImagePull y luego ImagePullBackOff mientras espera para reintentar).
+#Se usa nginx:1.27-alpine: versión fija para que sea reproducible (latest puede cambiar en cualquier pull) y alpine porque es más liviana.
+#La columna From de los Events de kubectl describe dice qué componente falló: default-scheduler o kubelet.
