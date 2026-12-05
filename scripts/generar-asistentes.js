@@ -1825,7 +1825,7 @@ function buildStudentRow(entry, rankPosition) {
   const badgesStr = buildSocialBadgesString(entry);
   const tripulanteCell = rol ? `${avatar} **${nombre}**<br><sub>${rol}</sub>` : `${avatar} **${nombre}**`;
 
-  return `| ${medal} | ${tripulanteCell} | ${rango} · **${entry.puntos || 10} XP**<br><sub>${progresoCompacto}</sub> | ${badgesStr} |`;
+  return `| ${medal} | ${tripulanteCell} | ${rango} · 💎 **${entry.puntos || 10} XP**<br><sub>${progresoCompacto}</sub> | ${badgesStr} |`;
 }
 
 function buildReadmeMosaicSection(students, instructorsList = []) {
@@ -1853,7 +1853,7 @@ function buildReadmeMosaicSection(students, instructorsList = []) {
       const portfolioLine = entry.hasPortfolioDir
         ? `<br/>\n      <sub><a href="./aportes-comunidad/soluciones-retos/${entry.userFolderName || user}/README.md">🎓 Portafolio</a></sub>`
         : '';
-      return `    <td align="center" width="140">\n      <a href="${profileLink}" title="${fullName} (@${user}) — ${xp} XP">\n        <img src="https://github.com/${user}.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="${user}"/><br/>\n        <sub><b>${medal}${shortName}</b></sub>\n      </a><br/>\n      <sub>${rango} • <b>${xp} XP</b></sub>${portfolioLine}\n    </td>`;
+      return `    <td align="center" width="140">\n      <a href="${profileLink}" title="${fullName} (@${user}) — ${xp} XP">\n        <img src="https://github.com/${user}.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="${user}"/><br/>\n        <sub><b>${medal}${shortName}</b></sub>\n      </a><br/>\n      <sub>${rango} • 💎 <b>${xp} XP</b></sub>${portfolioLine}\n    </td>`;
     });
     rowsHtml.push(`  <tr>\n${cells.join('\n')}\n  </tr>`);
   }
@@ -1922,7 +1922,7 @@ function buildReadmePodiumSection(students) {
     const rango = (entry.rango || '⛵ Marinero').trim();
     const xp = entry.puntos || 10;
     const portfolioUrl = `./aportes-comunidad/soluciones-retos/${entry.userFolderName || user}/README.md`;
-    return `    <td align="center" width="175">\n      <b>${medals[idx] || `#${idx + 1}`}</b><br/>\n      <a href="${portfolioUrl}" title="Portafolio de ${fullName} (@${user})">\n        <img src="https://github.com/${user}.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="${user}"/><br/>\n        <b>${shortName}</b>\n      </a><br/>\n      <sub>${rango} • <b>${xp} XP</b></sub><br/>\n      <a href="${portfolioUrl}"><b>🎓 Ver Portafolio</b></a>\n    </td>`;
+    return `    <td align="center" width="175">\n      <b>${medals[idx] || `#${idx + 1}`}</b><br/>\n      <a href="${portfolioUrl}" title="Portafolio de ${fullName} (@${user})">\n        <img src="https://github.com/${user}.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="${user}"/><br/>\n        <b>${shortName}</b>\n      </a><br/>\n      <sub>${rango} • 💎 <b>${xp} XP</b></sub><br/>\n      <a href="${portfolioUrl}"><b>🎓 Ver Portafolio</b></a>\n    </td>`;
   });
 
   return `<!-- INICIO_PODIO_PORTAFOLIOS -->
@@ -1972,9 +1972,10 @@ function updateReadmeWithMosaic(students, readmeContent, instructorsList = []) {
 function renderAsistentesMarkdown(students, instructorsList, officialChallenges) {
   const rows = students.map((s, idx) => buildStudentRow(s, idx + 1)).join('\n');
   const totalPortfolios = students.filter(s => s.hasPortfolioDir).length;
-  const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán') || (s.rango || '').includes('Almirante')).length;
+  const almirantesCount = students.filter(s => (s.rango || '').includes('Almirante')).length;
+  const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán')).length;
   const timonelesCount = students.filter(s => (s.rango || '').includes('Timonel')).length;
-  const marinerosCount = students.length - capitanesCount - timonelesCount;
+  const marinerosCount = students.length - almirantesCount - capitanesCount - timonelesCount;
 
   const weekChallengesText = Object.entries(officialChallenges)
     .map(([week, nums]) => `\`${week}\` (${nums.length} retos rotos)`)
@@ -2015,11 +2016,12 @@ ${instRows}
 
 <table>
   <tr>
-    <td align="center" width="150"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>${students.length}</code></h3></td>
-    <td align="center" width="150"><sub>🎓 <b>PORTAFOLIOS</b></sub><br/><h3><code>${totalPortfolios}</code></h3></td>
-    <td align="center" width="150"><sub>🥇 <b>CAPITANES (ORO)</b></sub><br/><h3><code>${capitanesCount}</code></h3></td>
-    <td align="center" width="150"><sub>🥈 <b>TIMONELES (PLATA)</b></sub><br/><h3><code>${timonelesCount}</code></h3></td>
-    <td align="center" width="150"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>${marinerosCount}</code></h3></td>
+    <td align="center" width="135"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>${students.length}</code></h3></td>
+    <td align="center" width="135"><sub>🎓 <b>PORTAFOLIOS</b></sub><br/><h3><code>${totalPortfolios}</code></h3></td>
+    <td align="center" width="135"><sub>🏆 <b>ALMIRANTES (💎)</b></sub><br/><h3><code>${almirantesCount}</code></h3></td>
+    <td align="center" width="135"><sub>🥇 <b>CAPITANES (ORO)</b></sub><br/><h3><code>${capitanesCount}</code></h3></td>
+    <td align="center" width="135"><sub>🥈 <b>TIMONELES (PLATA)</b></sub><br/><h3><code>${timonelesCount}</code></h3></td>
+    <td align="center" width="135"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>${marinerosCount}</code></h3></td>
   </tr>
 </table>
 
@@ -2046,6 +2048,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | <img src="./recursos/insignias/rango-timonel.svg" width="84" alt="Timonel Plata"/> | **🧭 Timonel K8s**<br><sub>🥈 Plata</sub> | **2+ Semanas al 100%** | Resolviste y validaste **todos** los ejercicios de los _Retos Rotos_ de al menos 2 semanas. |
 | <img src="./recursos/insignias/rango-capitan.svg" width="84" alt="Capitán Oro"/> | **⚓ Capitán K8s**<br><sub>🥇 Oro</sub> | **7 Semanas al 100%** | Dominas la navegación del clúster y completaste todos los ejercicios de las 7 semanas. |
 | <img src="./recursos/insignias/rango-almirante.svg" width="84" alt="Almirante Élite"/> | **🏆 Almirante K8s**<br><sub>💎 1,000 XP</sub> | **7 Semanas + 1,000 XP** | Completaste las 7 semanas, el Proyecto Final con bonus de producción, video demo y aportes a la comunidad. |
+| <img src="./recursos/insignias/proyecto-final.svg" width="84" alt="Proyecto Final KubeCafé"/> | **🎓 Proyecto Final**<br><sub>KubeCafé Express</sub> | **+250 XP** | Desplegaste la arquitectura completa E2E (Docker, StatefulSet, Cilium/Gateway API, RBAC, Helm y Argo CD GitOps). |
 
 <details>
 <summary>📝 <b>¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (Haz clic para ver los 3 pasos)</b></summary>

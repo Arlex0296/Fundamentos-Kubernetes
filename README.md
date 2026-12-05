@@ -276,7 +276,7 @@
         <img src="https://github.com/criguex.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="criguex"/><br/>
         <b>Cristian Guerra</b>
       </a><br/>
-      <sub>⚓ Capitán K8s • <b>400 XP</b></sub><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/criguex/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -285,7 +285,7 @@
         <img src="https://github.com/santiagoalex.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <b>Santiago Sanchez</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>310 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -294,7 +294,7 @@
         <img src="https://github.com/eandreaja.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="eandreaja"/><br/>
         <b>Andrea Jaramillo</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -303,7 +303,7 @@
         <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
@@ -312,7 +312,7 @@
         <img src="https://github.com/karolrojas68.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="karolrojas68"/><br/>
         <b>Karol Rojas</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
   </tr>
@@ -730,7 +730,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
         <sub><b>🥇 Cristian Guerra</b></sub>
       </a><br/>
-      <sub>⚓ Capitán K8s • <b>400 XP</b></sub><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -738,7 +738,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <sub><b>🥈 Santiago Sanchez</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>310 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -746,7 +746,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/eandreaja.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="eandreaja"/><br/>
         <sub><b>🥉 Andrea Jaramillo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -754,7 +754,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <sub><b>Juan José</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -762,7 +762,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/karolrojas68.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
         <sub><b>Karol Rojas</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -770,7 +770,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/Cuburi.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <sub><b>Yorman Agudelo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
@@ -780,7 +780,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
         <sub><b>Arlex0296</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>250 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>250 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -788,7 +788,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
         <sub><b>Johan Andrés</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>230 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/parte193/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -796,7 +796,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/calichem26.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="calichem26"/><br/>
         <sub><b>Carlos Andres</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>220 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>220 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/calichem26/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -804,7 +804,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <sub><b>Fernando Avila</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>220 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>220 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -812,7 +812,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/marnathali.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="marnathali"/><br/>
         <sub><b>Nathali Anzola</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>180 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>180 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/marnathali/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -820,7 +820,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/devdavco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="devdavco"/><br/>
         <sub><b>David Corrales</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>120 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>120 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/devdavco/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
@@ -830,7 +830,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/StivenMunera.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="StivenMunera"/><br/>
         <sub><b>Stiven Munera</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • <b>100 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>100 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -838,7 +838,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/aiops88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
         <sub><b>Airy Nieves</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>70 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>70 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -846,7 +846,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/jujo23z.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jujo23z"/><br/>
         <sub><b>Juan Jose</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -854,7 +854,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/DrSiker.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="DrSiker"/><br/>
         <sub><b>Didier Alexander</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -862,7 +862,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/Camilogigom.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Camilogigom"/><br/>
         <sub><b>Camilo Giraldo</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Camilogigom/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -870,7 +870,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/Erica1912.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Erica1912"/><br/>
         <sub><b>Erica Andrea</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
@@ -880,7 +880,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/cartapas.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="cartapas"/><br/>
         <sub><b>Carlos Tapasco</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>60 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/cartapas/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -888,7 +888,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/jsanch89.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jsanch89"/><br/>
         <sub><b>Julian Andres</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>50 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>50 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -896,7 +896,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/sanjavier88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="sanjavier88"/><br/>
         <sub><b>Jorge Alberto</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>40 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>40 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -904,7 +904,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/glgaviria64.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="glgaviria64"/><br/>
         <sub><b>Gloria Gaviria</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>30 XP</b></sub><br/>
+      <sub>⛵ Marinero • 💎 <b>30 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
@@ -912,14 +912,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/ccsanchezb04.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ccsanchezb04"/><br/>
         <sub><b>Cristian Sanchez</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/luis-tapasco/" title="Luis Tapasco (@Luistapasco) — 10 XP">
         <img src="https://github.com/Luistapasco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Luistapasco"/><br/>
         <sub><b>Luis Tapasco</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
   <tr>
@@ -928,42 +928,42 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/VivaGarp.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="VivaGarp"/><br/>
         <sub><b>Eduardo D.</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/pvargasrodriguez/" title="Paola Vargas (@ypaolavar) — 10 XP">
         <img src="https://github.com/ypaolavar.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ypaolavar"/><br/>
         <sub><b>Paola Vargas</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/jeraldin-caliz/" title="Jeraldin Caliz (@Jera26) — 10 XP">
         <img src="https://github.com/Jera26.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Jera26"/><br/>
         <sub><b>Jeraldin Caliz</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/kevindazar" title="Kevin Daza (@kevindazardev) — 10 XP">
         <img src="https://github.com/kevindazardev.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="kevindazardev"/><br/>
         <sub><b>Kevin Daza</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/jcrvillamizar" title="Juan Carlos Rodriguez Villamizar (@jcrvillamizar) — 10 XP">
         <img src="https://github.com/jcrvillamizar.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jcrvillamizar"/><br/>
         <sub><b>Juan Carlos</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/dupegui" title="David Upegui (@DavidUpegui) — 10 XP">
         <img src="https://github.com/DavidUpegui.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="DavidUpegui"/><br/>
         <sub><b>David Upegui</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
   <tr>
@@ -972,42 +972,42 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/mateoqc123.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="mateoqc123"/><br/>
         <sub><b>Yeison Mateo</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/diego-mona/" title="Diego Moná (@Hedache77) — 10 XP">
         <img src="https://github.com/Hedache77.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Hedache77"/><br/>
         <sub><b>Diego Moná</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/JhonnyPong/" title="Jhonnatan Gil (@jthan24) — 10 XP">
         <img src="https://github.com/jthan24.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jthan24"/><br/>
         <sub><b>Jhonnatan Gil</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/danielestebanosoriodavid/" title="Daniel Esteban (@da237) — 10 XP">
         <img src="https://github.com/da237.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="da237"/><br/>
         <sub><b>Daniel Esteban</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/giovanigonzalogarzonsegura-cloudarchitect" title="Gonzalo Garzon (@ggarzons) — 10 XP">
         <img src="https://github.com/ggarzons.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ggarzons"/><br/>
         <sub><b>Gonzalo Garzon</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/maria-camila-zapata-arrubla-a594041b1/" title="Maria Camila Zapata Arrubla (@Camilaux) — 10 XP">
         <img src="https://github.com/Camilaux.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Camilaux"/><br/>
         <sub><b>Maria Camila</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
   <tr>
@@ -1016,42 +1016,42 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/CristianCGonzalezO.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="CristianCGonzalezO"/><br/>
         <sub><b>Cristian Gonzalez</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/mao-correa/" title="Hector Mauricio Forero Correa (@maocorrea1015) — 10 XP">
         <img src="https://github.com/maocorrea1015.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="maocorrea1015"/><br/>
         <sub><b>Hector Mauricio</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/wilfredo-gonzalez-ortiz-5718a2161/" title="Wilfredo Gonzalez (@wilfredogonzalez05) — 10 XP">
         <img src="https://github.com/wilfredogonzalez05.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="wilfredogonzalez05"/><br/>
         <sub><b>Wilfredo Gonzalez</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://github.com/Danielgiraldo2010" title="Daniel Giraldo (@Danielgiraldo2010) — 10 XP">
         <img src="https://github.com/Danielgiraldo2010.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Danielgiraldo2010"/><br/>
         <sub><b>Daniel Giraldo</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/emmanuel-uribe-89890525a" title="Emmanuel Uribe (@emmanuel-uribe) — 10 XP">
         <img src="https://github.com/emmanuel-uribe.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="emmanuel-uribe"/><br/>
         <sub><b>Emmanuel Uribe</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/david-garcia-51597469/" title="David García (@manuonda) — 10 XP">
         <img src="https://github.com/manuonda.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="manuonda"/><br/>
         <sub><b>David García</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
   <tr>
@@ -1060,42 +1060,42 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/MateoOrozcoCano.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="MateoOrozcoCano"/><br/>
         <sub><b>Mateo Orozco</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://github.com/SirJulianM3003" title="Julián Esteban Madrid (@SirJulianM3003) — 10 XP">
         <img src="https://github.com/SirJulianM3003.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="SirJulianM3003"/><br/>
         <sub><b>Julián Esteban</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/edwinalexanderrg" title="Edwin Restrepo (@edwin8855) — 10 XP">
         <img src="https://github.com/edwin8855.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="edwin8855"/><br/>
         <sub><b>Edwin Restrepo</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://github.com/MiguelCeballos944" title="Miguel ceballos (@MiguelCeballos944) — 10 XP">
         <img src="https://github.com/MiguelCeballos944.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="MiguelCeballos944"/><br/>
         <sub><b>Miguel ceballos</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/manuela-orozco-jimenez/" title="Manuela Orozco Jimenez (@ManuelaOJ) — 10 XP">
         <img src="https://github.com/ManuelaOJ.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ManuelaOJ"/><br/>
         <sub><b>Manuela Orozco</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/camilo-rendon-3671a0208/" title="Camilo Rendon (@camilorendon08) — 10 XP">
         <img src="https://github.com/camilorendon08.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="camilorendon08"/><br/>
         <sub><b>Camilo Rendon</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
   <tr>
@@ -1104,42 +1104,42 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/sergiogarciaj01.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="sergiogarciaj01"/><br/>
         <sub><b>Sergio Andres</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/yepesd/" title="Juan D Yepes (@yepesd86) — 10 XP">
         <img src="https://github.com/yepesd86.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="yepesd86"/><br/>
         <sub><b>Juan D</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/josedavid9316/" title="Jose David Moncada Arango (@josedavid9316) — 10 XP">
         <img src="https://github.com/josedavid9316.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="josedavid9316"/><br/>
         <sub><b>Jose David</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/juan-diego-alvarado-gantiva-7801a816a/" title="Juan Diego Alvarado (@juand-alvarado) — 10 XP">
         <img src="https://github.com/juand-alvarado.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juand-alvarado"/><br/>
         <sub><b>Juan Diego</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://github.com/YimmyZuluaga" title="Yimmy Zuluaga (@YimmyZuluaga) — 10 XP">
         <img src="https://github.com/YimmyZuluaga.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="YimmyZuluaga"/><br/>
         <sub><b>Yimmy Zuluaga</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://linkedin.com/in/welinton-suarez/" title="wesgdev1 (@wesgdev1) — 10 XP">
         <img src="https://github.com/wesgdev1.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="wesgdev1"/><br/>
         <sub><b>wesgdev1</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
   <tr>
@@ -1148,14 +1148,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
         <img src="https://github.com/valencastrillon.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="valencastrillon"/><br/>
         <sub><b>Valen Castrillon</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/" title="Brayan Landa (@BrayanLanda) — 10 XP">
         <img src="https://github.com/BrayanLanda.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="BrayanLanda"/><br/>
         <sub><b>Brayan Landa</b></sub>
       </a><br/>
-      <sub>⛵ Marinero • <b>10 XP</b></sub>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
   </tr>
 </table>
