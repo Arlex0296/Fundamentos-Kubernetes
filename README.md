@@ -26,9 +26,10 @@
 [🇨🇴 Únete al Capítulo CNCF Medellín](https://ocgroups.dev/cncf/group/2majk4r) •
 [🏢 LinkedIn (@cloud-native-colombia)](https://www.linkedin.com/company/cloud-native-colombia/) •
 [📸 Instagram (@colombiacloudnative)](https://www.instagram.com/colombiacloudnative/) •
-[📺 Grabaciones en YouTube (@CloudNativeColombia)](https://www.youtube.com/@CloudNativeColombia) •
+[📺 Grabaciones en YouTube (12 Sesiones)](#grabaciones-youtube) •
 [🧪 Laboratorios Online en iximiuz](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/) •
 [☕ Simulador KubeCafé (Cómo Opera K8s)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) •
+[🎓 Proyecto Final (+250 XP)](./proyecto-final) •
 [🏆 Muro y Portafolios (`ASISTENTES.md`)](./ASISTENTES.md) •
 [📂 Carpeta de Portafolios](./aportes-comunidad/soluciones-retos) •
 [🎓 Guía de Portafolio y Badges](./recursos/portafolio-y-badges.md) •
@@ -54,7 +55,7 @@
 > ### 🧭 Recursos Principales del Workshop
 > | 🇨🇴 Comunidad Oficial CNCF | 📺 Grabaciones en Vivo | 🧪 Laboratorios en Navegador | ☕ Simulador KubeCafé |
 > | :--- | :--- | :--- | :--- |
-> | [![Comunidad CNCF](https://img.shields.io/badge/CNCF-Capítulo_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)<br>[**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive las grabaciones y explicaciones de cada sesión en vivo. | [![Laboratorios iximiuz](https://img.shields.io/badge/Playgrounds-iximiuz_Labs-8A2BE2?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](https://img.shields.io/badge/KubeCafé-Cómo_Opera_K8s-00C7B7?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
+> | [![Comunidad CNCF](https://img.shields.io/badge/CNCF-Capítulo_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](https://img.shields.io/badge/YouTube-12_Sesiones_Grabadas-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#grabaciones-youtube)<br>[**Ver las 12 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](https://img.shields.io/badge/Playgrounds-iximiuz_Labs-8A2BE2?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](https://img.shields.io/badge/KubeCafé-Cómo_Opera_K8s-00C7B7?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
 
 > [!TIP]
 > ### ⚡ ¿Practicas en Local? Crea tu Clúster Kind + Cilium + Headlamp en 1 Comando
@@ -316,13 +317,13 @@
 
 <div align="center">
 
-[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Semana_05_(Salud,_Límites_y_Seguridad)-0EA5E9?style=for-the-badge)](./semana-05-operacion-seguridad)
-[![XP Desbloqueable Hoy](https://img.shields.io/badge/⚡_XP_Disponible_Hoy-320_XP_Retos_+_70_XP_Bitácoras-f59e0b?style=for-the-badge)](./ASISTENTES.md)
+[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Proyecto_Final_(KubeCafé_Express)-0EA5E9?style=for-the-badge)](./proyecto-final)
+[![XP Desbloqueable Hoy](https://img.shields.io/badge/⚡_XP_Máximo-1,000_XP_(Almirante_K8s)-7E22CE?style=for-the-badge)](./ASISTENTES.md)
 [![Abrir Simulador KubeCafé](https://img.shields.io/badge/🎮_Probar_en_Vivo-Simulador_KubeCafé-326CE5?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 [![Panel Interactivo 360](https://img.shields.io/badge/☕_Panel_360°-Las_7_Semanas_Interactivas-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
 
-**Progreso de la Travesía Cloud Native (7 de 7 módulos activos):**  
-`✅ Semana 00` ━━━▶ `✅ Semana 01` ━━━▶ `✅ Semana 02` ━━━▶ `✅ Semana 03` ━━━▶ `✅ Semana 04` ━━━▶ `🔥 Semana 05` ━━━▶ `🟢 Semana 06`
+**Progreso de la Travesía Cloud Native (7 módulos + Proyecto Final activos):**  
+`✅ Semana 00` ━━━▶ `✅ Semana 01` ━━━▶ `✅ Semana 02` ━━━▶ `✅ Semana 03` ━━━▶ `✅ Semana 04` ━━━▶ `✅ Semana 05` ━━━▶ `✅ Semana 06` ━━━▶ `🎓 Proyecto Final`
 
 </div>
 
@@ -344,9 +345,10 @@ flowchart LR
         S4["💾 SEMANA 04 · COMPLETADA\nConfigMaps, Secrets y PV\n☕ Especias y Bodega · +50 XP"]
     end
 
-    subgraph F4["04 • PRODUCCIÓN Y HELM"]
-        S5["🛡️ SEMANA 05 · EN CURSO\nProbes, Recursos y RBAC\n☕ Termómetro y Carnets · +40 XP"]
-        S6["⚓ SEMANA 06 · DISPONIBLE\nEmpaquetado con Helm\n☕ Kit de Franquicia · +60 XP"]
+    subgraph F4["04 • PRODUCCIÓN, HELM Y GITOPS"]
+        S5["🛡️ SEMANA 05 · COMPLETADA\nProbes, Recursos y RBAC\n☕ Termómetro y Carnets · +40 XP"]
+        S6["⚓ SEMANA 06 · COMPLETADA\nEmpaquetado con Helm\n☕ Kit de Franquicia · +60 XP"]
+        PF["🎓 PROYECTO FINAL · ACTIVO\nKubeCafé Express + Argo CD\n☕ +250 XP · Ruta 1,000 XP"]
     end
 
     S0 ==> S1
@@ -354,7 +356,9 @@ flowchart LR
     S1 ==> S3
     S2 ==> S4
     S3 ==> S5
-    S4 -.-> S6
+    S4 ==> S6
+    S5 ==> PF
+    S6 ==> PF
 
     click S0 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker" "Ir a Semana 00: Fundamentos de Docker"
     click S1 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura" "Ir a Semana 01: Arquitectura y Pods"
@@ -363,15 +367,15 @@ flowchart LR
     click S4 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento" "Ir a Semana 04: Configuración y Almacenamiento"
     click S5 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad" "Ir a Semana 05: Operación y Seguridad"
     click S6 "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm" "Ir a Semana 06: Empaquetado con Helm"
+    click PF "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/proyecto-final" "Ir al Proyecto Final: KubeCafé Express"
 
     classDef done fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5;
     classDef active fill:#1E3A8A,stroke:#00F0FF,stroke-width:3px,color:#FFFFFF;
     classDef next fill:#0F172A,stroke:#475569,stroke-width:1.5px,stroke-dasharray: 4 4,color:#CBD5E1;
     classDef final fill:#3B0764,stroke:#C084FC,stroke-width:2px,stroke-dasharray: 4 4,color:#F3E8FF;
 
-    class S0,S1,S2,S3,S4 done;
-    class S5 active;
-    class S6 final;
+    class S0,S1,S2,S3,S4,S5,S6 done;
+    class PF final;
 
     style F1 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
     style F2 fill:#0B1120,stroke:#10B981,stroke-width:1.5px,color:#10B981
@@ -475,8 +479,8 @@ flowchart LR
 * 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) | 📺 [**Sesión 9**](https://www.youtube.com/watch?v=zVPJ5xNQJP8) · [**Sesión 10**](https://www.youtube.com/watch?v=8zVfXdADOSo)
 </details>
 
-<details open>
-<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🔥 En curso — Gana +40 XP)</b></summary>
+<details>
+<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🟢 Disponible — Gana +40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Instalamos **termómetros de salud (`Startup/Readiness/Liveness Probes`)**, topes de agua y electricidad (`Limits` y `ResourceQuotas`), baristas sin privilegios (`SecurityContext`), carnets de permisos (`RBAC`) y aislamiento de red (`NetworkPolicies`).
@@ -510,7 +514,17 @@ flowchart LR
 * 🚀 [**Entrar a la Semana 06**](./semana-06-helm) | 🧪 [**Ir a los Ejemplos**](./semana-06-helm/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+60 XP)**](./semana-06-helm/2.reto-roto) | 🎮 [**Simulador: Flujo 6 (Helm Rollback)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 </details>
 
-<details>
+<details open>
+<summary><b>🎓 Proyecto Final: KubeCafé Express — GitOps, StatefulSet &amp; Zero Trust (🔥 Activo — +250 XP · Ruta a 1,000 XP)</b></summary>
+<br>
+
+> ☕ **Misión Final:** Integra las 7 semanas en una sucursal completa (**Mostrador Nginx + Caja Python + Barista Worker + PostgreSQL StatefulSet + NetworkPolicy Zero Trust + Helm + Argo CD por NodePort**) apuntando a tu propio Fork.
+
+* 🚀 [**Entrar al Proyecto Final (`proyecto-final/`)**](./proyecto-final) | 📔 [**Plantilla de Bitácora (+50 XP)**](./proyecto-final/bitacora.md) | 🐙 [**Guía Argo CD (`NodePort`)**](./proyecto-final/gitops/install-argocd.md) | 🏆 [**Ruta a 1,000 XP (Almirante K8s)**](./proyecto-final#-ruta-bonus-a-los-1000-xp-rango-máximo--almirante-k8s)
+</details>
+
+<a id="grabaciones-youtube"></a>
+<details open>
 <summary><b>📺 Grabaciones de las Sesiones en Vivo (YouTube — @CloudNativeColombia)</b></summary>
 <br>
 
@@ -1149,7 +1163,8 @@ A medida que envíes tus Pull Requests (PRs) resolviendo los retos rotos de cada
 
 * ⛵ **Marinero — Bronce (10 XP base):** Te registraste en el Muro de la Tripulación en `ASISTENTES.md` (+10 XP adicionales por cada reto roto o bitácora validada).
 * 🧭 **Timonel — Plata (2+ Semanas Completadas al 100%):** Resolviste y validaste **todos** los ejercicios de los *Retos Rotos* de al menos 2 semanas (`5/5` en Semana 00, `4/4` en Semana 01, etc.).
-* ⚓ **Capitán K8s — Oro (7 Semanas Completadas al 100%):** Dominas la navegación del clúster, completaste todos los retos de las 7 semanas y el proyecto final.
+* ⚓ **Capitán K8s — Oro (7 Semanas Completadas al 100%):** Dominas la navegación del clúster y completaste todos los retos de las 7 semanas (`400 XP` base).
+* 🏆 **Almirante K8s — Élite (7 Semanas + `1,000 XP`):** Completaste las 7 semanas, el Proyecto Final (`+250 XP`) y la Ruta Bonus de Producción + Comunidad (`+350 XP`).
 
 ### 🎓 Tu Portafolio Profesional KubeCafé, Bitácora de Navegación e Insignias Oficiales
 
@@ -1157,10 +1172,12 @@ En **Cloud Native Medellín (CNCF)** queremos que tu esfuerzo técnico sea visib
 
 <div align="center">
 
-<a href="./recursos/portafolio-y-badges.md" title="Rango Bronce: Marinero"><img src="./recursos/insignias/rango-marinero.svg" width="140" alt="Marinero Bronce"/></a>
-<a href="./recursos/portafolio-y-badges.md" title="Rango Plata: Timonel K8s"><img src="./recursos/insignias/rango-timonel.svg" width="140" alt="Timonel Plata"/></a>
-<a href="./recursos/portafolio-y-badges.md" title="Rango Oro: Capitán K8s"><img src="./recursos/insignias/rango-capitan.svg" width="140" alt="Capitán Oro"/></a>
-<a href="https://ocgroups.dev/cncf/group/2majk4r" title="Capítulo Oficial CNCF Medellín"><img src="./recursos/insignias/cncf-medellin.svg" width="140" alt="CNCF Medellín"/></a>
+<a href="./recursos/portafolio-y-badges.md" title="Rango Bronce: Marinero"><img src="./recursos/insignias/rango-marinero.svg" width="125" alt="Marinero Bronce"/></a>
+<a href="./recursos/portafolio-y-badges.md" title="Rango Plata: Timonel K8s"><img src="./recursos/insignias/rango-timonel.svg" width="125" alt="Timonel Plata"/></a>
+<a href="./recursos/portafolio-y-badges.md" title="Rango Oro: Capitán K8s"><img src="./recursos/insignias/rango-capitan.svg" width="125" alt="Capitán Oro"/></a>
+<a href="./recursos/portafolio-y-badges.md" title="Rango Élite: Almirante K8s (1,000 XP)"><img src="./recursos/insignias/rango-almirante.svg" width="125" alt="Almirante K8s"/></a>
+<a href="./proyecto-final" title="Proyecto Final: KubeCafé Express"><img src="./recursos/insignias/proyecto-final.svg" width="125" alt="Proyecto Final KubeCafé Express"/></a>
+<a href="https://ocgroups.dev/cncf/group/2majk4r" title="Capítulo Oficial CNCF Medellín"><img src="./recursos/insignias/cncf-medellin.svg" width="125" alt="CNCF Medellín"/></a>
 
 <br/><br/>
 
@@ -1186,7 +1203,7 @@ Gracias al apoyo de nuestros aliados y patrocinadores, los tripulantes más dest
 
 ---
 
-## 🎓 Después del Workshop: Tu Ruta CNCF (KCNA, CKAD y CKA)
+## 🎓 Después del Workshop: Tu Ruta CNCF (KCNA, CKAD, CKA, CKNE y CKS)
 
 Completar estas 7 semanas te da una base práctica sólida sobre contenedores, arquitectura, despliegues, redes, almacenamiento, seguridad y Helm. Si quieres seguir creciendo y validar tu conocimiento oficialmente en la **Cloud Native Computing Foundation (CNCF)**, esta es la ruta recomendada:
 
@@ -1195,9 +1212,11 @@ Completar estas 7 semanas te da una base práctica sólida sobre contenedores, a
 | **1️⃣** | **[KCNA](https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-associate-kcna/)** *(Kubernetes and Cloud Native Associate)* | Ideal como primer examen teórico: refuerza arquitectura (`Control Plane`, `etcd`, `Scheduler`, `kubelet`), contenedores OCI, observabilidad y ecosistema CNCF vistos en **Semanas 00–03**. |
 | **2️⃣** | **[CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/)** *(Application Developer)* | 100% práctico en terminal: profundiza en Pods multi-contenedor, Deployments, Rollbacks, Services, ConfigMaps, Secrets, Probes y Helm (**Semanas 01–06**). |
 | **3️⃣** | **[CKA](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)** *(Kubernetes Administrator)* | Administración de clústeres: networking, troubleshooting profundo, RBAC, almacenamiento y mantenimiento de nodos (**Semanas 01–06** + práctica extra de cluster admin). |
-| **4️⃣** | **Comunidad Cloud Native Medellín** | ¿Ya dominaste los retos? Súmate como **colaborador, mentor de nuevos tripulantes o speaker** en los próximos meetups del [**Capítulo CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r). |
+| **4️⃣** | **[CKNE](https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/)** *(Kubernetes Network Engineer)* | Redes avanzadas en Kubernetes: Services, CoreDNS, Gateway API, CNI con **Cilium**, LoadBalancer IPAM y NetworkPolicies (**Semanas 03 y 05** + Proyecto Final). |
+| **5️⃣** | **[CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist-cks/)** *(Kubernetes Security Specialist)* | Seguridad y *hardening* en producción: contenedores `non-root`, `readOnlyRootFilesystem`, `seccomp`, `capabilities`, `RBAC`, `NetworkPolicy` Zero Trust y auditoría (**Semana 05** + Proyecto Final + `blindando-kubernetes`). |
+| **6️⃣** | **Comunidad Cloud Native Medellín** | ¿Ya dominaste los retos? Súmate como **colaborador, mentor de nuevos tripulantes o speaker** en los próximos meetups del [**Capítulo CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r). |
 
-> 💡 **Consejo práctico:** Antes de presentar **CKAD** o **CKA**, practica con nuestra [**⚡ Guía Shell DX (`recursos/guia-shell-dx-kubernetes.md`)**](./recursos/guia-shell-dx-kubernetes.md) para ganar velocidad con autocompletado y alias de `kubectl`.
+> 💡 **Consejo práctico:** Antes de presentar **CKAD**, **CKA**, **CKNE** o **CKS**, practica con nuestra [**⚡ Guía Shell DX (`recursos/guia-shell-dx-kubernetes.md`)**](./recursos/guia-shell-dx-kubernetes.md) para ganar velocidad con autocompletado y alias de `kubectl`.
 
 ---
 
