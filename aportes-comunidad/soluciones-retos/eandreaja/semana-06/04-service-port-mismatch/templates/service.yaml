@@ -1,0 +1,15 @@
+# Reto 04: Service con selector y targetPort desalineados
+# Solución: el selector buscaba 'app: reto-04-equivocado' y ningún Pod tiene esa etiqueta, así que
+# el Service no tenía endpoints; ahora busca 'app: reto-04-web', la etiqueta real del Deployment.
+# El targetPort ya no es un número: en values.yaml vale 'http', el nombre que le di al puerto 80
+# del contenedor en el Deployment. Si nginx cambia de puerto, el Service lo sigue solo.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-reto-04-svc
+spec:
+  selector:
+    app: reto-04-web
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
