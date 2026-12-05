@@ -396,7 +396,7 @@ flowchart LR
   4. Puente hacia Kubernetes: cargar tu imagen local dentro de un clúster **Kind**.
 * 💥 **Los 5 Retos Rotos ([`semana-00-fundamentos-docker/2.reto-roto`](./semana-00-fundamentos-docker/2.reto-roto)):**
   `01-dockerfile-roto` • `02-variable-entorno-faltante` • `03-contenedor-como-root` • `04-dockerignore-y-archivos-secretos` • `05-puerto-y-host-desalineado`
-* 🚀 [**Entrar a la Semana 00**](./semana-00-fundamentos-docker) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/0.Fundamentos-Docker.pdf)
+* 🚀 [**Entrar a la Semana 00**](./semana-00-fundamentos-docker) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | 📺 [**Sesión 1**](https://www.youtube.com/watch?v=cHJLdvLTKGo) · [**Sesión 2**](https://www.youtube.com/watch?v=z2V8XDht4bI)
 </details>
 
 <details>
@@ -415,7 +415,7 @@ flowchart LR
   7. [`07-pod-observabilidad-metricas-logs.yaml`](./semana-01-arquitectura/1.ejemplos/07-pod-observabilidad-metricas-logs.yaml) — Métricas Prometheus y Logs JSON (`pod-observabilidad-kubecafe`).
 * 💥 **Los 4 Retos Rotos ([`semana-01-arquitectura/2.reto-roto`](./semana-01-arquitectura/2.reto-roto)):**
   `01-pod-con-errores.yaml` (`ImagePullBackOff`) • `02-pod-crashloop.yaml` (`CrashLoopBackOff`) • `03-pod-pendiente-infinito.yaml` (`Pending`) • `04-pod-yaml-molesto.yaml`
-* 🚀 [**Entrar a la Semana 01**](./semana-01-arquitectura) | 🖥️ [**Guía Visual Headlamp**](./semana-01-arquitectura/headlamp.md) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf)
+* 🚀 [**Entrar a la Semana 01**](./semana-01-arquitectura) | 🖥️ [**Guía Visual Headlamp**](./semana-01-arquitectura/headlamp.md) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | 📺 [**Sesión 3**](https://www.youtube.com/watch?v=3lkGAh3rKUw) · [**Sesión 4**](https://www.youtube.com/watch?v=2kYy6mSASio)
 </details>
 
 <details>
@@ -432,7 +432,7 @@ flowchart LR
   5. [`05-deployment-ia-inferencia.yaml`](./semana-02-deployments/1.ejemplos/05-deployment-ia-inferencia.yaml) — Clúster escalable del **Barista IA** recomendador de café.
 * 💥 **Los 4 Retos Rotos ([`semana-02-deployments/2.reto-roto`](./semana-02-deployments/2.reto-roto)):**
   `01-deployment-selector-roto.yaml` • `02-deployment-imagen-caida-rollback.yaml` • `03-deployment-estrategia-invalida.yaml` • `04-deployment-yaml-identacion.yaml`
-* 🚀 [**Entrar a la Semana 02**](./semana-02-deployments) | 🧪 [**Ir a los Ejemplos**](./semana-02-deployments/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-02-deployments/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf)
+* 🚀 [**Entrar a la Semana 02**](./semana-02-deployments) | 🧪 [**Ir a los Ejemplos**](./semana-02-deployments/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-02-deployments/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | 📺 [**Sesión 5**](https://www.youtube.com/watch?v=TZwMY8Ywbxo) · [**Sesión 6**](https://www.youtube.com/watch?v=ggm5fUzUMds)
 </details>
 
 <details>
@@ -452,7 +452,7 @@ flowchart LR
   8. [`10a-cilium-ippool-l2.yaml`](./semana-03-services-gateway/1.ejemplos/10a-cilium-ippool-l2.yaml) & [`10b-service-loadbalancer-app.yaml`](./semana-03-services-gateway/1.ejemplos/10b-service-loadbalancer-app.yaml) — `Service LoadBalancer` con Cilium IPPool + L2 Announcements (sin `NodePort`).
 * 💥 **Los 4 Retos Rotos ([`semana-03-services-gateway/2.reto-roto`](./semana-03-services-gateway/2.reto-roto)):**
   `01-service-selector-roto.yaml` • `02-service-targetport-incorrecto.yaml` • `03-nodeport-fuera-de-rango.yaml` • `04-httproute-parentref-roto.yaml`
-* 🚀 [**Entrar a la Semana 03**](./semana-03-services-gateway) | 🧪 [**Ir a los Ejemplos**](./semana-03-services-gateway/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-03-services-gateway/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | 🐝 [**Ejercicios Cilium (Isovalent Labs)**](https://labs.isovalent.com/#/overview)
+* 🚀 [**Entrar a la Semana 03**](./semana-03-services-gateway) | 🧪 [**Ir a los Ejemplos**](./semana-03-services-gateway/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-03-services-gateway/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | 🐝 [**Ejercicios Cilium (Isovalent Labs)**](https://labs.isovalent.com/#/overview) | 📺 [**Sesión 7**](https://www.youtube.com/watch?v=HiN30NBcqaE) · [**Sesión 8**](https://www.youtube.com/watch?v=8r0UBkKjS5A)
 </details>
 
 <details>
@@ -472,7 +472,7 @@ flowchart LR
   8. [`08-statefulset-mysql-headless-app.yaml`](./semana-04-configuracion-almacenamiento/1.ejemplos/08-statefulset-mysql-headless-app.yaml) — `StatefulSet` (MySQL) + `Headless Service` + Backend + Frontend.
 * 💥 **Los 5 Retos Rotos ([`semana-04-configuracion-almacenamiento/2.reto-roto`](./semana-04-configuracion-almacenamiento/2.reto-roto)):**
   `01-configmap-clave-inexistente.yaml` • `02-secret-base64-roto.yaml` • `03-pvc-pendiente-storageclass.yaml` • `04-volumen-mountpath-roto.yaml` • `05-configmap-volumen-roto.yaml`
-* 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+* 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) | 📺 [**Sesión 9**](https://www.youtube.com/watch?v=zVPJ5xNQJP8) · [**Sesión 10**](https://www.youtube.com/watch?v=8zVfXdADOSo)
 </details>
 
 <details open>
@@ -490,7 +490,7 @@ flowchart LR
   6. [`06a`](./semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml)–[`06d`](./semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-politica.yaml) — Aislamiento con `NetworkPolicy` (3 ejercicios: Pod-a-Pod, *Default Deny* y entre Namespaces).
 * 💥 **Los 4 Retos Rotos ([`semana-05-operacion-seguridad/2.reto-roto`](./semana-05-operacion-seguridad/2.reto-roto)):**
   `01-liveness-probe-ruta-rota.yaml` • `02-pod-oomkilled-limite-bajo.yaml` • `03-security-context-root-bloqueado.yaml` • `04-rbac-permisos-insuficientes.yaml`
-* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
+* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) | 📺 [**Sesión 11**](https://www.youtube.com/watch?v=EthMG36cRjI) · [**Sesión 12**](https://www.youtube.com/watch?v=2JwMDekDTnw)
 </details>
 
 <details>
@@ -508,6 +508,29 @@ flowchart LR
 * 💥 **Los 6 Retos Rotos ([`semana-06-helm/2.reto-roto`](./semana-06-helm/2.reto-roto)):**
   `01-chart-metadata-roto` • `02-template-values-roto` • `03-template-indentacion-nindent` • `04-service-port-mismatch` • `05-helm-hook-test-roto` *(interactivo `helm test`)* • `06-helm-cli-upgrade-rollback` *(interactivo CLI)*
 * 🚀 [**Entrar a la Semana 06**](./semana-06-helm) | 🧪 [**Ir a los Ejemplos**](./semana-06-helm/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+60 XP)**](./semana-06-helm/2.reto-roto) | 🎮 [**Simulador: Flujo 6 (Helm Rollback)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+</details>
+
+<details>
+<summary><b>📺 Grabaciones de las Sesiones en Vivo (YouTube — @CloudNativeColombia)</b></summary>
+<br>
+
+| Módulo | Sesión | Grabación | Fecha |
+| :--- | :--- | :--- | :---: |
+| **Guía GitHub** | ¿Cómo hacer un Pull Request en GitHub? | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=F3Mn3HN5GVk) | `2026-10-29` |
+| **Guía Retos** | ¿Cómo subir los retos del repositorio? | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=EFtqCSYzgLI) | `2026-11-18` |
+| **Semana 00** | Sesión 1 · Docker sin Rodeos: Empaqueta, Ejecuta y Despliega | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=cHJLdvLTKGo) | `2026-10-28` |
+| **Semana 00** | Sesión 2 · Taller práctico de Docker: Contenedores sin rodeos | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=z2V8XDht4bI) | `2026-11-04` |
+| **Semana 01** | Sesión 3 · El Cerebro y los Músculos: Arquitectura de Kubernetes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=3lkGAh3rKUw) | `2026-11-04` |
+| **Semana 01** | Sesión 4 · Laboratorio de Pods: Despliega, Rompe y Aprende a Reparar | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=2kYy6mSASio) | `2026-11-06` |
+| **Semana 02** | Sesión 5 · La Cafetería Inmortal: Deployments, Réplicas y Auto-Curación | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=TZwMY8Ywbxo) | `2026-11-12` |
+| **Semana 02** | Sesión 6 · Manos a la Barra: Laboratorio Práctico de Deployments | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=ggm5fUzUMds) | `2026-11-13` |
+| **Semana 03** | Sesión 7 · ¡Abrimos las puertas de KubeCafé al público! (Services) | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=HiN30NBcqaE) | `2026-11-18` |
+| **Semana 03** | Sesión 8 · Gateway API, Canary y redes en Cloud Native Medellín | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=8r0UBkKjS5A) | `2026-11-20` |
+| **Semana 04** | Sesión 9 · Recetas Secretas y Bodega: ConfigMaps, Secrets y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=zVPJ5xNQJP8) | `2026-11-25` |
+| **Semana 04** | Sesión 10 · Bodega con Memoria, Control de Calidad y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=8zVfXdADOSo) | `2026-11-27` |
+| **Semana 05** | Sesión 11 · Control de Calidad y Seguridad: Probes, Resources y RBAC | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=EthMG36cRjI) | `2026-12-02` |
+| **Semana 05** | Sesión 12 · Laboratorio Práctico: Probes, LimitRange, RBAC y NetworkPolicy | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=2JwMDekDTnw) | `2026-12-04` |
+
 </details>
 
 <details>
