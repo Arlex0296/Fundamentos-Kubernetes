@@ -97,7 +97,7 @@
 <a id="directorio-visual"></a>
 
 ## 📂 Directorio y Tablero de Navegación del Repositorio
-<sub><i>Acceso único a todos los módulos del workshop (Semanas 00–06), XP en juego, guías, ejemplos, retos, PDFs y carpetas del repositorio</i></sub>
+<sub><i>Acceso único a todos los módulos del workshop (Semanas 00–06 + Proyecto Final), XP en juego, guías, ejemplos, retos, PDFs y carpetas del repositorio</i></sub>
 
 <table width="100%">
   <thead>
@@ -184,7 +184,7 @@
         <a href="./semana-05-operacion-seguridad"><code>semana-05-operacion-seguridad/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-En_Curso-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad En Curso"/></a><br/>
+        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-Disponible-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad Disponible"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -204,6 +204,20 @@
       <td>
         <b>Helm Charts</b>, <code>values.yaml</code>, Go templates, <code>lint</code>/<code>template</code>, <code>upgrade</code>/<code>rollback</code> y <code>helm test</code>.<br/>
         <sub><a href="./semana-06-helm/README.md">📖 Guía</a> • <a href="./semana-06-helm/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-06-helm/2.reto-roto">💥 Retos</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <b>🎓 Proyecto Final — KubeCafé Express</b><br/>
+        <a href="./proyecto-final"><code>proyecto-final/</code></a>
+      </td>
+      <td align="center">
+        <a href="./proyecto-final"><img src="https://img.shields.io/badge/Proyecto_Final-Activo-F59E0B?style=flat-square&logo=kubernetes&logoColor=white" alt="Proyecto Final Activo"/></a><br/>
+        <sub><b>+250 XP</b> (Base) · hasta <b>1,000 XP</b></sub>
+      </td>
+      <td>
+        Integración E2E: Docker hardening, MySQL StatefulSet, Cilium/Gateway API, RBAC, NetworkPolicy, Helm, Argo CD GitOps y pruebas.<br/>
+        <sub><a href="./proyecto-final/README.md">📖 Guía</a> • <a href="./proyecto-final/app">☕ App</a> • <a href="./proyecto-final/chart">⚓ Chart</a> • <a href="./proyecto-final/gitops">🔄 GitOps</a> • <a href="./proyecto-final/bitacora.md">📝 Bitácora</a></sub>
       </td>
     </tr>
     <tr>
