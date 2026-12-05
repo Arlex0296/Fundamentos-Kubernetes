@@ -1631,15 +1631,14 @@ ${socialLinksBar.join(' ')}
       <a href="https://ocgroups.dev/cncf/group/2majk4r" title="Capítulo Oficial CNCF Medellín">
         <img src="../../../recursos/insignias/cncf-medellin.svg" width="140" alt="CNCF Medellín"/>
       </a>
-    </td>${
-      evalResult.hasProyectoFinal
-        ? `
+    </td>${evalResult.hasProyectoFinal
+      ? `
     <td align="center" width="165">
       <a href="./proyecto-final/README.md" title="Proyecto Final KubeCafé Express (+200 XP)">
         <img src="../../../recursos/insignias/proyecto-final.svg" width="140" alt="Proyecto Final KubeCafé Express"/>
       </a>
     </td>`
-        : ''
+      : ''
     }
   </tr>
 </table>
@@ -1788,13 +1787,32 @@ function buildSocialBadgesString(entry) {
   return portfolioBadge ? `${socialLine}<br>${portfolioBadge}` : socialLine;
 }
 
+function formatCompactProgress(progresoTexto) {
+  const raw = (progresoTexto || '').replace(/^\*\*\d+\s*XP\*\*\s*/, '').trim();
+  const inner = raw.replace(/^\(/, '').replace(/\)$/, '').trim();
+  if (!inner || inner === 'Registro inicial') {
+    return 'Registro inicial';
+  }
+  return inner
+    .split(/\s*•\s*/)
+    .map((part) => {
+      const doneMatch = part.match(/^✅\s*Sem\s*(\d+):/i);
+      if (doneMatch) return `S${parseInt(doneMatch[1], 10)}✅`;
+      const wipMatch = part.match(/^⏳\s*Sem\s*(\d+):\s*(\d+\/\d+)/i);
+      if (wipMatch) return `S${parseInt(wipMatch[1], 10)}(${wipMatch[2]})`;
+      if (part.includes('Proyecto Final')) return '🎓PF';
+      if (part.includes('Contribución PR')) return '🛠️PR';
+      return part;
+    })
+    .join(' · ');
+}
+
 function buildStudentRow(entry, rankPosition) {
   const user = cleanGithubUser(entry.github);
   const nombre = sanitizeText((entry.nombre || user).replace(/\|/g, '').replace(/\r?\n/g, ' '));
   const rol = sanitizeText((entry.rol || 'Tripulante de la Comunidad').replace(/\|/g, '/').replace(/\r?\n/g, ' '));
   const rango = (entry.rango || '⛵ Marinero').trim();
-  const progreso = entry.progresoTexto || `**${entry.puntos || 10} XP** (Registro inicial)`;
-  const motivacion = sanitizeText((entry.motivacion || 'Aprender y compartir en la comunidad Cloud Native Medellín.').replace(/\|/g, '').replace(/\r?\n/g, ' '));
+  const progresoCompacto = formatCompactProgress(entry.progresoTexto || `**${entry.puntos || 10} XP** (Registro inicial)`);
 
   let medal = `#${rankPosition}`;
   if (entry.puntos > 10) {
@@ -1803,10 +1821,11 @@ function buildStudentRow(entry, rankPosition) {
     else if (rankPosition === 3) medal = '🥉 #3';
   }
 
-  const avatar = `<img src="https://github.com/${user}.png?size=80" width="42" height="42" alt="${user}"/>`;
+  const avatar = `<img src="https://github.com/${user}.png?size=80" width="36" height="36" alt="${user}"/>`;
   const badgesStr = buildSocialBadgesString(entry);
+  const tripulanteCell = rol ? `${avatar} **${nombre}**<br><sub>${rol}</sub>` : `${avatar} **${nombre}**`;
 
-  return `| ${medal} | ${avatar} | **${nombre}** | ${rol} | ${badgesStr} | ${rango} · **${entry.puntos || 10} XP**<br><sub>${progreso.replace(/^\*\*\d+\s*XP\*\*\s*/, '')}</sub> | ${motivacion} |`;
+  return `| ${medal} | ${tripulanteCell} | ${rango} · **${entry.puntos || 10} XP**<br><sub>${progresoCompacto}</sub> | ${badgesStr} |`;
 }
 
 function buildReadmeMosaicSection(students, instructorsList = []) {
@@ -2047,8 +2066,8 @@ ${instructorCard}
 ## 👥 Tabla de Posiciones de la Tripulación (${students.length} Tripulantes)
 
 <!-- INICIO_TABLA_ASISTENTES -->
-| # | Foto | 👤 Tripulante | 💼 Rol / Especialidad | 🌐 Redes y Portafolio | 🎖️ Rango y Progreso (XP) | 🎯 ¿Qué te motivó a unirte? |
-| :---: | :---: | :--- | :--- | :---: | :---: | :--- |
+| # | 👤 Tripulante | 🎖️ Rango y Progreso | 🌐 Redes y Portafolio |
+| :---: | :--- | :--- | :---: |
 ${rows}
 <!-- FIN_TABLA_ASISTENTES -->
 
