@@ -1,0 +1,22 @@
+# Reto 02: Variable mal escrita en Go Template
+# Solución: el template pedía la clave 'imagen', que no existe en values.yaml, y Helm fallaba
+# con 'nil pointer'. La clave real es 'image', así que corregí el template y dejé values.yaml igual.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-reto-02
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: reto-02
+  template:
+    metadata:
+      labels:
+        app: reto-02
+    spec:
+      containers:
+        - name: web
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 80
