@@ -1,0 +1,16 @@
+# Reto 03: runAsNonRoot bloquea imagen que arranca como root
+# Solución: runAsNonRoot solo verifica, no cambia el usuario, y nginx:alpine arranca como root,
+# así que el kubelet se negaba a crear el contenedor. Mantengo la regla de seguridad y cambio
+# la imagen por nginx-unprivileged, que corre sin root y escucha en el puerto 8080.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-03-nonroot
+spec:
+  securityContext:
+    runAsNonRoot: true
+  containers:
+    - name: web
+      image: nginxinc/nginx-unprivileged:alpine
+      ports:
+        - containerPort: 8080
