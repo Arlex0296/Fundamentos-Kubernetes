@@ -215,7 +215,7 @@
       if (!customer) { document.getElementById("statusMsg").textContent = "Escribe el nombre del cliente."; return; }
       const res = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-API-Key": "kubecafe-dev-key" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ customer, drink })
       });
       document.getElementById("statusMsg").textContent = res.ok ? "✅ Pedido enviado a cola" : "❌ Error";
@@ -224,7 +224,7 @@
     }
 
     async function simulateRush() {
-      const res = await fetch("/api/rush", { method: "POST", headers: { "X-API-Key": "kubecafe-dev-key" }, body: "{}" });
+      const res = await fetch("/api/rush", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       document.getElementById("statusMsg").textContent = res.ok ? "⚡ 5 pedidos lanzados!" : "❌ Error";
       refresh();
     }

@@ -1,5 +1,7 @@
+import hmac
 import json
 import os
+import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import pg8000.dbapi
 
@@ -9,6 +11,7 @@ DB_NAME = os.getenv("DB_NAME", "kubecafe")
 DB_USER = os.getenv("DB_USER", "kubecafe")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "kubecafe-db-pass")
 API_KEY = os.getenv("API_KEY", "kubecafe-dev-key")
+INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", API_KEY)
 
 PROFILE = {
     "owner_github": os.getenv("OWNER_GITHUB", "edwinbermudez91"),
@@ -115,7 +118,8 @@ class Handler(BaseHTTPRequestHandler):
                 conn.close()
                 self._send_json(200, {"status": "ready", "db": "connected"})
             except Exception as exc:
-                self._send_json(503, {"status": "not_ready", "error": str(exc)})
+                print(f"[caja] /ready error: {exc}", file=sys.stderr, flush=True)
+                self._send_json(503, {"status": "not_ready", "error": "Database unavailable"})
             return
 
         if self.path == "/metrics":
@@ -178,7 +182,8 @@ class Handler(BaseHTTPRequestHandler):
                 ]
                 self._send_json(200, {"profile": PROFILE, "orders": orders})
             except Exception as exc:
-                self._send_json(500, {"error": str(exc)})
+                print(f"[caja] /orders GET error: {exc}", file=sys.stderr, flush=True)
+                self._send_json(500, {"error": "Internal server error"})
             return
 
         if self.path == "/inspection":
@@ -233,7 +238,9 @@ class Handler(BaseHTTPRequestHandler):
         self._send_json(404, {"error": "Not found"})
 
     def do_POST(self):
-        if self.headers.get("X-API-Key", "") != API_KEY:
+        provided_key = self.headers.get("X-API-Key", "")
+        expected_key = INTERNAL_API_KEY if self.path.startswith("/internal/") else API_KEY
+        if not hmac.compare_digest(provided_key, expected_key):
             self._send_json(401, {"error": "Unauthorized: X-API-Key inválida"})
             return
 

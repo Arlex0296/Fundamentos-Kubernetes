@@ -12,6 +12,7 @@ participant:
 
 secrets:
   apiKey: "kubecafe-dev-key"
+  internalApiKey: "kubecafe-internal-dev-key"
   postgresUser: "kubecafe"
   postgresPassword: "kubecafe-db-pass"
   postgresDb: "kubecafe"

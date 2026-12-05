@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 CAJA_URL = os.getenv("CAJA_URL", "http://kubecafe-caja:8000")
-API_KEY = os.getenv("API_KEY", "kubecafe-dev-key")
+API_KEY = os.getenv("INTERNAL_API_KEY", os.getenv("API_KEY", "kubecafe-dev-key"))
 BARISTA_POD = os.getenv("HOSTNAME", "barista-local")
 PREP_SECONDS = float(os.getenv("PREP_SECONDS", "3"))
 POLL_SECONDS = float(os.getenv("POLL_SECONDS", "1.5"))

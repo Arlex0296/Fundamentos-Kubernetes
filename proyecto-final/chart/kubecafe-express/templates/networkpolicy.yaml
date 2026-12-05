@@ -71,8 +71,13 @@ spec:
   podSelector:
     matchLabels:
       release: {{ .Release.Name }}
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - kubecafe-mostrador
+          - kubecafe-barista
   policyTypes:
-    - Ingress
     - Egress
   egress:
     - to:
