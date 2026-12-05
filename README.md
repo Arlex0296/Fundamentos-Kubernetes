@@ -656,11 +656,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 ---
 
 <!-- INICIO_MOSAICO_TRIPULACION -->
-## 👥 Tripulación a Bordo y Ranking (56 Tripulantes)
+## 👥 Tripulación a Bordo y Ranking (57 Tripulantes)
 
 <div align="center">
 
-[![Tripulantes a Bordo](https://img.shields.io/badge/⛵_Tripulantes_a_Bordo-56-00C7B7?style=for-the-badge)](./ASISTENTES.md)
+[![Tripulantes a Bordo](https://img.shields.io/badge/⛵_Tripulantes_a_Bordo-57-00C7B7?style=for-the-badge)](./ASISTENTES.md)
 [![Registrarme en 30 seg](https://img.shields.io/badge/➕_¡Regístrate_Aquí!_(Formulario_Visual)-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
 [![Registrar Bitácora Semanal](https://img.shields.io/badge/📔_Bitácora_Semanal_y_Portafolio-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
 [![Actualizar mis Datos](https://img.shields.io/badge/✏️_Actualizar_mis_Datos_o_Redes-f57c00?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
@@ -720,7 +720,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </details>
 
 <details>
-<summary><b>🏆 Ver Mosaico Completo de la Tripulación (56 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
+<summary><b>🏆 Ver Mosaico Completo de la Tripulación (57 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
 <br>
 
 <table>
@@ -1154,6 +1154,13 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <a href="https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/" title="Brayan Landa (@BrayanLanda) — 10 XP">
         <img src="https://github.com/BrayanLanda.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="BrayanLanda"/><br/>
         <sub><b>Brayan Landa</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/rodrigohurtadolopez/" title="Rodrigo Hurtado (@r00td3fault) — 10 XP">
+        <img src="https://github.com/r00td3fault.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="r00td3fault"/><br/>
+        <sub><b>Rodrigo Hurtado</b></sub>
       </a><br/>
       <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>

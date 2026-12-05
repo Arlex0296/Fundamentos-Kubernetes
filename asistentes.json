@@ -607,5 +607,15 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "crecer en devops, me gusta k8s y docker y quiero aprender y profundizar en estas tecnologias"
+  },
+  {
+    "github": "r00td3fault",
+    "nombre": "Rodrigo Hurtado",
+    "rol": "Developer",
+    "linkedin": "https://www.linkedin.com/in/rodrigohurtadolopez/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Aprender y aportar a la comunidad"
   }
 ]

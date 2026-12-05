@@ -12,12 +12,12 @@
 
 <table>
   <tr>
-    <td align="center" width="135"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>56</code></h3></td>
+    <td align="center" width="135"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>57</code></h3></td>
     <td align="center" width="135"><sub>🎓 <b>PORTAFOLIOS</b></sub><br/><h3><code>22</code></h3></td>
     <td align="center" width="135"><sub>🏆 <b>ALMIRANTES (💎)</b></sub><br/><h3><code>0</code></h3></td>
     <td align="center" width="135"><sub>🥇 <b>CAPITANES (ORO)</b></sub><br/><h3><code>1</code></h3></td>
     <td align="center" width="135"><sub>🥈 <b>TIMONELES (PLATA)</b></sub><br/><h3><code>12</code></h3></td>
-    <td align="center" width="135"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>43</code></h3></td>
+    <td align="center" width="135"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>44</code></h3></td>
   </tr>
 </table>
 
@@ -74,7 +74,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 
 ---
 
-## 👥 Tabla de Posiciones de la Tripulación (56 Tripulantes)
+## 👥 Tabla de Posiciones de la Tripulación (57 Tripulantes)
 
 <!-- INICIO_TABLA_ASISTENTES -->
 | # | 👤 Tripulante | 🎖️ Rango y Progreso | 🌐 Redes y Portafolio |
@@ -135,6 +135,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | #54 | <img src="https://github.com/wesgdev1.png?size=80" width="36" height="36" alt="wesgdev1"/> **wesgdev1** | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/wesgdev1) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/welinton-suarez/) |
 | #55 | <img src="https://github.com/valencastrillon.png?size=80" width="36" height="36" alt="valencastrillon"/> **Valen Castrillon**<br><sub>Entusiasta Cloud</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/valencastrillon) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/valentinacastrillonaguilar/) [![Web](https://img.shields.io/badge/Web-4285F4?style=flat-square&logo=google-chrome&logoColor=white)](https://portafoliovca.lovable.app/) |
 | #56 | <img src="https://github.com/BrayanLanda.png?size=80" width="36" height="36" alt="BrayanLanda"/> **Brayan Landa**<br><sub>Desarrollador Software</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/BrayanLanda) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/) |
+| #57 | <img src="https://github.com/r00td3fault.png?size=80" width="36" height="36" alt="r00td3fault"/> **Rodrigo Hurtado**<br><sub>Developer</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/r00td3fault) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rodrigohurtadolopez/) |
 <!-- FIN_TABLA_ASISTENTES -->
 
 > [!TIP]
