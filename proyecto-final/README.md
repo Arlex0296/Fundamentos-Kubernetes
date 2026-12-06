@@ -81,6 +81,11 @@ flowchart TB
     style GOV fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
     style APP fill:#f5f3ff,stroke:#7c3aed,color:#2e1065
     style DATA fill:#ecfdf5,stroke:#059669,color:#064e3b
+    style SA fill:#1e40af,stroke:#1d4ed8,color:#fff
+    style CM fill:#0f766e,stroke:#0d9488,color:#fff
+    style SEC fill:#b45309,stroke:#d97706,color:#fff
+    style TEST fill:#047857,stroke:#059669,color:#fff
+    style OBS fill:#4338ca,stroke:#4f46e5,color:#fff
     style USER fill:#1e293b,color:#fff
     style FORK fill:#1e293b,color:#fff
     style CI fill:#0369a1,color:#fff
@@ -91,6 +96,9 @@ flowchart TB
     style DB fill:#0f766e,color:#fff
     style VCT fill:#16a34a,color:#fff
     style INTRUSO fill:#dc2626,color:#fff
+
+    linkStyle default stroke:#16a34a,stroke-width:2.5px
+    linkStyle 17 stroke:#dc2626,stroke-width:3px
 ```
 
 ### 🧩 Desglose por Componente (Responsabilidad, Seguridad y Objetos K8s)
