@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self';" />
   <title>Tarjeta de Portafolio KubeCafé — Cloud Native Medellín</title>
   <style>
     :root {
@@ -18,7 +20,11 @@
       --green: #10b981;
       --linkedin: #0a66c2;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -30,6 +36,7 @@
       align-items: center;
       padding: 28px 16px 48px;
     }
+
     .container {
       width: 100%;
       max-width: 980px;
@@ -37,19 +44,23 @@
       flex-direction: column;
       gap: 20px;
     }
+
     header {
       text-align: center;
     }
+
     header h1 {
       margin: 0 0 6px;
       font-size: 1.65rem;
       letter-spacing: -0.02em;
     }
+
     header p {
       margin: 0;
       color: var(--muted);
       font-size: 0.95rem;
     }
+
     .canvas-wrap {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -57,19 +68,23 @@
       padding: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
+
     canvas {
       width: 100%;
       height: auto;
       display: block;
       border-radius: 10px;
     }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
     }
-    button, a.btn {
+
+    button,
+    a.btn {
       appearance: none;
       border: 0;
       border-radius: 10px;
@@ -83,11 +98,34 @@
       gap: 8px;
       transition: transform 0.12s ease, filter 0.12s ease;
     }
-    button:hover, a.btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .btn-download { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-    .btn-copy { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
-    .btn-linkedin { background: var(--linkedin); color: #fff; }
-    .btn-back { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+
+    button:hover,
+    a.btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+    }
+
+    .btn-linkedin {
+      background: var(--linkedin);
+      color: #fff;
+    }
+
+    .btn-back {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
     .tip {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid #1e3a8a;
@@ -98,7 +136,11 @@
       line-height: 1.5;
       color: #cbd5e1;
     }
-    .tip strong { color: #fff; }
+
+    .tip strong {
+      color: #fff;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -115,17 +157,21 @@
       transition: all 0.2s ease;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
+
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <header>
-      <img src="./insignias/banner-portafolio.svg" alt="Portafolio Cloud Native &amp; Kubernetes — CNCF Medellín" style="width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto 10px;" />
-      <p>Descarga tu tarjeta oficial en alta resolución (1200×630) lista para publicar en LinkedIn, Instagram, WhatsApp o Telegram.</p>
+      <img src="./insignias/banner-portafolio.svg" alt="Portafolio Cloud Native &amp; Kubernetes — CNCF Medellín"
+        style="width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto 10px;" />
+      <p>Descarga tu tarjeta oficial en alta resolución (1200×630) lista para publicar en LinkedIn, Instagram, WhatsApp
+        o Telegram.</p>
     </header>
 
     <div class="canvas-wrap">
@@ -135,14 +181,19 @@
     <div class="actions">
       <button id="btnDownload" class="btn-download">⬇️ Descargar Tarjeta PNG</button>
       <button id="btnCopy" class="btn-copy">📋 Copiar Texto para LinkedIn</button>
-      <a class="btn btn-linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">🚀 Abrir LinkedIn</a>
-      <a id="btnBack" class="btn btn-back" href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes" target="_blank" rel="noopener">↩️ Volver al Portafolio</a>
+      <a class="btn btn-linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank"
+        rel="noopener">🚀 Abrir LinkedIn</a>
+      <a id="btnBack" class="btn btn-back" href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes"
+        target="_blank" rel="noopener">↩️ Volver al Portafolio</a>
     </div>
 
     <div class="tip">
-      <strong>💡 Tip rápido para LinkedIn:</strong><br/>
-      1. Haz clic en <strong>Descargar Tarjeta PNG</strong> y luego en <strong>Copiar Texto para LinkedIn</strong>.<br/>
-      2. En LinkedIn, pega el texto, <strong>borra y vuelve a escribir <code>@Cloud Native Colombia</code></strong> para seleccionarnos del menú desplegable (<em>Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)</em>) y adjunta la imagen PNG descargada.
+      <strong>💡 Tip rápido para LinkedIn:</strong><br />
+      1. Haz clic en <strong>Descargar Tarjeta PNG</strong> y luego en <strong>Copiar Texto para
+        LinkedIn</strong>.<br />
+      2. En LinkedIn, pega el texto, <strong>borra y vuelve a escribir <code>@Cloud Native Colombia</code></strong> para
+      seleccionarnos del menú desplegable (<em>Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)</em>) y adjunta
+      la imagen PNG descargada.
     </div>
   </div>
 
@@ -160,6 +211,7 @@
     const bitacoras = (params.get('bitacoras') || '0').trim();
     const semanasRaw = (params.get('semanas') || '').trim();
     const semanas = semanasRaw ? semanasRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+    const hasProyectoFinal = params.get('pf') === '1' || Number(xp) >= 600;
     const defaultPortfolioUrl = `https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/${encodeURIComponent(user)}`;
     function sanitizeGithubPortfolioUrl(rawUrl) {
       if (!rawUrl) return defaultPortfolioUrl;
@@ -172,7 +224,7 @@
         ) {
           return parsed.href;
         }
-      } catch (_) {}
+      } catch (_) { }
       return defaultPortfolioUrl;
     }
     const portfolioUrl = sanitizeGithubPortfolioUrl(params.get('portfolio'));
@@ -207,12 +259,12 @@
     const badgesRaw = (params.get('badges') || '').trim();
     const parsedBadges = badgesRaw
       ? badgesRaw.split(',').map(item => {
-          const [wk, st] = item.split(':').map(v => (v || '').trim());
-          if (/^semana-\d{2}$/.test(wk) && VALID_STATES.has(st)) {
-            return { wk, state: st };
-          }
-          return null;
-        }).filter(Boolean)
+        const [wk, st] = item.split(':').map(v => (v || '').trim());
+        if (/^semana-\d{2}$/.test(wk) && VALID_STATES.has(st)) {
+          return { wk, state: st };
+        }
+        return null;
+      }).filter(Boolean)
       : [];
     const badgeList = parsedBadges.length > 0
       ? parsedBadges
@@ -249,6 +301,7 @@
     let avatarImgLoaded = null;
     let rankBadgeImg = null;
     let cncfBadgeImg = null;
+    let proyectoFinalImg = null;
     const weekBadgeImgs = {};
 
     function fitText(text, maxWidth) {
@@ -493,157 +546,165 @@
         ctx.fillText(k.value, bx + 22, by + 86);
       });
 
-      // Insignias KubeCafé strip (7 SVGs)
+      // Insignias KubeCafé strip (7 módulos + Proyecto Final = 8 SVGs)
       ctx.fillStyle = '#94A3B8';
       ctx.font = '700 14px system-ui, -apple-system, sans-serif';
       ctx.fillText('🏅 INSIGNIAS KUBECAFÉ VERIFICADAS:', 56, 384);
 
-      const badgeCount = Math.min(badgeList.length, 7);
+      const stripItems = [
+        ...badgeList.slice(0, 7).map(b => ({ img: weekBadgeImgs[b.wk], locked: b.state === 'bloqueado' })),
+        { img: proyectoFinalImg, locked: !hasProyectoFinal }
+      ];
+      const badgeCount = Math.min(stripItems.length, 8);
       const badgeW = 114;
       const badgeH = 127;
       const availW = W - 112;
       const badgeGap = badgeCount > 1 ? (availW - badgeCount * badgeW) / (badgeCount - 1) : 0;
 
-      badgeList.slice(0, 7).forEach((b, idx) => {
-        const bx = 56 + idx * (badgeW + badgeGap);
-        const by = 400;
-        const bImg = weekBadgeImgs[b.wk];
-        if (bImg) {
-          ctx.save();
-          if (b.state === 'bloqueado') ctx.globalAlpha = 0.55;
-          ctx.drawImage(bImg, bx, by, badgeW, badgeH);
-          ctx.restore();
-        } else {
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
-          roundRect(bx, by, badgeW, badgeH, 12);
-          ctx.fill();
-          ctx.strokeStyle = '#334155';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-      });
+        stripItems.forEach((item, idx) => {
+          const bx = 56 + idx * (badgeW + badgeGap);
+          const by = 400;
+            if (item.img) {
+              ctx.save();
+              if (item.locked) ctx.globalAlpha = 0.45;
+              ctx.drawImage(item.img, bx, by, badgeW, badgeH);
+              ctx.restore();
+            } else {
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
+              roundRect(bx, by, badgeW, badgeH, 12);
+              ctx.fill();
+              ctx.strokeStyle = '#334155';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+            }
+          });
 
-      // Footer with student's personal portfolio URL
-      ctx.fillStyle = '#64748B';
-      ctx.fillRect(56, 548, W - 112, 1);
+        // Footer with student's personal portfolio URL
+        ctx.fillStyle = '#64748B';
+        ctx.fillRect(56, 548, W - 112, 1);
 
-      const verifiedText = 'VERIFICADO • CLOUD NATIVE MEDELLÍN ✓';
-      ctx.font = '800 13.5px system-ui, -apple-system, sans-serif';
-      const verifiedWidth = ctx.measureText(verifiedText).width;
-      const maxUrlWidth = W - 112 - verifiedWidth - 24;
+        const verifiedText = 'VERIFICADO • CLOUD NATIVE MEDELLÍN ✓';
+        ctx.font = '800 13.5px system-ui, -apple-system, sans-serif';
+        const verifiedWidth = ctx.measureText(verifiedText).width;
+        const maxUrlWidth = W - 112 - verifiedWidth - 24;
 
-      const cleanPortfolioUrl = `🔗 ${portfolioUrl.replace(/^https?:\/\//, '')}`;
-      let urlFontSize = 14.5;
-      ctx.font = `700 ${urlFontSize}px system-ui, -apple-system, sans-serif`;
-      while (urlFontSize > 10 && ctx.measureText(cleanPortfolioUrl).width > maxUrlWidth) {
-        urlFontSize -= 0.5;
+        const cleanPortfolioUrl = `🔗 ${portfolioUrl.replace(/^https?:\/\//, '')}`;
+        let urlFontSize = 14.5;
         ctx.font = `700 ${urlFontSize}px system-ui, -apple-system, sans-serif`;
-      }
-      ctx.fillStyle = '#38BDF8';
-      ctx.fillText(cleanPortfolioUrl, 56, 582);
+        while (urlFontSize > 10 && ctx.measureText(cleanPortfolioUrl).width > maxUrlWidth) {
+          urlFontSize -= 0.5;
+          ctx.font = `700 ${urlFontSize}px system-ui, -apple-system, sans-serif`;
+        }
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillText(cleanPortfolioUrl, 56, 582);
 
-      ctx.fillStyle = '#2DD4BF';
-      ctx.font = '800 13.5px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(verifiedText, W - 56, 582);
-      ctx.textAlign = 'left';
-    }
+        ctx.fillStyle = '#2DD4BF';
+        ctx.font = '800 13.5px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(verifiedText, W - 56, 582);
+        ctx.textAlign = 'left';
+      }
 
     // Load same-origin SVG insignias
     const rankKey = getRankPalette(rango).key;
-    const rImg = new Image();
-    rImg.onload = () => { rankBadgeImg = rImg; drawCard(); };
-    rImg.src = `./insignias/rango-${rankKey}.svg`;
+      const rImg = new Image();
+      rImg.onload = () => { rankBadgeImg = rImg; drawCard(); };
+      rImg.src = `./insignias/rango-${rankKey}.svg`;
 
-    const cImg = new Image();
-    cImg.onload = () => { cncfBadgeImg = cImg; drawCard(); };
-    cImg.src = './insignias/cncf-medellin.svg';
+      const cImg = new Image();
+      cImg.onload = () => { cncfBadgeImg = cImg; drawCard(); };
+      cImg.src = './insignias/cncf-medellin.svg';
 
-    badgeList.slice(0, 7).forEach(b => {
-      const wImg = new Image();
-      wImg.onload = () => { weekBadgeImgs[b.wk] = wImg; drawCard(); };
-      wImg.src = `./insignias/${b.wk}-${b.state}.svg`;
-    });
+      const pfImg = new Image();
+      pfImg.onload = () => { proyectoFinalImg = pfImg; drawCard(); };
+      pfImg.src = './insignias/proyecto-final.svg';
 
-    // Load GitHub avatar directly from avatars.githubusercontent.com (avoids github.com 302 CORS block)
-    function loadAvatarWithCors(url, onFail) {
-      const av = new Image();
-      av.crossOrigin = 'anonymous';
-      av.onload = () => { avatarImgLoaded = av; drawCard(); };
-      av.onerror = () => { if (onFail) onFail(); else { avatarImgLoaded = null; drawCard(); } };
-      av.src = url;
-    }
+      badgeList.slice(0, 7).forEach(b => {
+        const wImg = new Image();
+        wImg.onload = () => { weekBadgeImgs[b.wk] = wImg; drawCard(); };
+        wImg.src = `./insignias/${b.wk}-${b.state}.svg`;
+      });
 
-    loadAvatarWithCors(`https://avatars.githubusercontent.com/${encodeURIComponent(user)}?s=200`, async () => {
-      try {
-        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.avatar_url) {
-            loadAvatarWithCors(data.avatar_url, null);
-            return;
+      // Load GitHub avatar directly from avatars.githubusercontent.com (avoids github.com 302 CORS block)
+      function loadAvatarWithCors(url, onFail) {
+        const av = new Image();
+        av.crossOrigin = 'anonymous';
+        av.onload = () => { avatarImgLoaded = av; drawCard(); };
+        av.onerror = () => { if (onFail) onFail(); else { avatarImgLoaded = null; drawCard(); } };
+        av.src = url;
+      }
+
+      loadAvatarWithCors(`https://avatars.githubusercontent.com/${encodeURIComponent(user)}?s=200`, async () => {
+        try {
+          const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.avatar_url) {
+              loadAvatarWithCors(data.avatar_url, null);
+              return;
+            }
           }
-        }
-      } catch {}
-      avatarImgLoaded = null;
-      drawCard();
-    });
-    drawCard();
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
-    }
-
-    document.getElementById('btnDownload').addEventListener('click', () => {
-      try {
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `portafolio-${user}-kubecafe.png`;
-        a.click();
-        showToast('✅ Tarjeta PNG descargada');
-      } catch (e) {
+        } catch { }
         avatarImgLoaded = null;
         drawCard();
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `portafolio-${user}-kubecafe.png`;
-        a.click();
-        showToast('✅ Tarjeta PNG descargada');
-      }
-    });
+      });
+      drawCard();
 
-    document.getElementById('btnCopy').addEventListener('click', async () => {
-      const B = '⠀';
-      const postText = [
-        `☸️ ¡Sigo construyendo mi Portafolio Práctico de Docker y Kubernetes en el workshop "De Cero a Capitán en Kubernetes" con la comunidad Cloud Native Medellín (CNCF)! 🏔️☕`,
-        B,
-        `🎖️ Rango actual: ${rango} (${xp} XP)`,
-        B,
-        `📂 Mi Portafolio de Laboratorios y Bitácora verificada:`,
-        portfolioUrl,
-        B,
-        `Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por este espacio de formación abierta:`,
-        B,
-        `🏢 LinkedIn: https://www.linkedin.com/company/cloud-native-colombia/`,
-        `📸 Instagram: https://www.instagram.com/colombiacloudnative/`,
-        `▶️ YouTube: https://www.youtube.com/@CloudNativeColombia`,
-        `🔗 Capítulo oficial CNCF: https://ocgroups.dev/cncf/group/2majk4r`,
-        B,
-        `#Kubernetes #Docker #CloudNative #DevOps #KubeCafe #CNCFMedellin #OpenSource`
-      ].join('\n');
-
-      try {
-        await navigator.clipboard.writeText(postText);
-        showToast('📋 ¡Texto copiado! Pégalo en LinkedIn');
-      } catch {
-        prompt('Copia este texto para LinkedIn:', postText);
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2600);
       }
-    });
+
+      document.getElementById('btnDownload').addEventListener('click', () => {
+        try {
+          const url = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `portafolio-${user}-kubecafe.png`;
+          a.click();
+          showToast('✅ Tarjeta PNG descargada');
+        } catch (e) {
+          avatarImgLoaded = null;
+          drawCard();
+          const url = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `portafolio-${user}-kubecafe.png`;
+          a.click();
+          showToast('✅ Tarjeta PNG descargada');
+        }
+      });
+
+      document.getElementById('btnCopy').addEventListener('click', async () => {
+        const B = '⠀';
+        const postText = [
+          `☸️ ¡Sigo construyendo mi Portafolio Práctico de Docker y Kubernetes en el workshop "De Cero a Capitán en Kubernetes" con la comunidad Cloud Native Medellín (CNCF)! 🏔️☕`,
+          B,
+          `🎖️ Rango actual: ${rango} (${xp} XP)`,
+          B,
+          `📂 Mi Portafolio de Laboratorios y Bitácora verificada:`,
+          portfolioUrl,
+          B,
+          `Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por este espacio de formación abierta:`,
+          B,
+          `🏢 LinkedIn: https://www.linkedin.com/company/cloud-native-colombia/`,
+          `📸 Instagram: https://www.instagram.com/colombiacloudnative/`,
+          `▶️ YouTube: https://www.youtube.com/@CloudNativeColombia`,
+          `🔗 Capítulo oficial CNCF: https://ocgroups.dev/cncf/group/2majk4r`,
+          B,
+          `#Kubernetes #Docker #CloudNative #DevOps #KubeCafe #CNCFMedellin #OpenSource`
+        ].join('\n');
+
+        try {
+          await navigator.clipboard.writeText(postText);
+          showToast('📋 ¡Texto copiado! Pégalo en LinkedIn');
+        } catch {
+          prompt('Copia este texto para LinkedIn:', postText);
+        }
+      });
   </script>
 </body>
+
 </html>
