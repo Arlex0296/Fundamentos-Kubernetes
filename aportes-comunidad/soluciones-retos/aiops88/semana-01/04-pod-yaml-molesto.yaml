@@ -1,0 +1,18 @@
+# 🚨 RETO 4 (Nivel Ninja): El YAML que el API Server ni siquiera deja entrar 🚨
+# Síntoma: Al hacer 'kubectl apply', Kubernetes rechaza el archivo de inmediato.
+# Pista: Hay 3 errores de estructura y nombres de campos en este archivo. Lee el error que te da la terminal.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-04-sintaxis
+spec:
+  containers:
+    - name: mi-nginx
+      image: nginx:alpine
+      ports:
+        - containerPort: 80
+
+#Cambio Airy: apiVersion v2 no existe para Pod (fase 1: el API Server no sabe qué objeto es y no lee nada más). Pod vive en v1 (kubectl api-resources).
+#imaeg y port no existen en el esquema (fase 2, strict decoding: lista todos los campos desconocidos juntos). Son image y containerPort, y distinguen mayúsculas.
+#La ruta del error sin índices es la ruta para consultar el esquema: kubectl explain pod.spec.containers.ports

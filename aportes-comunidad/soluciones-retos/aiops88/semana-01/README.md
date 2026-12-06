@@ -49,3 +49,12 @@ kubectl describe pod reto-01-imagen
 | `0/1 nodes are available: Insufficient cpu, Insufficient memory` | `kubectl describe pod` → Events | `requests` de 64 CPU y 500Gi superan el `Allocatable` del nodo (14 CPU, ~7.5Gi) |
 
 **Corrección:** `requests` de `cpu: 100m` y `memory: 16Mi`, dimensionados al consumo real de nginx en reposo. El Scheduler decide con la suma de `requests` contra el `Allocatable` del nodo, no con el uso real.
+
+## Reto 04 — YAML rechazado por el API Server
+
+| Fase | Error | Corrección |
+| --- | --- | --- |
+| Resolución de tipo | `no matches for kind "Pod" in version "v2"` | `apiVersion: v1` |
+| Decodificación estricta | `unknown field "imaeg"`, `unknown field "port"` | `image`, `containerPort` |
+
+El API Server valida por fases: un `apiVersion` inexistente detiene el análisis; la decodificación estricta reporta todos los campos desconocidos juntos. La ruta del error, sin índices, es la entrada para `kubectl explain`.
