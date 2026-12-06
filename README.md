@@ -1,7 +1,7 @@
 <div align="center">
 
 # ☸️ De Cero a Capitán en Kubernetes
-### Workshop Práctico de 7 Semanas — Cloud Native Medellín 🏔️☕
+### Workshop Práctico de 7 Semanas + Proyecto Final KubeCafé Express — Cloud Native Medellín 🏔️☕
 
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io/es/)
 [![Cloud Native Medellín CNCF](https://img.shields.io/badge/Comunidad_CNCF-Cloud_Native_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
@@ -30,6 +30,7 @@
 [🧪 Laboratorios Online en iximiuz](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/) •
 [☕ Simulador KubeCafé (Cómo Opera K8s)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) •
 [🎓 Proyecto Final (+250 XP)](./proyecto-final) •
+[🏆 Bonus Comunidad (+250 XP)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml) •
 [🏆 Muro y Portafolios (`ASISTENTES.md`)](./ASISTENTES.md) •
 [📂 Carpeta de Portafolios](./aportes-comunidad/soluciones-retos) •
 [🎓 Guía de Portafolio y Badges](./recursos/portafolio-y-badges.md) •
@@ -43,6 +44,16 @@
 [🛡️ Guía de Trivy](./recursos/guia-trivy-seguridad.md) •
 [🤖 Guía de Ollama](./recursos/guia-ollama-ia-local.md) •
 [📂 Explorador Visual](#directorio-visual) •
+
+**🗺️ Módulos del Curso:**
+[🐳 Sem 00: Docker](./semana-00-fundamentos-docker) •
+[🌱 Sem 01: Pods](./semana-01-arquitectura) •
+[🔄 Sem 02: Deployments](./semana-02-deployments) •
+[🌐 Sem 03: Services & Gateway](./semana-03-services-gateway) •
+[💾 Sem 04: Config & Storage](./semana-04-configuracion-almacenamiento) •
+[🛡️ Sem 05: Salud & Seguridad](./semana-05-operacion-seguridad) •
+[⚓ Sem 06: Helm](./semana-06-helm) •
+[🎓 Proyecto Final: KubeCafé Express](./proyecto-final)
 [🚀 Empezar Ahora](#paso-0-prepara-tu-laboratorio) •
 [🗺️ Mapa de Ruta](#mapa-de-ruta) •
 [🏆 Rangos y Premios](#-rangos-de-navegación-y-puntaje-gamificación)
@@ -82,7 +93,7 @@
 
 > [!NOTE]
 > ☕ **Hilo Conductor del Workshop — KubeCafé (La Analogía del Café):**  
-> Todo lo que aprenderás desde la **Semana 00** hasta la **Semana 06** está conectado mediante la operación de una cafetería de especialidad de alta escala (**KubeCafé**).  
+> Todo lo que aprenderás desde la **Semana 00** hasta la **Semana 06** y el [**🎓 Proyecto Final: KubeCafé Express**](./proyecto-final) está conectado mediante la operación de una cafetería de especialidad de alta escala (**KubeCafé**).  
 > * 🎮 **Simulador Interactivo paso a paso:** [**Abrir Simulador en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`recursos/simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))*  
 > * 📖 Guía interactiva con diagramas y retos: [**☕ Kubernetes explicado con la Analogía del Café (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md)  
 > * 📊 Presentaciones en PDF: [**🐳 Semana 00 — Fundamentos de Docker**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | [**☕ Semana 01 — KubeCafé: De Docker a Kubernetes**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | [**☕ Semana 02 — KubeCafé: De un Pod al Deployment**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | [**☕ Semana 03 — KubeCafé: Services y Gateway API**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | [**💾 Semana 04 — KubeCafé: Configuración y Almacenamiento**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | [**🛡️ Semana 05 — KubeCafé: Operación, Salud y Seguridad**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
