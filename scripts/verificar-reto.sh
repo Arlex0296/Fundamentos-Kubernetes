@@ -102,6 +102,15 @@ else
   echo "❌ Se encontraron ${YAML_ERRORS} archivo(s) YAML con errores."
 fi
 
+# 3c. Validar Proyecto Final si existe la carpeta proyecto-final/
+if [[ -d "${USER_DIR}/proyecto-final" ]] && [[ -z "$FILTER_WEEK" || "$FILTER_WEEK" == "proyecto-final" ]]; then
+  echo ""
+  echo "🎓 Detectada entrega de Proyecto Final; ejecutando verificar-proyecto-final.sh..."
+  if ! "${REPO_ROOT}/proyecto-final/scripts/verificar-proyecto-final.sh" "$GH_USER" "${USER_DIR}/proyecto-final"; then
+    YAML_ERRORS=$((YAML_ERRORS + 1))
+  fi
+fi
+
 # 4. Evaluar retos con el validador oficial de scripts/generar-asistentes.js
 if ! command -v node >/dev/null 2>&1; then
   echo ""

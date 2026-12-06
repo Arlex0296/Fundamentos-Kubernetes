@@ -30,10 +30,13 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 
 > [!TIP]
 > **🤖 Gamificación Automática (+XP y Rangos):** ¡No te preocupes por cambiar tu rango a mano! Nuestro bot de GitHub Actions valida tus soluciones y bitácoras, suma tus XP y actualiza tu medalla en [`ASISTENTES.md`](./ASISTENTES.md):
-> * **+10 XP** por registro inicial • **+10 XP** por cada reto roto validado • **+10 XP Bonus** por cada bitácora semanal.
+> * **+10 XP** registro inicial • **+10 XP** por reto roto • **+10 XP** por bitácora semanal • **+250 XP** por Proyecto Final (`proyecto-final/`) • hasta **+350 XP** en bonus de producción y comunidad (`1,000 XP` máximo).
 > * ⛵ **Marinero (Bronce):** Registro inicial (`10 XP` base).
 > * 🧭 **Timonel K8s (Plata):** **2+ Semanas** completadas al 100%.
-> * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100% + proyecto final.
+> * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100%.
+> * 🏆 **Almirante K8s (💎 Élite):** **7 Semanas + `1,000 XP`** (Proyecto Final + Bonus Producción/Comunidad).
+>
+> 💡 *Si vas a entregar el Proyecto Final, valida tu carpeta antes de abrir PR con `./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario>`.*
 
 ---
 

@@ -26,3 +26,12 @@ Al finalizar esta semana serás capaz de:
 | :--- | :--- | :---: |
 | **`1.ejemplos/`** | 5 laboratorios guiados + Chart oficial `kubecafe-chart/` | [🧪 Abrir Ejemplos](./1.ejemplos/README.md) |
 | **`2.reto-roto/`** | 6 retos prácticos (4 de Charts/Templates + 2 interactivos de CLI y `helm test` — `+60 XP`) | [💥 Abrir Retos Rotos](./2.reto-roto/README.md) |
+
+---
+
+## 🚀 Siguiente paso: `🎓 Proyecto Final — KubeCafé Express (+250 XP)`
+
+¿Ya completaste los retos y el Chart de Helm? Integra **Docker + StatefulSet + NetworkPolicy + Helm + Argo CD GitOps** en tu propia sucursal:
+
+- 👉 [**Abrir Guía del Proyecto Final (`proyecto-final/`)**](../proyecto-final/README.md)
+- 👉 [**Ver Tabla de Posiciones y Portafolios (`ASISTENTES.md`)**](../ASISTENTES.md)

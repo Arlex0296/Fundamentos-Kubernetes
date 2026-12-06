@@ -21,7 +21,7 @@ Cada vez que entregas los **Retos Rotos** de una semana o llenas el [**📔 Form
 
 ### ¿Qué incluye tu Portafolio automáticamente?
 1. **Cabecera profesional con Banner SVG:** Banner oficial Cloud Native Medellín, tu foto de GitHub, rol, rango, motivación y enlaces a LinkedIn/redes.
-2. **Panel de Rango (Bronce / Plata / Oro) y KPIs Verificados por Cloud Native Medellín:** Medallón hexagonal KubeCafé de tu rango, sello del capítulo CNCF Medellín, puntaje **XP**, retos superados y bitácoras.
+2. **Panel de Rango (Bronce / Plata / Oro / Élite) y KPIs Verificados por Cloud Native Medellín:** Medallón hexagonal KubeCafé de tu rango, sello del capítulo CNCF Medellín, puntaje **XP**, retos superados, proyecto final y bitácoras.
 3. **Mapa de Competencias Hexagonal (7 Módulos):** Insignias SVG verificadas con 3 estados (`✓ Verificado`, `⏳ En Progreso`, `🔒 Próximamente`) para `Docker & OCI`, `K8s Pods`, `Deployments`, `Gateway API`, `Config & PV`, `Security RBAC` y `Helm Chart`.
 4. **Tabla de Evidencias con Barra de Progreso:** Progreso visual por semana (`🟩🟩🟩🟩🟩`) y enlaces directos a tu código y bitácoras.
 5. **Visibilidad en el Repositorio Principal:** Al crear tu portafolio, aparece el enlace directo `🎓 Portafolio` bajo tu tarjeta en el mosaico del [README principal](../README.md) y compites por entrar al **Podio Top 5**.
@@ -34,13 +34,15 @@ Puedes copiar cualquiera de estas insignias vectoriales oficiales y pegarlas en 
 
 > 💡 **Recuerda:** Reemplaza `TU-USUARIO` en el enlace final para que al hacer clic sobre la insignia lleve directamente a tu Portafolio Verificado.
 
-### ⚓ Insignias por Rango de Navegación (Bronce, Plata y Oro)
+### ⚓ Insignias por Rango de Navegación y Proyecto Final
 
-| Rango | Vista Previa | Código Markdown (Copiar y Pegar) |
+| Rango / Logro | Vista Previa | Código Markdown (Copiar y Pegar) |
 | :--- | :---: | :--- |
 | **⛵ Marinero**<br><sub>🥉 Bronce (Registro)</sub> | <img src="./insignias/rango-marinero.svg" width="110" alt="Marinero Bronce"/> | `[![Marinero Bronce](https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/recursos/insignias/rango-marinero.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/TU-USUARIO)` |
 | **🧭 Timonel K8s**<br><sub>🥈 Plata (2+ Semanas)</sub> | <img src="./insignias/rango-timonel.svg" width="110" alt="Timonel Plata"/> | `[![Timonel Plata](https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/recursos/insignias/rango-timonel.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/TU-USUARIO)` |
 | **⚓ Capitán K8s**<br><sub>🥇 Oro (7 Semanas)</sub> | <img src="./insignias/rango-capitan.svg" width="110" alt="Capitán Oro"/> | `[![Capitán Oro](https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/recursos/insignias/rango-capitan.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/TU-USUARIO)` |
+| **🏆 Almirante K8s**<br><sub>💎 Élite (7 Semanas + 1,000 XP)</sub> | <img src="./insignias/rango-almirante.svg" width="110" alt="Almirante Élite"/> | `[![Almirante Élite](https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/recursos/insignias/rango-almirante.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/TU-USUARIO)` |
+| **🎓 Proyecto Final**<br><sub>KubeCafé Express (+250 XP)</sub> | <img src="./insignias/proyecto-final.svg" width="110" alt="Proyecto Final KubeCafé"/> | `[![Proyecto Final KubeCafé](https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/recursos/insignias/proyecto-final.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos/TU-USUARIO/proyecto-final)` |
 | **🇨🇴 CNCF Medellín**<br><sub>Capítulo Oficial</sub> | <img src="./insignias/cncf-medellin.svg" width="110" alt="CNCF Medellín"/> | `[![CNCF Medellín](https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/recursos/insignias/cncf-medellin.svg)](https://ocgroups.dev/cncf/group/2majk4r)` |
 
 ### 🧩 Insignias por Módulo Completado

@@ -156,6 +156,35 @@ for (const [id, weekKey, retoId, expected, relPath, content] of REGRESION) {
 const sample = evaluateUserProgress('Arlex0296', official);
 assert(sample && typeof sample.points === 'number' && sample.points >= 10);
 
+// Verificar cálculo de Proyecto Final (+250 XP), Bonus (+350 XP) y rango Almirante K8s (1,000 XP)
+const testUser = 'ci-test-almirante';
+const testBase = path.join(ROOT, 'aportes-comunidad', 'soluciones-retos', testUser);
+try {
+  // Copiar soluciones válidas existentes de criguex para las 7 semanas (400 XP base)
+  const refBase = path.join(ROOT, 'aportes-comunidad', 'soluciones-retos', 'criguex');
+  fs.cpSync(refBase, testBase, { recursive: true });
+  const pfDir = path.join(testBase, 'proyecto-final');
+  fs.mkdirSync(path.join(pfDir, 'evidencias'), { recursive: true });
+  fs.writeFileSync(path.join(pfDir, 'evidencias', 'sello-capitan-k8s.png'), 'png', 'utf8');
+  fs.writeFileSync(path.join(pfDir, 'mi-sucursal.yaml'), 'participant:\n  ownerGithub: "ci-test-almirante"\nhpa:\n  enabled: true\n', 'utf8');
+  fs.writeFileSync(path.join(pfDir, 'argocd-application.yaml'), 'spec:\n  sources:\n    - repoURL: https://github.com/ci-test-almirante/Fundamentos-Kubernetes\n', 'utf8');
+  fs.writeFileSync(path.join(pfDir, 'README.md'), `# Proyecto Final\n${'Respuesta técnica detallada de arquitectura Kubernetes. '.repeat(6)}\n`, 'utf8');
+  fs.writeFileSync(path.join(pfDir, 'bitacora.md'), `# Bitácora\n${'Detalle completo paso a paso de todas las misiones del proyecto final. '.repeat(5)}\n`, 'utf8');
+  fs.writeFileSync(path.join(pfDir, 'comunidad-bonus.json'), JSON.stringify({
+    video_demo_url: 'https://youtu.be/demo',
+    social_post_url: 'https://www.linkedin.com/posts/demo',
+    peer_review_url: 'https://github.com/edwinbermudez91/Fundamentos-Kubernetes/pull/1',
+    contribucion_pr_url: 'https://github.com/edwinbermudez91/Fundamentos-Kubernetes/pull/2'
+  }), 'utf8');
+
+  const almirante = evaluateUserProgress(testUser, official);
+  assert.strictEqual(almirante.hasProyectoFinal, true, 'Debe detectar proyecto-final completo');
+  assert.strictEqual(almirante.points, 1000, `Se esperaban 1000 XP para Almirante, obtuvo ${almirante.points}`);
+  assert(almirante.rango.includes('Almirante'), `Se esperaba rango Almirante, obtuvo ${almirante.rango}`);
+} finally {
+  fs.rmSync(testBase, { recursive: true, force: true });
+}
+
 console.log(
-  `✅ Smoke test OK: ${Object.keys(CHALLENGE_VALIDATORS).length} semanas validadas, archivos rotos rechazados correctamente.`
+  `✅ Smoke test OK: ${Object.keys(CHALLENGE_VALIDATORS).length} semanas validadas, Proyecto Final/Almirante (1,000 XP) OK, archivos rotos rechazados correctamente.`
 );
