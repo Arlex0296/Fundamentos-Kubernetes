@@ -224,6 +224,9 @@
     const ctx = canvas.getContext('2d');
 
     function getRankPalette(r) {
+      if (r.includes('Almirante')) {
+        return { key: 'almirante', tag: '🏆 RANGO ÉLITE • ALMIRANTE K8S', c1: '#A5F3FC', c2: '#06B6D4', bg: '#0E7490' };
+      }
       if (r.includes('Capitán')) {
         return { key: 'capitan', tag: '🥇 RANGO ORO • CAPITÁN K8S', c1: '#FEF08A', c2: '#D97706', bg: '#78350F' };
       }

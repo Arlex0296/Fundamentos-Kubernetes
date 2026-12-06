@@ -80,3 +80,11 @@ semana-04-configuracion-almacenamiento/
    Entra a [`2.reto-roto/README.md`](./2.reto-roto/README.md), reproduce los fallos en tu clúster, repáralos en `aportes-comunidad/soluciones-retos/<tu-usuario>/semana-04/` y envía tu Pull Request.
 3. **Documenta tu bitácora (+10 XP):**
    Usa el [Formulario de Bitácora Semanal](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml) eligiendo `semana-04`.
+
+---
+
+<div align="center">
+
+⬅️ [**Anterior: Semana 03 — Services & Gateway API**](../semana-03-services-gateway/README.md) • 🏠 [Inicio del Workshop](../README.md) • ➡️ [**Siguiente: Semana 05 — Salud & Seguridad**](../semana-05-operacion-seguridad/README.md)
+
+</div>

@@ -30,7 +30,7 @@ body:
     id: semana
     attributes:
       label: "2️⃣ 🗓️ ¿Qué semana estás documentando en tu bitácora?"
-      description: "Selecciona el módulo del workshop sobre el que quieres registrar tu reflexión técnica."
+      description: "Selecciona el módulo del workshop (+10 XP). Para el Proyecto Final (+50 XP), documenta tu archivo proyecto-final/bitacora.md en tu entrega."
       options:
         - "semana-00 — 🐳 Fundamentos de Docker (De Código a Contenedor)"
         - "semana-01 — 🌱 Arquitectura de Kubernetes y Pods"
@@ -38,7 +38,7 @@ body:
         - "semana-03 — 🌐 Redes en K8s: Services y Gateway API"
         - "semana-04 — 💾 Configuración y Datos Persistentes (ConfigMaps, Secrets, PV)"
         - "semana-05 — 🛡️ Salud, Límites y Seguridad (Probes, Quotas, RBAC)"
-        - "semana-06 — 🎓 Empaquetado con Helm y Proyecto Final KubeCafé"
+        - "semana-06 — ⚓ Empaquetado con Helm (Charts y Templates)"
     validations:
       required: true
 

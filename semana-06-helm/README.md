@@ -35,3 +35,11 @@ Al finalizar esta semana serás capaz de:
 
 - 👉 [**Abrir Guía del Proyecto Final (`proyecto-final/`)**](../proyecto-final/README.md)
 - 👉 [**Ver Tabla de Posiciones y Portafolios (`ASISTENTES.md`)**](../ASISTENTES.md)
+
+---
+
+<div align="center">
+
+⬅️ [**Anterior: Semana 05 — Salud & Seguridad**](../semana-05-operacion-seguridad/README.md) • 🏠 [Inicio del Workshop](../README.md) • ➡️ [**Siguiente: 🎓 Proyecto Final KubeCafé Express**](../proyecto-final/README.md)
+
+</div>

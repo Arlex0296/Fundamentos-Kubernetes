@@ -99,3 +99,11 @@ semana-03-services-gateway/
    Entra a [`2.reto-roto/README.md`](./2.reto-roto/README.md), reproduce los fallos en tu clúster, repáralos en tu carpeta de `aportes-comunidad/soluciones-retos/<tu-usuario>/semana-03/` y envía tu Pull Request.
 3. **Documenta tu bitácora (+10 XP):**
    Usa el [Formulario de Bitácora Semanal](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml) eligiendo `semana-03`.
+
+---
+
+<div align="center">
+
+⬅️ [**Anterior: Semana 02 — Deployments**](../semana-02-deployments/README.md) • 🏠 [Inicio del Workshop](../README.md) • ➡️ [**Siguiente: Semana 04 — Config & Almacenamiento**](../semana-04-configuracion-almacenamiento/README.md)
+
+</div>

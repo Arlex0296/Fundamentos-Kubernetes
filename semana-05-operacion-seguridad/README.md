@@ -26,3 +26,11 @@ Al finalizar esta semana serás capaz de:
 | :--- | :--- | :---: |
 | **`1.ejemplos/`** | 6 laboratorios guiados paso a paso (`Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC`, `NetworkPolicy`) | [🧪 Abrir Ejemplos](./1.ejemplos/README.md) |
 | **`2.reto-roto/`** | 4 escenarios reales con errores a diagnosticar (`+40 XP`) | [💥 Abrir Retos Rotos](./2.reto-roto/README.md) |
+
+---
+
+<div align="center">
+
+⬅️ [**Anterior: Semana 04 — Config & Almacenamiento**](../semana-04-configuracion-almacenamiento/README.md) • 🏠 [Inicio del Workshop](../README.md) • ➡️ [**Siguiente: Semana 06 — Empaquetado con Helm**](../semana-06-helm/README.md)
+
+</div>

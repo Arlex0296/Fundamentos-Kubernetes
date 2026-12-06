@@ -203,3 +203,11 @@ En la carpeta [`2.reto-roto/`](./2.reto-roto/README.md) encontrarás 5 desafíos
 | **El archivo no existe dentro del contenedor** | Olvidaste la instrucción `COPY` en el `Dockerfile` o el archivo fue excluido por `.dockerignore`. | Revisa tu `Dockerfile` y valida que la ruta de origen y destino existan. |
 
 
+
+---
+
+<div align="center">
+
+🏠 [Inicio del Workshop](../README.md) • ➡️ [**Siguiente: Semana 01 — Arquitectura & Pods**](../semana-01-arquitectura/README.md)
+
+</div>
