@@ -26,7 +26,7 @@
     </td>
     <td align="center" width="140">
       <sub>⚡ <b>PUNTAJE TOTAL</b></sub><br/>
-      <h3><code>60 XP</code></h3>
+      <h3><code>💎 60 XP</code></h3>
       <sub>Verificado • Cloud Native Medellín</sub>
     </td>
     <td align="center" width="140">
@@ -80,6 +80,7 @@ Cada entrega en este portafolio es validada automáticamente por el motor de int
 | **💾 Semana 04: Configuración y Datos Persistentes**<br/><sub>ConfigMaps, Secrets, PersistentVolumes (PV) y PersistentVolumeClaims (PVC)</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=DrSiker&semana=semana-04+%E2%80%94+%F0%9F%92%BE+Configuraci%C3%B3n+y+Datos+Persistentes+%28ConfigMaps%2C+Secrets%2C+PV%29) |
 | **🛡️ Semana 05: Salud, Límites y Seguridad (RBAC)**<br/><sub>Liveness/Readiness Probes, Resource Requests/Limits y control de acceso RBAC</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=DrSiker&semana=semana-05+%E2%80%94+%F0%9F%9B%A1%EF%B8%8F+Salud%2C+L%C3%ADmites+y+Seguridad+%28Probes%2C+Quotas%2C+RBAC%29) |
 | **⚓ Semana 06: Empaquetado y Despliegues con Helm**<br/><sub>Helm Charts, Go templates, values.yaml, helm lint/test y rollbacks</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=DrSiker&semana=semana-06+%E2%80%94+%F0%9F%8E%93+Empaquetado+con+Helm+y+Proyecto+Final+KubeCaf%C3%A9) |
+| **🎓 Proyecto Final: KubeCafé Express**<br/><sub>Docker + StatefulSet + NetworkPolicy + Helm + Argo CD GitOps</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente (+250 XP)</sub> | [🚀 Iniciar](../../../proyecto-final/README.md) | [📝 Plantilla](../../../proyecto-final/bitacora.md) |
 
 ---
 

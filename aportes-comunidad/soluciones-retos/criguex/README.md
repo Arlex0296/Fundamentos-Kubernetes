@@ -26,7 +26,7 @@
     </td>
     <td align="center" width="140">
       <sub>⚡ <b>PUNTAJE TOTAL</b></sub><br/>
-      <h3><code>400 XP</code></h3>
+      <h3><code>💎 400 XP</code></h3>
       <sub>Verificado • Cloud Native Medellín</sub>
     </td>
     <td align="center" width="140">
@@ -80,6 +80,7 @@ Cada entrega en este portafolio es validada automáticamente por el motor de int
 | **💾 Semana 04: Configuración y Datos Persistentes**<br/><sub>ConfigMaps, Secrets, PersistentVolumes (PV) y PersistentVolumeClaims (PVC)</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>5/5</b> · <code>+50 XP</code></sub> | [📂 Código](./semana-04) | [📔 Leer](./semana-04/bitacora.md) |
 | **🛡️ Semana 05: Salud, Límites y Seguridad (RBAC)**<br/><sub>Liveness/Readiness Probes, Resource Requests/Limits y control de acceso RBAC</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>4/4</b> · <code>+40 XP</code></sub> | [📂 Código](./semana-05) | [📔 Leer](./semana-05/bitacora.md) |
 | **⚓ Semana 06: Empaquetado y Despliegues con Helm**<br/><sub>Helm Charts, Go templates, values.yaml, helm lint/test y rollbacks</sub> | 🟩🟩🟩🟩🟩<br/><sub>✅ <b>6/6</b> · <code>+60 XP</code></sub> | [📂 Código](./semana-06) | [📔 Leer](./semana-06/bitacora.md) |
+| **🎓 Proyecto Final: KubeCafé Express**<br/><sub>Docker + StatefulSet + NetworkPolicy + Helm + Argo CD GitOps</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente (+250 XP)</sub> | [🚀 Iniciar](../../../proyecto-final/README.md) | [📝 Plantilla](../../../proyecto-final/bitacora.md) |
 
 ---
 

@@ -1561,6 +1561,21 @@ function generateStudentPortfolioReadme(student, evalResult) {
     return `| **${meta.title}**<br/><sub>${meta.skills}</sub> | ${progressCell} | ${folderLink} | ${bitacoraLink} |`;
   });
 
+  const pfDir = path.join(userDir, 'proyecto-final');
+  const pfHasBitacora = fs.existsSync(path.join(pfDir, 'bitacora.md')) && fs.readFileSync(path.join(pfDir, 'bitacora.md'), 'utf8').trim().length > 200;
+  const pfProgressCell = evalResult.hasProyectoFinal
+    ? `${'🟩'.repeat(5)}<br/><sub>✅ <b>1/1</b> · <code>+200 XP</code></sub>`
+    : `⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente (+250 XP)</sub>`;
+  const pfEvidenceLink = evalResult.hasProyectoFinal
+    ? `[📂 Código](./proyecto-final/README.md)`
+    : `[🚀 Iniciar](../../../proyecto-final/README.md)`;
+  const pfBitacoraLink = pfHasBitacora
+    ? `[📔 Leer (+50 XP)](./proyecto-final/bitacora.md)`
+    : `[📝 Plantilla](../../../proyecto-final/bitacora.md)`;
+  tableRows.push(
+    `| **🎓 Proyecto Final: KubeCafé Express**<br/><sub>Docker + StatefulSet + NetworkPolicy + Helm + Argo CD GitOps</sub> | ${pfProgressCell} | ${pfEvidenceLink} | ${pfBitacoraLink} |`
+  );
+
   // Listar bitácoras escritas para mostrarlas destacadas
   const bitacoraItems = evalResult.detailedReport
     .filter(r => r.hasBitacora)
@@ -1568,6 +1583,11 @@ function generateStudentPortfolioReadme(student, evalResult) {
       const meta = WEEK_METADATA[r.weekKey] || { title: r.weekKey };
       return `- 📔 **[${meta.title}](./${r.weekDirName}/bitacora.md)** *(+10 XP Bonus)* — *Reflexión técnica, diagnóstico de errores y comandos practicados.*`;
     });
+  if (pfHasBitacora) {
+    bitacoraItems.push(
+      `- 📔 **[🎓 Proyecto Final: KubeCafé Express](./proyecto-final/bitacora.md)** *(+50 XP)* — *Integración E2E: Docker, StatefulSet, NetworkPolicy, Helm y Argo CD GitOps.*`
+    );
+  }
 
   const nextMissingBitacora = evalResult.detailedReport.find(r => !r.hasBitacora);
   const quickBitacoraUrl = buildBitacoraIssueUrl(user, nextMissingBitacora ? nextMissingBitacora.weekKey : 'semana-01');
@@ -1614,7 +1634,7 @@ ${socialLinksBar.join(' ')}
     </td>
     <td align="center" width="140">
       <sub>⚡ <b>PUNTAJE TOTAL</b></sub><br/>
-      <h3><code>${points} XP</code></h3>
+      <h3><code>💎 ${points} XP</code></h3>
       <sub>Verificado • Cloud Native Medellín</sub>
     </td>
     <td align="center" width="140">
