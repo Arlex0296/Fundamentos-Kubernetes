@@ -16,3 +16,13 @@ El ReplicaSet mantiene la cantidad de réplicas contando los Pods que coinciden 
 | `selector does not match template labels` | `matchLabels: app=cafeteriamovil-api` contra `labels: app=etiqueta-equivocada-web` |
 
 **Corrección:** etiqueta del template alineada al selector (`app: cafeteriamovil-api`). Se corrige el template porque el selector de un Deployment existente es inmutable y otros recursos (Services) seleccionan por esa etiqueta. Verificado con `kubectl get deployment,replicaset,pods --show-labels` (3 réplicas) y autorreparación al eliminar un Pod.
+
+## Reto 02 — Imagen inexistente y rollback
+
+| Evidencia | Diagnóstico |
+| --- | --- |
+| `0/3 READY`, Pods en `ImagePullBackOff` | `image: nginx:version-fantasma-prod-999` no existe en el registry |
+| `rollout status` → `timed out waiting for the condition` | El rollout nunca alcanza réplicas disponibles |
+| `rollout history` → solo revisión 1 | No existe una revisión sana previa a la cual volver |
+
+**Corrección:** roll forward a `nginx:alpine`. `rollout undo` no aplica porque la única revisión era la defectuosa. Verificado con `kubectl rollout status` (`successfully rolled out`) y `kubectl rollout history` (revisión 2). Cada revisión corresponde a un ReplicaSet: el anterior queda escalado a 0 y es el que permite un rollback posterior.
