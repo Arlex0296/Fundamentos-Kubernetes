@@ -26,6 +26,7 @@ services:
       DB_USER: kubecafe
       DB_PASSWORD: kubecafe-db-pass
       API_KEY: kubecafe-dev-key
+      INTERNAL_API_KEY: kubecafe-internal-dev-key
       CAFE_NAME: "KubeCafé Express (Docker Compose)"
       CITY: "Medellín"
       OWNER_GITHUB: "edwinbermudez91"
@@ -44,7 +45,7 @@ services:
       - kubecafe-caja
     environment:
       CAJA_URL: "http://kubecafe-caja:8000"
-      API_KEY: kubecafe-dev-key
+      INTERNAL_API_KEY: kubecafe-internal-dev-key
       PREP_SECONDS: "3"
 
   kubecafe-mostrador:
@@ -52,6 +53,8 @@ services:
     image: kubecafe-mostrador:1.0.0
     depends_on:
       - kubecafe-caja
+    environment:
+      API_KEY: kubecafe-dev-key
     ports:
       - "8080:8080"
 

@@ -2,7 +2,7 @@ import hmac
 import json
 import os
 import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pg8000.dbapi
 
 DB_HOST = os.getenv("DB_HOST", "kubecafe-bodega-db")
@@ -37,6 +37,7 @@ def get_conn():
         database=DB_NAME,
         user=DB_USER,
         password=DB_PASSWORD,
+        timeout=5,
     )
 
 
@@ -359,4 +360,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     ensure_schema()
-    HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()

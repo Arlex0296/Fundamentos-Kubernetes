@@ -50,6 +50,10 @@ spec:
             matchLabels:
               app: kubecafe-barista
               release: {{ .Release.Name }}
+        - podSelector:
+            matchLabels:
+              app: kubecafe-test
+              release: {{ .Release.Name }}
       ports:
         - protocol: TCP
           port: 8000
@@ -77,6 +81,7 @@ spec:
         values:
           - kubecafe-mostrador
           - kubecafe-barista
+          - kubecafe-test
   policyTypes:
     - Egress
   egress:
@@ -88,6 +93,27 @@ spec:
       ports:
         - protocol: TCP
           port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-allow-test-to-mostrador
+spec:
+  podSelector:
+    matchLabels:
+      app: kubecafe-test
+      release: {{ .Release.Name }}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: kubecafe-mostrador
+              release: {{ .Release.Name }}
+      ports:
+        - protocol: TCP
+          port: 8080
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

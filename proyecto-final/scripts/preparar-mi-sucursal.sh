@@ -10,6 +10,11 @@ if [[ -z "$USER_GH" ]]; then
   exit 1
 fi
 
+if [[ ! "$USER_GH" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$ ]]; then
+  echo "❌ Usuario de GitHub inválido: '$USER_GH' (solo letras, números y guiones)."
+  exit 1
+fi
+
 TARGET_DIR="${OUT_DIR_OVERRIDE:-$REPO_ROOT/aportes-comunidad/soluciones-retos/$USER_GH/proyecto-final}"
 
 python3 - "$REPO_ROOT" "$USER_GH" "$TARGET_DIR" <<'PYEOF'
