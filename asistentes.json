@@ -165,6 +165,16 @@
     "motivacion": "El conocimiento es la clave para mi avance tanto profesional como laboral."
   },
   {
+    "github": "aiops88",
+    "nombre": "Airy Nieves",
+    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
+    "linkedin": "https://www.linkedin.com/in/airy-nc/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 110,
+    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
+  },
+  {
     "github": "StivenMunera",
     "nombre": "Stiven Munera",
     "rol": "FullStack Developer Jr",
@@ -173,16 +183,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 100,
     "motivacion": "Aprender todo estos temas de performance y escalabilidad"
-  },
-  {
-    "github": "aiops88",
-    "nombre": "Airy Nieves",
-    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
-    "linkedin": "https://www.linkedin.com/in/airy-nc/",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 70,
-    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
   },
   {
     "github": "jujo23z",
