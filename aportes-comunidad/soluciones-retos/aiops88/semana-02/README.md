@@ -26,3 +26,13 @@ El ReplicaSet mantiene la cantidad de réplicas contando los Pods que coinciden 
 | `rollout history` → solo revisión 1 | No existe una revisión sana previa a la cual volver |
 
 **Corrección:** roll forward a `nginx:alpine`. `rollout undo` no aplica porque la única revisión era la defectuosa. Verificado con `kubectl rollout status` (`successfully rolled out`) y `kubectl rollout history` (revisión 2). Cada revisión corresponde a un ReplicaSet: el anterior queda escalado a 0 y es el que permite un rollback posterior.
+
+## Reto 03 — Estrategia de rollout inválida
+
+| Evidencia | Diagnóstico |
+| --- | --- |
+| `strict decoding error: unknown field "spec.strategy.maxSurge"` | `maxSurge` y `maxUnavailable` fuera del bloque `rollingUpdate` |
+| `type: Rollingupdates` | Valor inválido: solo se admiten `RollingUpdate` o `Recreate` (sensible a mayúsculas) |
+| `error converting YAML to JSON: did not find expected key` (intermedio) | Campos indentados bajo un escalar, sin la clave padre `rollingUpdate:`. Lo rechaza kubectl antes de enviarlo |
+
+**Corrección:** `type: RollingUpdate` con `rollingUpdate.maxSurge: 1` y `rollingUpdate.maxUnavailable: 0`: durante una actualización se crea un Pod nuevo antes de retirar uno viejo, sin bajar de 2 réplicas disponibles. El API Server valida por fases: primero la decodificación (campos inexistentes), después los valores. Verificado con `kubectl rollout status` (`successfully rolled out`).
