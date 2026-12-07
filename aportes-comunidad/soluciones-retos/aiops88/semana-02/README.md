@@ -36,3 +36,12 @@ El ReplicaSet mantiene la cantidad de réplicas contando los Pods que coinciden 
 | `error converting YAML to JSON: did not find expected key` (intermedio) | Campos indentados bajo un escalar, sin la clave padre `rollingUpdate:`. Lo rechaza kubectl antes de enviarlo |
 
 **Corrección:** `type: RollingUpdate` con `rollingUpdate.maxSurge: 1` y `rollingUpdate.maxUnavailable: 0`: durante una actualización se crea un Pod nuevo antes de retirar uno viejo, sin bajar de 2 réplicas disponibles. El API Server valida por fases: primero la decodificación (campos inexistentes), después los valores. Verificado con `kubectl rollout status` (`successfully rolled out`).
+
+## Reto 04 — apiVersion incompatible e indentación fuera de esquema
+
+| Evidencia | Diagnóstico |
+| --- | --- |
+| `resource mapping not found ... no matches for kind "Deployment" in version "v1"` | kubectl no encuentra el tipo en el catálogo del API Server: Deployment pertenece a `apps/v1` |
+| `strict decoding error: unknown field "containers", unknown field "template"` | Campos sin prefijo de ruta = ubicados en la raíz del objeto |
+
+**Corrección:** `apiVersion: apps/v1`; `template` indentado dentro de `spec` y `containers` dentro de `template.spec`. El YAML era sintácticamente válido, por eso no hubo `error converting YAML to JSON` como sugería el enunciado: el problema era de esquema. Se corrigió en dos pasos para observar cada fase por separado. Verificado con `kubectl rollout status` (`successfully rolled out`) y 2/2 READY.
