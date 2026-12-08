@@ -310,34 +310,42 @@ Sigue estos pasos desde la carpeta `proyecto-final/`:
 #### 2. Valida y despliega el Helm Chart:
 
 ```bash
-# 2. Valida la sintaxis y el renderizado del Helm Chart con tu mi-sucursal.yaml
+# Valida la sintaxis y el renderizado del Helm Chart con tu mi-sucursal.yaml
 helm lint ./chart/kubecafe-express
 helm template kubecafe ./chart/kubecafe-express \
   -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml >/dev/null
 echo "✅ Chart válido"
+```
 
-# 3A. Despliega en Kind (imágenes locales):
-helm upgrade --install kubecafe ./chart/kubecafe-express \
-  --namespace kubecafe-express \
-  --create-namespace \
-  -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml
+- **🅰️ Opción A — Despliega en Kind (imágenes locales):**
+  ```bash
+  helm upgrade --install kubecafe ./chart/kubecafe-express \
+    --namespace kubecafe-express \
+    --create-namespace \
+    -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml
+  ```
 
-# 3B. (Solo si usas iximiuz Labs sin haber editado mi-sucursal.yaml todavía):
-# helm upgrade --install kubecafe ./chart/kubecafe-express \
-#   --namespace kubecafe-express \
-#   --create-namespace \
-#   -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml \
-#   --set caja.image.repository=registry.iximiuz.com/kubecafe-caja \
-#   --set barista.image.repository=registry.iximiuz.com/kubecafe-barista \
-#   --set mostrador.image.repository=registry.iximiuz.com/kubecafe-mostrador
+- **🅱️ Opción B — Despliega en iximiuz Labs (`registry.iximiuz.com`):**
+  ```bash
+  helm upgrade --install kubecafe ./chart/kubecafe-express \
+    --namespace kubecafe-express \
+    --create-namespace \
+    -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml \
+    --set caja.image.repository=registry.iximiuz.com/kubecafe-caja \
+    --set barista.image.repository=registry.iximiuz.com/kubecafe-barista \
+    --set mostrador.image.repository=registry.iximiuz.com/kubecafe-mostrador
+  ```
 
-# 4. Espera a que el StatefulSet de PostgreSQL y los Deployments estén listos
+#### 3. Verifica el despliegue y ejecuta `helm test`:
+
+```bash
+# Espera a que el StatefulSet de PostgreSQL y los Deployments estén listos
 kubectl rollout status statefulset/kubecafe-bodega-db -n kubecafe-express --timeout=120s
 kubectl rollout status deployment/kubecafe-caja -n kubecafe-express --timeout=120s
 kubectl rollout status deployment/kubecafe-barista -n kubecafe-express --timeout=120s
 kubectl rollout status deployment/kubecafe-mostrador -n kubecafe-express --timeout=120s
 
-# 5. Inspecciona todos los recursos creados (StatefulSet, Pods, PVC->PV->SC, NetPol, PDB, Quota)
+# Inspecciona todos los recursos creados (StatefulSet, Pods, PVC->PV->SC, NetPol, PDB, Quota)
 kubectl get sts,pods,svc,pvc,pv,sc,netpol,pdb,resourcequota -n kubecafe-express
 
 # 6. Ejecuta la prueba automatizada de Helm (valida /ready, /metrics y /api/inspection bajo NetworkPolicy)
