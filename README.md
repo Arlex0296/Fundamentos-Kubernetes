@@ -303,21 +303,21 @@
     </td>
     <td align="center" width="175">
       <b>🥉 #3</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Portafolio de Fernando Avila (@RAVILA28)">
+        <img src="https://github.com/RAVILA28.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="RAVILA28"/><br/>
+        <b>Fernando Avila</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md"><b>🎓 Ver Portafolio</b></a>
+    </td>
+    <td align="center" width="175">
+      <b>🏅 #4</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Portafolio de Santiago Sanchez (@santiagoalex)">
         <img src="https://github.com/santiagoalex.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <b>Santiago Sanchez</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md"><b>🎓 Ver Portafolio</b></a>
-    </td>
-    <td align="center" width="175">
-      <b>🏅 #4</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Portafolio de Fernando Avila (@RAVILA28)">
-        <img src="https://github.com/RAVILA28.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="RAVILA28"/><br/>
-        <b>Fernando Avila</b>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>290 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md"><b>🎓 Ver Portafolio</b></a>
     </td>
     <td align="center" width="175">
       <b>🏅 #5</b><br/>
@@ -756,20 +756,20 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 330 XP">
+        <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
+        <sub><b>🥉 Fernando Avila</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Santiago Sanchez (@santiagoalex) — 310 XP">
         <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
-        <sub><b>🥉 Santiago Sanchez</b></sub>
+        <sub><b>Santiago Sanchez</b></sub>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 290 XP">
-        <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
-        <sub><b>Fernando Avila</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>290 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 280 XP">
