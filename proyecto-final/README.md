@@ -427,90 +427,59 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 > **Verifica que tus imágenes apunten a Harbor en `mi-sucursal.yaml` antes de hacer `git push`:**
 > Argo CD lee `mi-sucursal.yaml` directamente desde GitHub. Si completaste [**`registry/install-harbor.md`**](./registry/install-harbor.md) en Misión 3, confirma que `mi-sucursal.yaml` ya tiene `image.repository` apuntando a `<NODE_IP>:30002/kubecafe/kubecafe-*` *(con `image:` anidado dentro del `barista:` existente, sin duplicar la clave)* y que el proyecto `kubecafe` en Harbor es **público**. Si usas Kind local sin Harbor, confirma que ejecutaste `kind load docker-image ...`.
 
-1. **Sube tu carpeta de proyecto final a tu Fork** antes de conectar Argo CD (Argo CD lee desde GitHub, no desde tu disco local):
+#### 1. Sube tu carpeta de proyecto final a tu Fork
+*(Argo CD lee desde GitHub, no desde tu disco local)*:
 
-   <details>
-   <summary>🔐 <b>¿Estás en iximiuz Labs (<code>dev-machine</code>) y Git te pide usuario/contraseña? Autentícate en 15 seg sin crear tokens</b></summary>
-   <br>
+<details>
+<summary>🔐 <b>¿Estás en iximiuz Labs (<code>dev-machine</code>) y Git te pide usuario/contraseña? Autentícate en 15 seg sin crear tokens</b></summary>
+<br>
 
-   1. Instala GitHub CLI (`gh`) si aún no está instalado:
-      ```bash
-      command -v gh >/dev/null || (sudo apt-get update && sudo apt-get install -y gh)
-      ```
-   2. Inicia el flujo por navegador:
-      ```bash
-      gh auth login -h github.com -p https --web
-      ```
-      - Si pregunta `Authenticate Git with your GitHub credentials?` escribe **`Y`** y presiona `Enter`.
-      - En pantalla aparecerá un código temporal de 8 caracteres (ej. **`1234-ABCD`**). **Cópialo**.
-   3. Abre en el navegador de tu computador: **[`https://github.com/login/device`](https://github.com/login/device)**
-   4. Pega el código de 8 caracteres, haz clic en **Continue** y luego en **Authorize github**.
-   5. De vuelta en la terminal de `dev-machine`, enlaza Git con `gh` y configura tu identidad de commit:
-      ```bash
-      gh auth setup-git
-      git config user.name "TU-USUARIO-GITHUB"
-      git config user.email "tu-correo@ejemplo.com"
-      ```
-   *(Al apagar el playground la VM temporal se destruye automáticamente; si deseas revocar el acceso antes, puedes hacerlo en GitHub → Settings → Applications → Authorized OAuth Apps).*
-
-   </details>
-
-   > [!CAUTION]
-   > **¡No copies `TU-USUARIO-GITHUB` literal!** Reemplázalo por tu usuario real de GitHub en `git add aportes-comunidad/soluciones-retos/<TU-USUARIO>/proyecto-final/`. Si tu Fork remoto tiene commits nuevos, ejecuta `git pull --rebase origin main` antes de `git push`.
-
+1. Instala GitHub CLI (`gh`) si aún no está instalado:
    ```bash
-   # Vuelve a la raíz del repositorio (en Misión 2 entraste a proyecto-final/)
-   cd "$(git rev-parse --show-toplevel)"
-   git status
-   git add aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/
-   git commit -m "feat(proyecto-final): inicializar mi sucursal KubeCafé Express"
-   git pull --rebase origin main
-   git push origin main
+   command -v gh >/dev/null || (sudo apt-get update && sudo apt-get install -y gh)
    ```
-   > 💡 Si estás trabajando en una rama distinta a `main`, cambia `targetRevision: main` por el nombre de tu rama dentro de `argocd-application.yaml` antes de aplicarlo.
-
-2. **Limpia el release manual de Helm (recomendado para una adopción limpia por Argo CD):**
+2. Inicia el flujo por navegador:
    ```bash
-   helm uninstall kubecafe -n kubecafe-express
+   gh auth login -h github.com -p https --web
    ```
-   *(El `PVC` del `StatefulSet` no se borra al desinstalar el release, por lo que tus datos pueden persistir si reutilizas el namespace).*
-
-3. **Instala Argo CD (y sus CRDs) antes de aplicar tu `AppProject`:**
-
-   > [!IMPORTANT]
-   > **¿Vas a usar la guía detallada externa?** Abre [**`gitops/install-argocd.md`**](./gitops/install-argocd.md), **ejecuta todos sus pasos (instalación, NodePort, AppProject y pruebas)** y luego **vuelve aquí** para continuar con la **Misión 6**. Si prefieres hacerlo directo aquí abajo, ejecuta los pasos 3, 4 y 5 en orden:
+   - Si pregunta `Authenticate Git with your GitHub credentials?` escribe **`Y`** y presiona `Enter`.
+   - En pantalla aparecerá un código temporal de 8 caracteres (ej. **`1234-ABCD`**). **Cópialo**.
+3. Abre en el navegador de tu computador: **[`https://github.com/login/device`](https://github.com/login/device)**
+4. Pega el código de 8 caracteres, haz clic en **Continue** y luego en **Authorize github**.
+5. De vuelta en la terminal de `dev-machine`, enlaza Git con `gh` y configura tu identidad de commit:
    ```bash
-   # 1. Crea el namespace e instala Argo CD + CRDs oficiales (--server-side evita límite de tamaño de anotaciones en CRDs)
-   kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
-   kubectl apply --server-side --force-conflicts -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-   kubectl wait --for=condition=Available deployment/argocd-server -n argocd --timeout=5m
-   kubectl wait --for=condition=Available deployment/argocd-repo-server -n argocd --timeout=3m
-   kubectl get crd | grep argoproj
+   gh auth setup-git
+   git config user.name "TU-USUARIO-GITHUB"
+   git config user.email "tu-correo@ejemplo.com"
    ```
+*(Al apagar el playground la VM temporal se destruye automáticamente; si deseas revocar el acceso antes, puedes hacerlo en GitHub → Settings → Applications → Authorized OAuth Apps).*
 
-4. **Expone la UI de Argo CD por `NodePort` (puerto HTTP `80`) y obtén la contraseña de `admin`:**
-   *(Importante: habilita `server.insecure: "true"` y toma el `nodePort` del puerto `80`, no el `443`, para evitar `ERR_TOO_MANY_REDIRECTS` al usar **Expose HTTP(S) Ports**. Más detalles en [**`gitops/install-argocd.md`**](./gitops/install-argocd.md))*
-   ```bash
-   kubectl patch configmap argocd-cmd-params-cm -n argocd --type merge -p '{"data":{"server.insecure":"true"}}'
-   kubectl rollout restart deployment argocd-server -n argocd && kubectl rollout status deployment argocd-server -n argocd
-   kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
-   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-   export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==80)].nodePort}')
-   echo "🐙 Argo CD UI: http://$NODE_IP:$ARGO_PORT (NodePort HTTP: $ARGO_PORT)"
-   kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
-   ```
+</details>
 
-5. **Aplica el `AppProject` y tu `Application`** *(recuerda cambiar `TU-USUARIO-GITHUB` por tu usuario)*:
-   ```bash
-   kubectl apply -f proyecto-final/gitops/argocd-project.yaml
-   kubectl apply -f aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/argocd-application.yaml
-   kubectl get applications -n argocd
-   ```
-   - Espera a que aparezca **`Synced`** y **`Healthy`** en verde.
+> [!CAUTION]
+> **¡No copies `TU-USUARIO-GITHUB` literal!** Reemplázalo por tu usuario real de GitHub en `git add aportes-comunidad/soluciones-retos/<TU-USUARIO>/proyecto-final/`. Si tu Fork remoto tiene commits nuevos, ejecuta `git pull --rebase origin main` antes de `git push`.
 
-6. **Ejecuta las 2 pruebas de GitOps** documentadas en [`gitops/install-argocd.md`](./gitops/install-argocd.md):
-   - **Prueba A (`Auto-Sync`):** cambia `barista.replicaCount: 3` en tu `mi-sucursal.yaml`, haz `git commit && git push` a tu Fork y observa cómo Argo CD escala automáticamente a 3 Pods.
-   - **Prueba B (`Self-Heal`):** borra a mano `kubectl delete deployment kubecafe-mostrador -n kubecafe-express` y observa cómo Argo CD lo recrea automáticamente en segundos.
+```bash
+# Vuelve a la raíz del repositorio (en Misión 2 entraste a proyecto-final/)
+cd "$(git rev-parse --show-toplevel)"
+git status
+git add aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/
+git commit -m "feat(proyecto-final): inicializar mi sucursal KubeCafé Express"
+git pull --rebase origin main
+git push origin main
+```
+> 💡 Si estás trabajando en una rama distinta a `main`, cambia `targetRevision: main` por el nombre de tu rama dentro de `argocd-application.yaml` antes de aplicarlo.
+
+#### 2. Limpia el release manual de Helm
+*(Recomendado para una adopción limpia por Argo CD; el `PVC` del `StatefulSet` no se borra al desinstalar el release, por lo que tus datos pueden persistir si reutilizas el namespace).*
+```bash
+helm uninstall kubecafe -n kubecafe-express
+```
+
+#### 3. Instala Argo CD, conecta tu Fork y ejecuta las pruebas GitOps
+
+> [!IMPORTANT]
+> **Guía completa de Argo CD:** Abre [**`gitops/install-argocd.md`**](./gitops/install-argocd.md), **ejecuta todos sus pasos** (instalar Argo CD + CRDs con `--server-side`, exponer `NodePort` HTTP `80` con `server.insecure: "true"`, aplicar `AppProject` + `Application` y validar las 2 pruebas `Auto-Sync` y `Self-Heal`) y luego **vuelve aquí** para continuar con la **Misión 6**.
 
 ---
 
