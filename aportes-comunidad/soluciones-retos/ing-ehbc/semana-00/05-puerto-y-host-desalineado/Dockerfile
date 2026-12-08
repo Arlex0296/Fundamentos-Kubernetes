@@ -26,6 +26,6 @@ COPY --chown=appuser:appgroup app.py .
 USER appuser
 
 # ❌ Pista: ¿El puerto aquí y en app.py coinciden?
-EXPOSE 5000
+EXPOSE 8080
 
 CMD ["python", "app.py"]
