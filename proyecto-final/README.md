@@ -455,14 +455,18 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 >   export KIND_CLUSTER=$(kind get clusters | head -n 1)
 >   kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"
 >   ```
-> - **🅱️ iximiuz Labs (`registry.iximiuz.com`):** en la Misión 3 usaste `--set`, pero **Argo CD lee `mi-sucursal.yaml` desde GitHub**. Agrega estas líneas al final de tu `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` (y confirma que hiciste `docker push` en Misión 3) antes de subir tus cambios:
+> - **🅱️ iximiuz Labs (`registry.iximiuz.com`):** en la Misión 3 usaste `--set`, pero **Argo CD lee `mi-sucursal.yaml` desde GitHub**. Actualiza tu `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` antes de subir tus cambios *(nota: `barista:` **ya existe** con `replicaCount: 1`, agrega `image:` dentro de ese mismo bloque sin duplicar `barista:`, y añade `caja:` y `mostrador:` al final)*:
 >   ```yaml
+>   barista:
+>     replicaCount: 1
+>     image:
+>       repository: "registry.iximiuz.com/kubecafe-barista"
+>
+>   # ... (networkPolicy y pdb existentes) ...
+>
 >   caja:
 >     image:
 >       repository: "registry.iximiuz.com/kubecafe-caja"
->   barista:
->     image:
->       repository: "registry.iximiuz.com/kubecafe-barista"
 >   mostrador:
 >     image:
 >       repository: "registry.iximiuz.com/kubecafe-mostrador"
