@@ -71,17 +71,40 @@ Para no quemar direcciones IP en tu `mi-sucursal.yaml` de GitHub, usaremos el DN
 
 ### B. `containerd` en los nodos del clúster (`harbor.local:30002` ➔ `$NODE_IP:30002`)
 
+> [!NOTE]
+> Por defecto, `containerd` puede tener `config_path = ""` en `/etc/containerd/config.toml` e ignorar `/etc/containerd/certs.d/`. Por eso debemos crear `hosts.toml`, habilitar `config_path = "/etc/containerd/certs.d"` y reiniciar `containerd` en cada nodo.
+
 - **🅰️ Si usas Kind (Local):**
   ```bash
   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
   for node in $(kind get nodes --name "$(kind get clusters | head -n 1)"); do
-    docker exec "$node" mkdir -p "/etc/containerd/certs.d/harbor.local:30002"
-    docker exec -i "$node" tee "/etc/containerd/certs.d/harbor.local:30002/hosts.toml" >/dev/null <<EOF
-  server = "http://${NODE_IP}:30002"
-  [host."http://${NODE_IP}:30002"]
-    capabilities = ["pull", "resolve"]
+    docker exec "$node" bash -c "
+      sed -i '/harbor\.local/d' /etc/hosts
+      echo '${NODE_IP} harbor.local' >> /etc/hosts
+      mkdir -p /etc/containerd/certs.d/harbor.local:30002
+      cat <<TOML > /etc/containerd/certs.d/harbor.local:30002/hosts.toml
+  server = \"http://${NODE_IP}:30002\"
+  [host.\"http://${NODE_IP}:30002\"]
+    capabilities = [\"pull\", \"resolve\"]
     skip_verify = true
-  EOF
+  TOML
+      if ! grep -q 'config_path = \"/etc/containerd/certs.d\"' /etc/containerd/config.toml 2>/dev/null; then
+        python3 -c '
+  import os, re
+  p = \"/etc/containerd/config.toml\"
+  txt = open(p).read() if os.path.exists(p) else \"\"
+  sec = \"[plugins.\\\"io.containerd.grpc.v1.cri\\\".registry]\"
+  if re.search(r\"^\s*config_path\s*=.*$\", txt, re.M):
+      txt = re.sub(r\"^(\s*)config_path\s*=.*$\", r\"\1config_path = \\\"/etc/containerd/certs.d\\\"\", txt, count=1, flags=re.M)
+  elif sec in txt:
+      txt = txt.replace(sec, sec + \"\n      config_path = \\\"/etc/containerd/certs.d\\\"\", 1)
+  else:
+      txt += \"\n\" + sec + \"\n  config_path = \\\"/etc/containerd/certs.d\\\"\n\"
+  open(p, \"w\").write(txt)
+  '
+        systemctl restart containerd
+      fi
+    "
   done
   ```
 
@@ -89,12 +112,34 @@ Para no quemar direcciones IP en tu `mi-sucursal.yaml` de GitHub, usaremos el DN
   ```bash
   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
   for host in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do
-    ssh -o StrictHostKeyChecking=no "$host" "sudo mkdir -p /etc/containerd/certs.d/harbor.local:30002 && sudo tee /etc/containerd/certs.d/harbor.local:30002/hosts.toml >/dev/null <<EOF
-  server = \"http://${NODE_IP}:30002\"
-  [host.\"http://${NODE_IP}:30002\"]
-    capabilities = [\"pull\", \"resolve\"]
+    ssh -o StrictHostKeyChecking=no "$host" "sudo bash -s" <<EOF
+  set -e
+  sed -i '/harbor\.local/d' /etc/hosts
+  echo "${NODE_IP} harbor.local" >> /etc/hosts
+  mkdir -p /etc/containerd/certs.d/harbor.local:30002
+  cat <<TOML > /etc/containerd/certs.d/harbor.local:30002/hosts.toml
+  server = "http://${NODE_IP}:30002"
+  [host."http://${NODE_IP}:30002"]
+    capabilities = ["pull", "resolve"]
     skip_verify = true
-  EOF"
+  TOML
+  if ! grep -q 'config_path = "/etc/containerd/certs.d"' /etc/containerd/config.toml 2>/dev/null; then
+    python3 -c '
+  import os, re
+  p = "/etc/containerd/config.toml"
+  txt = open(p).read() if os.path.exists(p) else ""
+  sec = "[plugins.\"io.containerd.grpc.v1.cri\".registry]"
+  if re.search(r"^\s*config_path\s*=.*$", txt, re.M):
+      txt = re.sub(r"^(\s*)config_path\s*=.*$", r"\1config_path = \"/etc/containerd/certs.d\"", txt, count=1, flags=re.M)
+  elif sec in txt:
+      txt = txt.replace(sec, sec + "\n      config_path = \"/etc/containerd/certs.d\"", 1)
+  else:
+      txt += "\n" + sec + "\n  config_path = \"/etc/containerd/certs.d\"\n"
+  open(p, "w").write(txt)
+  '
+    systemctl restart containerd
+  fi
+  EOF
   done
   ```
 
