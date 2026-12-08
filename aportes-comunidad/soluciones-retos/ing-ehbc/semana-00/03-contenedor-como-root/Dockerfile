@@ -22,6 +22,8 @@ RUN addgroup -g 10001 -S appgroup && \
 
 COPY --chown=appuser:appgroup app.py .
 
+USER appuser
+
 EXPOSE 8080
 
 CMD ["python", "app.py"]
