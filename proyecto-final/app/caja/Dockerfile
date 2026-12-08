@@ -7,9 +7,12 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 FROM python:3.15-alpine AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+  PYTHONUNBUFFERED=1
 
-RUN addgroup -g 10001 -S appgroup && adduser -u 10001 -S appuser -G appgroup
+RUN apk update && apk upgrade --no-cache && rm -rf /var/cache/apk/* \
+  && (python -m pip uninstall -y pip setuptools || true) \
+  && rm -rf /usr/local/lib/python*/ensurepip \
+  && addgroup -g 10001 -S appgroup && adduser -u 10001 -S appuser -G appgroup
 
 COPY --from=builder /install /usr/local
 WORKDIR /app

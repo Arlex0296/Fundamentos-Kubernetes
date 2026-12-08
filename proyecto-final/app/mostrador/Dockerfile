@@ -1,6 +1,7 @@
 FROM nginx:1.31-alpine
 
-RUN addgroup -g 10001 -S appgroup && adduser -u 10001 -S appuser -G appgroup
+RUN apk update && apk upgrade --no-cache && rm -rf /var/cache/apk/* \
+  && addgroup -g 10001 -S appgroup && adduser -u 10001 -S appuser -G appgroup
 
 COPY nginx.conf /etc/nginx/nginx.conf.template
 COPY index.html /usr/share/nginx/html/index.html
