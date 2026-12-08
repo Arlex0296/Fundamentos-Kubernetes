@@ -27,14 +27,16 @@ services:
       DB_PASSWORD: kubecafe-db-pass
       API_KEY: kubecafe-dev-key
       INTERNAL_API_KEY: kubecafe-internal-dev-key
-      CAFE_NAME: "KubeCafé Express (Docker Compose)"
-      CITY: "Medellín"
-      OWNER_GITHUB: "edwinbermudez91"
-      OWNER_NAME: "Edwin Bermúdez"
-      OWNER_ROLE: "Senior DevOps & SRE"
-      OWNER_RANK: "⚓ Capitán K8s"
-      OWNER_XP: "300"
-      SIGNATURE_DRINK: "Tinto Especial"
+      CAFE_NAME: "${CAFE_NAME:-KubeCafé Express (Docker Compose)}"
+      CITY: "${CITY:-Medellín}"
+      OWNER_GITHUB: "${OWNER_GITHUB:-edwinbermudez91}"
+      OWNER_NAME: "${OWNER_NAME:-Participante KubeCafé}"
+      OWNER_ROLE: "${OWNER_ROLE:-Tripulante Cloud Native}"
+      OWNER_RANK: "${OWNER_RANK:-⚓ Aspirante a Capitán K8s}"
+      OWNER_XP: "${OWNER_XP:-10}"
+      OWNER_MOTIVATION: "${OWNER_MOTIVATION:-Dominar Docker, Kubernetes y GitOps con proyectos reales.}"
+      COMPLETED_WEEKS: "${COMPLETED_WEEKS:-}"
+      SIGNATURE_DRINK: "${SIGNATURE_DRINK:-Tinto Especial}"
     ports:
       - "8000:8000"
 

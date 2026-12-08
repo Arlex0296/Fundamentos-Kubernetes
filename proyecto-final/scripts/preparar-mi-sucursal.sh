@@ -17,7 +17,7 @@ fi
 
 TARGET_DIR="${OUT_DIR_OVERRIDE:-$REPO_ROOT/aportes-comunidad/soluciones-retos/$USER_GH/proyecto-final}"
 
-python3 - "$REPO_ROOT" "$USER_GH" "$TARGET_DIR" <<'PYEOF'
+python3 - "$REPO_ROOT" "$USER_GH" "$TARGET_DIR" "$OUT_DIR_OVERRIDE" <<'PYEOF'
 import json
 import pathlib
 import sys
@@ -25,6 +25,7 @@ import sys
 repo_root = pathlib.Path(sys.argv[1])
 user_gh = sys.argv[2]
 target_dir = pathlib.Path(sys.argv[3])
+has_override = bool(sys.argv[4])
 
 asistentes_path = repo_root / "asistentes.json"
 data = json.loads(asistentes_path.read_text(encoding="utf-8"))
@@ -167,6 +168,28 @@ bonus_tpl = {
     json.dumps(bonus_tpl, indent=2, ensure_ascii=False) + "\n",
     encoding="utf-8",
 )
+
+def env_line(k: str, v: str) -> str:
+    clean = str(v).replace("\r", " ").replace("\n", " ").replace('"', '\\"')
+    return f'{k}="{clean}"'
+
+compose_env = "\n".join([
+    "# Generado automáticamente por preparar-mi-sucursal.sh (ignorado por .gitignore)",
+    env_line("CAFE_NAME", f"KubeCafé by {owner_github}"),
+    env_line("CITY", "Medellín"),
+    env_line("OWNER_GITHUB", owner_github),
+    env_line("OWNER_NAME", owner_name),
+    env_line("OWNER_ROLE", owner_role),
+    env_line("OWNER_RANK", owner_rank),
+    env_line("OWNER_XP", str(owner_xp)),
+    env_line("OWNER_MOTIVATION", owner_motivation),
+    env_line("COMPLETED_WEEKS", completed_str),
+    env_line("SIGNATURE_DRINK", "Tinto Especial"),
+]) + "\n"
+
+if not has_override:
+    (repo_root / "proyecto-final" / ".env").write_text(compose_env, encoding="utf-8")
+    print(f"🐳 Perfil local para Docker Compose guardado en: {repo_root / 'proyecto-final' / '.env'}")
 
 print(f"🎉 Archivos generados en: {target_dir}")
 PYEOF
