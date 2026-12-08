@@ -123,7 +123,7 @@ Los puntos escalan según la **complejidad técnica** de cada misión:
 | :--- | :---: | :--- | :---: |
 | **Misión 1 · Tu Marca Real** | ⭐ | Generar `mi-sucursal.yaml` y `argocd-application.yaml` con tu perfil de `asistentes.json` | **+10 XP** |
 | **Misión 2 · Containerización** | ⭐⭐ | Construir las 3 imágenes (`UID 10001`, multi-stage) y probar con `docker compose up` | **+25 XP** |
-| **Misión 3 · Kind + Helm + StatefulSet** | ⭐⭐⭐ | `kind load`, `helm lint`, despliegue con `StorageClass` dinámico y `helm test` en verde | **+40 XP** |
+| **Misión 3 · Harbor (Helm) + StatefulSet** | ⭐⭐⭐ | Instalar **Harbor Registry vía Helm**, subir imágenes, `helm lint`, despliegue con `StorageClass` dinámico y `helm test` en verde | **+40 XP** |
 | **Misión 4 · Pruebas de Fuego (CKA/CKAD/CKS)** | ⭐⭐⭐⭐ | Escalar `barista` (`1 ➔ 3`), borrar `kubecafe-bodega-db-0` sin perder datos y validar bloqueo `5432` | **+55 XP** |
 | **Misión 5 · GitOps con Argo CD** | ⭐⭐⭐⭐⭐ | Aprovisionar desde tu Fork y demostrar `Auto-Sync` + `Self-Heal` | **+60 XP** |
 | **Misión 6 · Bitácora Paso a Paso y Comunidad** | ⭐⭐⭐⭐ | `bitacora.md` completa (**+50 XP**), `verificar-proyecto-final.sh` en verde, capturas y PR (**+10 XP**) | **+60 XP** |
@@ -174,7 +174,7 @@ kubectl get pods -n kube-system -l k8s-app=cilium
 
 > 💡 **¿Qué debes ver?** Al menos 1 nodo en estado `Ready`, un `StorageClass` marcado como `(default)` (en Kind suele ser `standard`) y los pods de `cilium` en `Running`.
 
-#### 🅱️ Opción B — Clúster Online en iximiuz Labs (Multi-Nodo + Cilium + Registry)
+#### 🅱️ Opción B — Clúster Online en iximiuz Labs (Multi-Nodo + Cilium)
 Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**Kubernetes Cluster Playground en iximiuz Labs**](https://labs.iximiuz.com/playgrounds/kubernetes-cluster):
 
 <p align="center">
@@ -184,7 +184,8 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
 1. En el panel izquierdo del Playground selecciona exactamente:
    - **Networking plugin:** `cilium` *(imprescindible para que funcione la `NetworkPolicy` Zero Trust de Misión 4)*
    - **Container runtime:** `containerd`
-   - Haz clic en **`START PLAYGROUND`** *(te crea 4 VMs: `dev-machine`, `cplane-01`, `node-01`, `node-02` + el registro privado **`registry.iximiuz.com`**)*.
+   - Haz clic en **`START PLAYGROUND`** *(te crea 4 VMs: `dev-machine` como máquina pivote, `cplane-01`, `node-01` y `node-02`)*.
+   *(En la **Misión 3** instalaremos **Harbor Registry vía Helm** dentro del clúster para que los nodos descarguen tus imágenes sin depender de la máquina pivote).*
 2. Desde la terminal de **`dev-machine`**, clona tu Fork y verifica el clúster:
    ```bash
    git clone https://github.com/TU-USUARIO-GITHUB/Fundamentos-Kubernetes.git
@@ -285,31 +286,18 @@ docker compose ps
 
 ---
 
-### Misión 3️⃣ Carga tus Imágenes y Despliega con Helm + `StorageClass` Dinámico (`+40 XP`)
+### Misión 3️⃣ Registry Harbor (Helm) y Despliegue con `StorageClass` Dinámico (`+40 XP`)
+
+En entornos con máquina pivote (como `dev-machine` en **iximiuz Labs**) o múltiples nodos, las imágenes construidas en Misión 2 solo viven en esa máquina. Para que los nodos del clúster (y luego **Argo CD** en Misión 5) puedan descargarlas siempre, instalaremos **Harbor Registry vía Helm** antes de desplegar nuestra aplicación.
 
 Sigue estos pasos desde la carpeta `proyecto-final/`:
 
-#### 1. Carga o sube las 3 imágenes al clúster según tu entorno:
+#### 1. Instala Harbor vía Helm y sube tus 3 imágenes:
 
-- **🅰️ Opción A — Si usas Kind (Local):**
-  ```bash
-  export KIND_CLUSTER=$(kind get clusters | head -n 1)
-  echo "Clúster Kind activo: $KIND_CLUSTER"
-  kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"
-  ```
+> [!IMPORTANT]
+> **Guía completa de Harbor:** Abre [**`registry/install-harbor.md`**](./registry/install-harbor.md), **ejecuta todos sus pasos** (instalar Harbor con Helm, configurar Docker/`containerd`, subir las 3 imágenes al proyecto público `kubecafe` y actualizar `mi-sucursal.yaml`) y luego **vuelve aquí** para continuar con el despliegue del Helm Chart.
 
-- **🅱️ Opción B — Si usas iximiuz Labs (`registry.iximiuz.com`):**
-  El clúster multi-nodo de iximiuz usa el registro interno `registry.iximiuz.com`. Etiqueta y sube tus 3 imágenes desde `dev-machine`:
-  ```bash
-  docker tag kubecafe-caja:1.0.0 registry.iximiuz.com/kubecafe-caja:1.0.0
-  docker tag kubecafe-barista:1.0.0 registry.iximiuz.com/kubecafe-barista:1.0.0
-  docker tag kubecafe-mostrador:1.0.0 registry.iximiuz.com/kubecafe-mostrador:1.0.0
-
-  docker push registry.iximiuz.com/kubecafe-caja:1.0.0
-  docker push registry.iximiuz.com/kubecafe-barista:1.0.0
-  docker push registry.iximiuz.com/kubecafe-mostrador:1.0.0
-  ```
-  > 💡 **Tip para Argo CD (Misión 5 en iximiuz Labs):** guarda esos 3 repositorios en tu `mi-sucursal.yaml` (`caja.image.repository: "registry.iximiuz.com/kubecafe-caja"`, etc.) y haz `git push` a tu Fork para que Argo CD también descargue las imágenes desde `registry.iximiuz.com`.
+*(Si estás en **Kind local** en un solo nodo y prefieres no instalar Harbor, también puedes cargar las imágenes directamente con `kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$(kind get clusters | head -n 1)"`).*
 
 #### 2. Valida y despliega el Helm Chart:
 
@@ -322,26 +310,13 @@ helm lint ./chart/kubecafe-express
 helm template kubecafe ./chart/kubecafe-express \
   -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml >/dev/null
 echo "✅ Chart válido"
+
+# Despliega o actualiza KubeCafé Express (usando las imágenes configuradas en mi-sucursal.yaml)
+helm upgrade --install kubecafe ./chart/kubecafe-express \
+  --namespace kubecafe-express \
+  --create-namespace \
+  -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml
 ```
-
-- **🅰️ Opción A — Despliega en Kind (imágenes locales):**
-  ```bash
-  helm upgrade --install kubecafe ./chart/kubecafe-express \
-    --namespace kubecafe-express \
-    --create-namespace \
-    -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml
-  ```
-
-- **🅱️ Opción B — Despliega en iximiuz Labs (`registry.iximiuz.com`):**
-  ```bash
-  helm upgrade --install kubecafe ./chart/kubecafe-express \
-    --namespace kubecafe-express \
-    --create-namespace \
-    -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml \
-    --set caja.image.repository=registry.iximiuz.com/kubecafe-caja \
-    --set barista.image.repository=registry.iximiuz.com/kubecafe-barista \
-    --set mostrador.image.repository=registry.iximiuz.com/kubecafe-mostrador
-  ```
 
 #### 3. Verifica el despliegue y ejecuta `helm test`:
 
@@ -449,28 +424,8 @@ kubectl run pod-inseguro --image=busybox:1.36 -n kubecafe-express \
 En esta misión cederás el control del despliegue a **Argo CD** para que **tu propio Fork de GitHub** sea la única fuente de verdad.
 
 > [!IMPORTANT]
-> **Prepara las imágenes según tu entorno antes de hacer `git push` (evita `ImagePullBackOff` en Argo CD):**
-> - **🅰️ Kind (Local):** asegúrate de tener las 3 imágenes cargadas en el clúster (si recreaste el clúster, vuelve a cargarlas):
->   ```bash
->   export KIND_CLUSTER=$(kind get clusters | head -n 1)
->   kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"
->   ```
-> - **🅱️ iximiuz Labs (`registry.iximiuz.com`):** en la Misión 3 usaste `--set`, pero **Argo CD lee `mi-sucursal.yaml` desde GitHub**. Actualiza tu `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` antes de subir tus cambios *(nota: `barista:` **ya existe** con `replicaCount: 1`, agrega `image:` dentro de ese mismo bloque sin duplicar `barista:`, y añade `caja:` y `mostrador:` al final)*:
->   ```yaml
->   barista:
->     replicaCount: 1
->     image:
->       repository: "registry.iximiuz.com/kubecafe-barista"
->
->   # ... (networkPolicy y pdb existentes) ...
->
->   caja:
->     image:
->       repository: "registry.iximiuz.com/kubecafe-caja"
->   mostrador:
->     image:
->       repository: "registry.iximiuz.com/kubecafe-mostrador"
->   ```
+> **Verifica que tus imágenes apunten a Harbor en `mi-sucursal.yaml` antes de hacer `git push`:**
+> Argo CD lee `mi-sucursal.yaml` directamente desde GitHub. Si completaste [**`registry/install-harbor.md`**](./registry/install-harbor.md) en Misión 3, confirma que `mi-sucursal.yaml` ya tiene `image.repository` apuntando a `<NODE_IP>:30002/kubecafe/kubecafe-*` *(con `image:` anidado dentro del `barista:` existente, sin duplicar la clave)* y que el proyecto `kubecafe` en Harbor es **público**. Si usas Kind local sin Harbor, confirma que ejecutaste `kind load docker-image ...`.
 
 1. **Sube tu carpeta de proyecto final a tu Fork** antes de conectar Argo CD (Argo CD lee desde GitHub, no desde tu disco local):
 
@@ -607,7 +562,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 
 | Síntoma | Causa más común | Solución rápida |
 | :--- | :--- | :--- |
-| `ImagePullBackOff` | En Kind local faltó `kind load`; en iximiuz Labs Argo CD intenta descargar desde Docker Hub en vez de `registry.iximiuz.com` | **Kind:** `kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"`<br>**iximiuz Labs:** agrega `caja/barista/mostrador.image.repository: "registry.iximiuz.com/kubecafe-*"` en `mi-sucursal.yaml`, haz `git push` y sincroniza Argo CD |
+| `ImagePullBackOff` | Las imágenes quedaron solo en la máquina pivote (`dev-machine`) o faltó configurar Harbor / `containerd` | Sigue [**`registry/install-harbor.md`**](./registry/install-harbor.md) (Harbor vía Helm + `hosts.toml` en los nodos + proyecto `kubecafe` público + `mi-sucursal.yaml`). En Kind local sin Harbor, usa `kind load` |
 | `kubecafe-bodega-db-0` en `Pending` | El clúster no tiene `StorageClass` por defecto | Revisa `kubectl get sc` y define `database.storageClassName` en `mi-sucursal.yaml` |
 | `pod/kubecafe-caja` espera en `Init:0/1` | PostgreSQL aún está inicializando la BD | Espera ~20s o revisa `kubectl logs kubecafe-bodega-db-0 -n kubecafe-express` |
 | No abre `http://$NODE_IP:30080` en macOS/Windows | Docker Desktop no rutea directamente la IP interna del nodo Kind | Usa `kubectl port-forward svc/kubecafe-mostrador 8080:80 -n kubecafe-express` y abre `http://localhost:8080` |
