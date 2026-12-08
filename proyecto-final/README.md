@@ -25,7 +25,7 @@ flowchart TB
     end
 
     subgraph HARBOR_NS["🐳 Namespace: harbor"]
-        HARBOR["🐳 Harbor Registry (Helm)\nNodePort :30002 · Trivy · PVCs\nProyecto público: kubecafe"]
+        HARBOR["🐳 Harbor Registry (Helm)\nDNS interno: harbor.local:30002\nWeb UI: NodePort :30002 · Trivy · PVCs"]
     end
 
     subgraph ARGO_NS["📦 Namespace: argocd"]
@@ -79,7 +79,7 @@ flowchart TB
     TEST -.->|"Verifica /api/inspection"| FE
     OBS -.->|"GET /metrics"| API
     INTRUSO -.->|"❌ Timeout :5432 (NetPol)\n❌ Forbidden (PSS restricted)"| DB
-    DEV -->|"docker push (HTTP :30002)"| HARBOR
+    DEV -->|"docker push (harbor.local:30002)"| HARBOR
     HARBOR -.->|"containerd pull (hosts.toml)"| APP
 
     style EXT fill:#0f172a,stroke:#334155,color:#f8fafc
@@ -121,7 +121,7 @@ flowchart TB
 | **Datos** | **🐘 Bodega DB** | `StatefulSet` + `Headless Service` + `volumeClaimTemplates` | `postgres:16-alpine` | Escucha `:5432` (solo accesible desde `caja`) | `UID 999`, `fsGroup: 999`, `RO RootFS` + `emptyDir` (`/var/run/postgresql`, `/tmp`), persistencia en `PVC → StorageClass → PV`. |
 | **Red Zero Trust** | **🧱 NetworkPolicies** | 6 objetos `NetworkPolicy` (Cilium) | Nativo Kubernetes | `default-deny-all` + reglas mínimas por `app` | Solo `caja` llega a `:5432`; solo `mostrador`, `barista` y `test` llegan a `caja:8000`; DNS limitado a `kube-system:53`. |
 | **Gobernanza** | **🔐 Identidad & Cuotas** | `ServiceAccount`, `ResourceQuota`, `LimitRange`, `PSS: restricted` | Nativo Kubernetes | Aplica a todo el namespace `kubecafe-express` | `automountServiceAccountToken: false`, límites de CPU/RAM por namespace y rechazo automático de Pods privilegiados/root. |
-| **Registry OCI** | **🐳 Harbor (Helm)** | `Deployments` + `StatefulSets` + `PVCs` + `Service (NodePort 30002)` | Harbor + PostgreSQL + Redis + Trivy | Expone `:30002` → `containerd` (`hosts.toml`) descarga imágenes al clúster | Proyecto público `kubecafe`, persistencia en `PVC → StorageClass`, escaneo de vulnerabilidades con **Trivy** y acceso HTTP configurado en nodos. |
+| **Registry OCI** | **🐳 Harbor (Helm)** | `Deployments` + `StatefulSets` + `PVCs` + `Service (NodePort 30002)` | Harbor + PostgreSQL + Redis + Trivy | DNS interno `harbor.local:30002` (`containerd`) + Web UI por `NodePort :30002` | Proyecto público `kubecafe`, persistencia en `PVC → StorageClass`, escaneo de vulnerabilidades con **Trivy** y acceso HTTP configurado en nodos. |
 | **GitOps & CI** | **🐙 Argo CD + Helm** | `AppProject` + `Application` (Multi-Source) + `Helm Chart` | Argo CD + Helm | Sincroniza tu Fork → `kubecafe-express` | `AppProject` aislado a `kubecafe-express`, `Auto-Sync`, `Self-Heal`, `prune: true`, `helm test` (`kubecafe-test`) y CI en GitHub Actions. |
 
 ---
@@ -436,7 +436,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 
 > [!IMPORTANT]
 > **Verifica que tus imágenes apunten a Harbor en `mi-sucursal.yaml` antes de hacer `git push`:**
-> Argo CD lee `mi-sucursal.yaml` directamente desde GitHub. Si completaste [**`registry/install-harbor.md`**](./registry/install-harbor.md) en Misión 3, confirma que `mi-sucursal.yaml` ya tiene `image.repository` apuntando a `<NODE_IP>:30002/kubecafe/kubecafe-*` *(con `image:` anidado dentro del `barista:` existente, sin duplicar la clave)* y que el proyecto `kubecafe` en Harbor es **público**. Si usas Kind local sin Harbor, confirma que ejecutaste `kind load docker-image ...`.
+> Argo CD lee `mi-sucursal.yaml` directamente desde GitHub. Si completaste [**`registry/install-harbor.md`**](./registry/install-harbor.md) en Misión 3, confirma que `mi-sucursal.yaml` ya tiene `image.repository` apuntando a `harbor.local:30002/kubecafe/kubecafe-*` *(con `image:` anidado dentro del `barista:` existente, sin duplicar la clave)* y que el proyecto `kubecafe` en Harbor es **público**. Si usas Kind local sin Harbor, confirma que ejecutaste `kind load docker-image ...`.
 
 #### 1. Sube tu carpeta de proyecto final a tu Fork
 *(Argo CD lee desde GitHub, no desde tu disco local)*:

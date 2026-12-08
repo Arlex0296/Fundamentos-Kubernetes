@@ -20,12 +20,12 @@ kubectl create namespace harbor --dry-run=client -o yaml | kubectl apply -f -
 export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
 echo "🐳 Harbor Node IP: $NODE_IP"
 
-# 4. Instalar Harbor vía Helm (NodePort HTTP 30002, con persistencia y Trivy activos)
+# 4. Instalar Harbor vía Helm (NodePort :30002 para Web/Push, DNS interno harbor.local, persistencia y Trivy)
 helm upgrade --install harbor harbor/harbor \
   --namespace harbor \
   --set expose.type=nodePort \
   --set expose.tls.enabled=false \
-  --set externalURL="http://${NODE_IP}:30002" \
+  --set externalURL="http://harbor.local:30002" \
   --set harborAdminPassword="Harbor12345" \
   --set persistence.enabled=true \
   --set trivy.enabled=true
@@ -41,36 +41,42 @@ kubectl get pods,pvc -n harbor
 
 ---
 
-## 2️⃣ Configurar Docker y `containerd` para el Registry HTTP (`$NODE_IP:30002`)
+## 2️⃣ Configurar DNS Interno (`harbor.local`), Docker y `containerd`
 
-Como Harbor en laboratorio corre por **HTTP** en `http://$NODE_IP:30002`, tanto **Docker** (en tu máquina local o pivote `dev-machine`) como **`containerd`** (en los nodos del clúster) deben permitir este registry sin TLS.
+Para no quemar direcciones IP en tu `mi-sucursal.yaml` de GitHub, usaremos el DNS interno **`harbor.local:30002`** para el registro de imágenes, mientras la **Web UI** sigue accesible por **`NodePort :30002`**.
 
-### A. Docker (en tu computador o `dev-machine`)
+### A. DNS local (`/etc/hosts`) y Docker (en tu computador o `dev-machine`)
 
 - **En Linux / `dev-machine` (iximiuz Labs):**
   ```bash
   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+
+  # 1. Registrar el DNS interno harbor.local en /etc/hosts
+  sudo sed -i '/harbor\.local/d' /etc/hosts
+  echo "${NODE_IP} harbor.local" | sudo tee -a /etc/hosts
+
+  # 2. Permitir harbor.local:30002 como registry HTTP en Docker
   sudo python3 -c "
   import json, os
   path = '/etc/docker/daemon.json'
   data = json.load(open(path)) if os.path.exists(path) else {}
   regs = set(data.get('insecure-registries', []))
-  regs.add('${NODE_IP}:30002')
+  regs.add('harbor.local:30002')
   data['insecure-registries'] = sorted(regs)
   json.dump(data, open(path, 'w'), indent=2)
   "
   sudo systemctl restart docker
   ```
-- **En macOS / Windows (Docker Desktop):** abre **Settings → Docker Engine**, agrega `"insecure-registries": ["<NODE_IP>:30002"]` y haz clic en **Apply & Restart**.
+- **En macOS / Windows (Docker Desktop):** agrega `<NODE_IP> harbor.local` a tu archivo `hosts` (`/etc/hosts` en macOS, `C:\Windows\System32\drivers\etc\hosts` en Windows) y en **Settings → Docker Engine** agrega `"insecure-registries": ["harbor.local:30002"]` → **Apply & Restart**.
 
-### B. `containerd` en los nodos del clúster
+### B. `containerd` en los nodos del clúster (`harbor.local:30002` ➔ `$NODE_IP:30002`)
 
 - **🅰️ Si usas Kind (Local):**
   ```bash
   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
   for node in $(kind get nodes --name "$(kind get clusters | head -n 1)"); do
-    docker exec "$node" mkdir -p "/etc/containerd/certs.d/${NODE_IP}:30002"
-    docker exec -i "$node" tee "/etc/containerd/certs.d/${NODE_IP}:30002/hosts.toml" >/dev/null <<EOF
+    docker exec "$node" mkdir -p "/etc/containerd/certs.d/harbor.local:30002"
+    docker exec -i "$node" tee "/etc/containerd/certs.d/harbor.local:30002/hosts.toml" >/dev/null <<EOF
   server = "http://${NODE_IP}:30002"
   [host."http://${NODE_IP}:30002"]
     capabilities = ["pull", "resolve"]
@@ -83,7 +89,7 @@ Como Harbor en laboratorio corre por **HTTP** en `http://$NODE_IP:30002`, tanto 
   ```bash
   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
   for host in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do
-    ssh -o StrictHostKeyChecking=no "$host" "sudo mkdir -p /etc/containerd/certs.d/${NODE_IP}:30002 && sudo tee /etc/containerd/certs.d/${NODE_IP}:30002/hosts.toml >/dev/null <<EOF
+    ssh -o StrictHostKeyChecking=no "$host" "sudo mkdir -p /etc/containerd/certs.d/harbor.local:30002 && sudo tee /etc/containerd/certs.d/harbor.local:30002/hosts.toml >/dev/null <<EOF
   server = \"http://${NODE_IP}:30002\"
   [host.\"http://${NODE_IP}:30002\"]
     capabilities = [\"pull\", \"resolve\"]
@@ -97,48 +103,46 @@ Como Harbor en laboratorio corre por **HTTP** en `http://$NODE_IP:30002`, tanto 
 ## 3️⃣ Crear el Proyecto `kubecafe` en Harbor y Subir las 3 Imágenes
 
 ```bash
-export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-
 # 1. Crear el proyecto público 'kubecafe' en Harbor vía API (evita necesitar imagePullSecrets)
-curl -s -u admin:Harbor12345 -X POST "http://${NODE_IP}:30002/api/v2.0/projects" \
+curl -s -u admin:Harbor12345 -X POST "http://harbor.local:30002/api/v2.0/projects" \
   -H "Content-Type: application/json" \
   -d '{"project_name":"kubecafe","public":true}'
 
-# 2. Iniciar sesión en Harbor desde Docker
-docker login "${NODE_IP}:30002" -u admin -p Harbor12345
+# 2. Iniciar sesión en Harbor desde Docker usando el DNS interno
+docker login "harbor.local:30002" -u admin -p Harbor12345
 
 # 3. Etiquetar y subir las 3 imágenes construidas en Misión 2
-docker tag kubecafe-caja:1.0.0 "${NODE_IP}:30002/kubecafe/kubecafe-caja:1.0.0"
-docker tag kubecafe-barista:1.0.0 "${NODE_IP}:30002/kubecafe/kubecafe-barista:1.0.0"
-docker tag kubecafe-mostrador:1.0.0 "${NODE_IP}:30002/kubecafe/kubecafe-mostrador:1.0.0"
+docker tag kubecafe-caja:1.0.0 "harbor.local:30002/kubecafe/kubecafe-caja:1.0.0"
+docker tag kubecafe-barista:1.0.0 "harbor.local:30002/kubecafe/kubecafe-barista:1.0.0"
+docker tag kubecafe-mostrador:1.0.0 "harbor.local:30002/kubecafe/kubecafe-mostrador:1.0.0"
 
-docker push "${NODE_IP}:30002/kubecafe/kubecafe-caja:1.0.0"
-docker push "${NODE_IP}:30002/kubecafe/kubecafe-barista:1.0.0"
-docker push "${NODE_IP}:30002/kubecafe/kubecafe-mostrador:1.0.0"
+docker push "harbor.local:30002/kubecafe/kubecafe-caja:1.0.0"
+docker push "harbor.local:30002/kubecafe/kubecafe-barista:1.0.0"
+docker push "harbor.local:30002/kubecafe/kubecafe-mostrador:1.0.0"
 ```
 
-> 🌐 **UI de Harbor:** puedes abrir `http://$NODE_IP:30002` (o exponer el puerto `30002` en **Expose HTTP(S) Ports** si estás en iximiuz Labs) e iniciar sesión con usuario **`admin`** y contraseña **`Harbor12345`** para ver tus 3 imágenes dentro del proyecto **`kubecafe`**.
+> 🌐 **Web UI de Harbor (`NodePort :30002`):** abre `http://$NODE_IP:30002` (o expón el puerto `30002` en **Expose HTTP(S) Ports** si estás en iximiuz Labs) e inicia sesión con **`admin`** / **`Harbor12345`** para ver tus 3 imágenes y sus reportes de **Trivy** dentro del proyecto **`kubecafe`**.
 
 ---
 
-## 4️⃣ Configurar tu `mi-sucursal.yaml` con las Imágenes de Harbor
+## 4️⃣ Configurar tu `mi-sucursal.yaml` con el DNS de Harbor
 
-Actualiza `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` para que **Helm (Misión 3)** y **Argo CD (Misión 5)** descarguen siempre las imágenes desde Harbor *(recuerda que `barista:` ya existe con `replicaCount: 1`, agrega `image:` dentro de ese mismo bloque sin duplicar `barista:`)*:
+Actualiza `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` para que **Helm (Misión 3)** y **Argo CD (Misión 5)** descarguen siempre las imágenes desde **`harbor.local:30002`** *(recuerda que `barista:` ya existe con `replicaCount: 1`, agrega `image:` dentro de ese mismo bloque sin duplicar `barista:`)*:
 
 ```yaml
 barista:
   replicaCount: 1
   image:
-    repository: "<NODE_IP>:30002/kubecafe/kubecafe-barista"
+    repository: "harbor.local:30002/kubecafe/kubecafe-barista"
 
 # ... (networkPolicy y pdb existentes) ...
 
 caja:
   image:
-    repository: "<NODE_IP>:30002/kubecafe/kubecafe-caja"
+    repository: "harbor.local:30002/kubecafe/kubecafe-caja"
 mostrador:
   image:
-    repository: "<NODE_IP>:30002/kubecafe/kubecafe-mostrador"
+    repository: "harbor.local:30002/kubecafe/kubecafe-mostrador"
 ```
 
 ---

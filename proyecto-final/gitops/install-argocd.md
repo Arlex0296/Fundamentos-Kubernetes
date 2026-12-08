@@ -49,7 +49,7 @@ Abre **`http://$NODE_IP:$ARGO_PORT`** desde el navegador Firefox del playground 
 
 > [!IMPORTANT]
 > **Antes de aplicar tu `Application`, verifica tus imágenes para evitar `ImagePullBackOff`:**
-> 1. **Con Harbor Registry (recomendado en iximiuz Labs / multi-nodo):** confirma que completaste [**`registry/install-harbor.md`**](../registry/install-harbor.md), que `mi-sucursal.yaml` apunta a `<NODE_IP>:30002/kubecafe/kubecafe-*` *(sin duplicar `barista:`)* y que hiciste `git push` a **tu propio Fork**.
+> 1. **Con Harbor Registry (recomendado en iximiuz Labs / multi-nodo):** confirma que completaste [**`registry/install-harbor.md`**](../registry/install-harbor.md), que `mi-sucursal.yaml` apunta a `harbor.local:30002/kubecafe/kubecafe-*` *(sin duplicar `barista:`)* y que hiciste `git push` a **tu propio Fork**.
 > 2. **En Kind (Local sin Harbor):** confirma que cargaste las imágenes en el clúster con `kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"`.
 
 ```bash
