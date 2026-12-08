@@ -509,13 +509,15 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
    kubectl get crd | grep argoproj
    ```
 
-4. **Expone la UI de Argo CD por `NodePort` y obtén la contraseña de `admin`:**
-   *(Más detalles en [**`gitops/install-argocd.md`**](./gitops/install-argocd.md))*
+4. **Expone la UI de Argo CD por `NodePort` (puerto HTTP `80`) y obtén la contraseña de `admin`:**
+   *(Importante: habilita `server.insecure: "true"` y toma el `nodePort` del puerto `80`, no el `443`, para evitar `ERR_TOO_MANY_REDIRECTS` al usar **Expose HTTP(S) Ports**. Más detalles en [**`gitops/install-argocd.md`**](./gitops/install-argocd.md))*
    ```bash
+   kubectl patch configmap argocd-cmd-params-cm -n argocd --type merge -p '{"data":{"server.insecure":"true"}}'
+   kubectl rollout restart deployment argocd-server -n argocd && kubectl rollout status deployment argocd-server -n argocd
    kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
    export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-   export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==443)].nodePort}')
-   echo "🐙 Argo CD UI: https://$NODE_IP:$ARGO_PORT"
+   export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==80)].nodePort}')
+   echo "🐙 Argo CD UI: http://$NODE_IP:$ARGO_PORT (NodePort HTTP: $ARGO_PORT)"
    kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
    ```
 

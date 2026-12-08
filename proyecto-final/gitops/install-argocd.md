@@ -17,24 +17,31 @@ kubectl wait --for=condition=Available deployment/argocd-repo-server -n argocd -
 kubectl get pods -n argocd
 ```
 
-## 2️⃣ Exponer Argo CD con `NodePort` y Obtener la Contraseña Inicial
+## 2️⃣ Exponer Argo CD con `NodePort` (Puerto HTTP) y Obtener la Contraseña Inicial
+
+> [!IMPORTANT]
+> **Usa el puerto HTTP (`80`) con `server.insecure: "true"`, no el HTTPS (`443`).**
+> El proxy de iximiuz (`Expose HTTP(S) Ports`) termina TLS por fuera y reenvía **HTTP** hacia tu clúster. Si expones el puerto `443` o dejas `argocd-server` redirigiendo HTTP → HTTPS, verás **`ERR_TOO_MANY_REDIRECTS`**.
 
 ```bash
-# 1. Cambiar el Service argocd-server a NodePort
+# 1. Habilitar modo HTTP en argocd-server (evita redirección en bucle detrás del proxy)
+kubectl patch configmap argocd-cmd-params-cm -n argocd --type merge -p '{"data":{"server.insecure":"true"}}'
+kubectl rollout restart deployment argocd-server -n argocd
+kubectl rollout status deployment argocd-server -n argocd
+
+# 2. Cambiar el Service argocd-server a NodePort
 kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
 
-# 2. Obtener la IP del nodo y el puerto HTTPS asignado
+# 3. Obtener la IP del nodo y el NodePort del puerto HTTP (80, NO 443)
 export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==443)].nodePort}')
-echo "🐙 Argo CD UI: https://$NODE_IP:$ARGO_PORT"
+export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==80)].nodePort}')
+echo "🐙 Argo CD UI: http://$NODE_IP:$ARGO_PORT (NodePort HTTP: $ARGO_PORT)"
 
-# 3. Obtener la contraseña inicial del usuario 'admin'
+# 4. Obtener la contraseña inicial del usuario 'admin'
 kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath="{.data.password}" | base64 -d; echo
 ```
-Abre **`https://$NODE_IP:$ARGO_PORT`** en tu navegador *(acepta el certificado autofirmado)* e inicia sesión con usuario **`admin`** y la contraseña obtenida.
-
-> 💡 **¿Estás en iximiuz Labs?** Puedes abrir `https://$NODE_IP:$ARGO_PORT` desde el navegador Firefox del playground o exponer el puerto `ARGO_PORT` en **Expose HTTP(S) Ports**.
+Abre **`http://$NODE_IP:$ARGO_PORT`** desde el navegador Firefox del playground o expón el puerto **`ARGO_PORT`** (el de HTTP `80`) en **Expose HTTP(S) Ports**, e inicia sesión con usuario **`admin`** y la contraseña obtenida.
 
 ---
 
