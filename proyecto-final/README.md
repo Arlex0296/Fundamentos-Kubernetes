@@ -256,6 +256,8 @@ docker compose up -d
 docker compose ps
 ```
 
+> 🛡️ **¿Aún no tienes Trivy instalado?** Consulta la [**Guía de Seguridad y Métodos de Instalación de Trivy (`recursos/guia-trivy-seguridad.md`)**](../recursos/guia-trivy-seguridad.md#-métodos-de-instalación) *(también puedes ejecutarlo sin instalar nada usando Docker)*.
+
 5. **Valida el funcionamiento y los controles de seguridad en local:**
    ```bash
    # Inspección de salud y controles de seguridad
