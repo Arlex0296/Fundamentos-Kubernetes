@@ -11,7 +11,7 @@
 
 *«Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo»*
 
-<a href="https://github.com/parte193"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@parte193</code>)</b></a> • <a href="https://www.linkedin.com/in/johan-andres-lopez-zuluaga">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/parte193"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@parte193</code>)</b></a> • <a href="https://www.linkedin.com/in/johan-andres-lopez-zuluaga"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

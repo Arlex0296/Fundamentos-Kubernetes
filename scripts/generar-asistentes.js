@@ -1602,7 +1602,7 @@ function generateStudentPortfolioReadme(student, evalResult) {
   ];
   if (linkedin) {
     socialLinksBar.push(
-      `<a href="${linkedin}">💼 <b>LinkedIn</b></a>`
+      `<a href="${linkedin}"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>`
     );
   }
 
@@ -1770,10 +1770,16 @@ ${share.shareMessage}
 
 function formatExtraSocialLink(url) {
   const lower = url.toLowerCase();
-  if (lower.includes('x.com') || lower.includes('twitter.com')) return `[𝕏 X](${url})`;
-  if (lower.includes('youtube.com') || lower.includes('youtu.be')) return `[▶️ YouTube](${url})`;
-  if (lower.includes('instagram.com')) return `[📸 Instagram](${url})`;
-  return `[🌐 Web](${url})`;
+  if (lower.includes('x.com') || lower.includes('twitter.com')) {
+    return `<a href="${url}"><img src="./recursos/insignias/botones/icon-x.svg" width="15" height="15" alt="X"/> X</a>`;
+  }
+  if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
+    return `<a href="${url}"><img src="./recursos/insignias/botones/icon-youtube.svg" width="15" height="15" alt="YouTube"/> YouTube</a>`;
+  }
+  if (lower.includes('instagram.com')) {
+    return `<a href="${url}"><img src="./recursos/insignias/botones/icon-instagram.svg" width="15" height="15" alt="Instagram"/> Instagram</a>`;
+  }
+  return `<a href="${url}">🌐 Web</a>`;
 }
 
 function buildSocialBadgesString(entry) {
@@ -1784,7 +1790,7 @@ function buildSocialBadgesString(entry) {
 
   const linkedin = cleanLinkedin(entry.linkedin);
   if (linkedin) {
-    links.push(`[💼 LinkedIn](${linkedin})`);
+    links.push(`<a href="${linkedin}"><img src="./recursos/insignias/botones/icon-linkedin.svg" width="15" height="15" alt="LinkedIn"/> LinkedIn</a>`);
   }
 
   let portfolioLink = '';

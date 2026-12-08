@@ -11,7 +11,7 @@
 
 *«Quiero aprender todo lo posible de la comunidad y si es posible aportar.»*
 
-<a href="https://github.com/jujo23z"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@jujo23z</code>)</b></a> • <a href="https://www.linkedin.com/in/juan-jose-jaramillo-a8966123a/">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/jujo23z"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@jujo23z</code>)</b></a> • <a href="https://www.linkedin.com/in/juan-jose-jaramillo-a8966123a/"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

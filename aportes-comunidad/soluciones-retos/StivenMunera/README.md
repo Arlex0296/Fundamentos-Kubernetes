@@ -11,7 +11,7 @@
 
 *«Aprender todo estos temas de performance y escalabilidad»*
 
-<a href="https://github.com/StivenMunera"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@StivenMunera</code>)</b></a> • <a href="https://www.linkedin.com/in/stiven-munera-quintero-80151721a/">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/StivenMunera"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@StivenMunera</code>)</b></a> • <a href="https://www.linkedin.com/in/stiven-munera-quintero-80151721a/"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

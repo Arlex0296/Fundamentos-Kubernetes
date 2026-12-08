@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="32" role="img" aria-label="LINKEDIN: PUBLICAR POST">
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="32" role="img" aria-label="LINKEDIN: PUBLICAR POST">
   <defs>
-    <clipPath id="r"><rect width="220" height="32" rx="6" fill="#fff"/></clipPath>
+    <clipPath id="r"><rect width="238" height="32" rx="6" fill="#fff"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
-    <rect width="88" height="32" fill="#0F172A"/>
-    <rect x="88" width="132" height="32" fill="#0A66C2"/>
+    <rect width="106" height="32" fill="#0F172A"/>
+    <rect x="106" width="132" height="32" fill="#0A66C2"/>
   </g>
+  <g transform="translate(10, 8)"><path fill="#FFF" d="M3.5 5.8h2.2V13H3.5V5.8Zm1.1-3.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM7.2 5.8h2.1v1c.4-.7 1.2-1.2 2.2-1.2 2 0 2.7 1.3 2.7 3.2V13H12V9.3c0-.9-.2-1.6-1.1-1.6-.9 0-1.5.6-1.5 1.6V13H7.2V5.8Z"/></g>
   <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
-    <text x="44.0" y="20">LINKEDIN</text>
-    <text x="154.0" y="20">PUBLICAR POST</text>
+    <text x="66.0" y="20">LINKEDIN</text>
+    <text x="172.0" y="20">PUBLICAR POST</text>
   </g>
 </svg>

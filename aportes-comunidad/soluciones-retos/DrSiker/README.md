@@ -11,7 +11,7 @@
 
 *«Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro»*
 
-<a href="https://github.com/DrSiker"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@DrSiker</code>)</b></a> • <a href="https://www.linkedin.com/in/didierendon">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/DrSiker"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@DrSiker</code>)</b></a> • <a href="https://www.linkedin.com/in/didierendon"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

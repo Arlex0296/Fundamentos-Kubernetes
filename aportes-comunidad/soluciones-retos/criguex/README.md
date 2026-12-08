@@ -11,7 +11,7 @@
 
 *«Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad.»*
 
-<a href="https://github.com/criguex"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@criguex</code>)</b></a> • <a href="https://www.linkedin.com/in/criguex/">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/criguex"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@criguex</code>)</b></a> • <a href="https://www.linkedin.com/in/criguex/"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

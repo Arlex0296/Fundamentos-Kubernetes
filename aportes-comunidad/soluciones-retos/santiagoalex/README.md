@@ -11,7 +11,7 @@
 
 *«Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos»*
 
-<a href="https://github.com/santiagoalex"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@santiagoalex</code>)</b></a> • <a href="https://linkedin.com/in/santiagoasz/">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/santiagoalex"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@santiagoalex</code>)</b></a> • <a href="https://linkedin.com/in/santiagoasz/"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

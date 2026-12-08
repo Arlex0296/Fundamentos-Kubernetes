@@ -11,7 +11,7 @@
 
 *«Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes»*
 
-<a href="https://github.com/marnathali"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@marnathali</code>)</b></a> • <a href="https://linkedin.com/in/maria-nathali-anzola">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/marnathali"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@marnathali</code>)</b></a> • <a href="https://linkedin.com/in/maria-nathali-anzola"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

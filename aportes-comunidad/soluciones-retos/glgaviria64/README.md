@@ -11,7 +11,7 @@
 
 *«Aprender de la comunidad de Cloud Native Medellín. 🏔️☕»*
 
-<a href="https://github.com/glgaviria64"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@glgaviria64</code>)</b></a> • <a href="https://www.linkedin.com/in/glgaviria">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/glgaviria64"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@glgaviria64</code>)</b></a> • <a href="https://www.linkedin.com/in/glgaviria"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

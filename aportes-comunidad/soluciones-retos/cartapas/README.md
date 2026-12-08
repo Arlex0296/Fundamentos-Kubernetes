@@ -11,7 +11,7 @@
 
 *«Fortalecer conceptos básicos de Kubernetes y mejorar habilidades a través de ejercicios prácticos.»*
 
-<a href="https://github.com/cartapas"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@cartapas</code>)</b></a> • <a href="https://www.linkedin.com/in/carlos-tapasco/">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/cartapas"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@cartapas</code>)</b></a> • <a href="https://www.linkedin.com/in/carlos-tapasco/"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 

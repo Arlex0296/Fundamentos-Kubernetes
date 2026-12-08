@@ -11,7 +11,7 @@
 
 *«Reforzar conocimiento y aportar a la comunidad.»*
 
-<a href="https://github.com/RAVILA28"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@RAVILA28</code>)</b></a> • <a href="https://www.linkedin.com/in/raymundo-avila-r-04775932">💼 <b>LinkedIn</b></a>
+<a href="https://github.com/RAVILA28"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@RAVILA28</code>)</b></a> • <a href="https://www.linkedin.com/in/raymundo-avila-r-04775932"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 
