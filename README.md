@@ -913,20 +913,20 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md" title="Harley Cuervo (@ing-ehbc) — 40 XP">
+        <img src="https://github.com/ing-ehbc.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ing-ehbc"/><br/>
+        <sub><b>Harley Cuervo</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>40 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md" title="Gloria Gaviria (@glgaviria64) — 30 XP">
         <img src="https://github.com/glgaviria64.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="glgaviria64"/><br/>
         <sub><b>Gloria Gaviria</b></sub>
       </a><br/>
       <sub>⛵ Marinero • 💎 <b>30 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md" title="Harley Cuervo (@ing-ehbc) — 30 XP">
-        <img src="https://github.com/ing-ehbc.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ing-ehbc"/><br/>
-        <sub><b>Harley Cuervo</b></sub>
-      </a><br/>
-      <sub>⛵ Marinero • 💎 <b>30 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/cristian-camilo-sanchez-bermudez" title="Cristian Sanchez (@ccsanchezb04) — 10 XP">

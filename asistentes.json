@@ -255,6 +255,16 @@
     "motivacion": "No tengo conocimiento de la nube, así que con el curso espero poder aprender a utilizarla."
   },
   {
+    "github": "ing-ehbc",
+    "nombre": "Harley Cuervo",
+    "rol": "Cloud Engineer",
+    "linkedin": "",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 40,
+    "motivacion": "Mejorar mis habilidades en conocimientos de kubernetes"
+  },
+  {
     "github": "glgaviria64",
     "nombre": "Gloria Gaviria",
     "rol": "👩‍💻 Estudiante<br>Desarrolladora Jr",
@@ -263,16 +273,6 @@
     "rango": "⛵ Marinero",
     "puntos": 30,
     "motivacion": "Aprender de la comunidad de Cloud Native Medellín. 🏔️☕"
-  },
-  {
-    "github": "ing-ehbc",
-    "nombre": "Harley Cuervo",
-    "rol": "Cloud Engineer",
-    "linkedin": "",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 30,
-    "motivacion": "Mejorar mis habilidades en conocimientos de kubernetes"
   },
   {
     "github": "ccsanchezb04",
