@@ -143,6 +143,10 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 
 ## 🧭 Las 6 Misiones Paso a Paso (Guía Detallada)
 
+> [!CAUTION]
+> **¡ATENCIÓN — REEMPLAZA `TU-USUARIO-GITHUB` POR TU USUARIO REAL DE GITHUB!**  
+> En todos los comandos de esta guía donde veas **`TU-USUARIO-GITHUB`**, debes cambiarlo por tu usuario exacto de GitHub (por ejemplo `ing-ehbc` o `criguex`). Si lo copias literal, comandos como `git add`, `helm` o `kubectl apply` fallarán con `No such file or directory`.
+
 ### ✅ Misión 0 · Prerrequisitos y Elección de Clúster (`Opción A: Local` vs `Opción B: iximiuz Labs`)
 
 Puedes completar todo el Proyecto Final **en tu computador (Kind)** o **100% online sin instalar nada (iximiuz Labs)**. Elige una de las dos opciones:
@@ -309,6 +313,9 @@ Sigue estos pasos desde la carpeta `proyecto-final/`:
 
 #### 2. Valida y despliega el Helm Chart:
 
+> [!CAUTION]
+> **Cambia `TU-USUARIO-GITHUB`** en la ruta `-f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` por tu usuario real de GitHub antes de ejecutar los comandos.
+
 ```bash
 # Valida la sintaxis y el renderizado del Helm Chart con tu mi-sucursal.yaml
 helm lint ./chart/kubecafe-express
@@ -469,12 +476,16 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 
    </details>
 
+   > [!CAUTION]
+   > **¡No copies `TU-USUARIO-GITHUB` literal!** Reemplázalo por tu usuario real de GitHub en `git add aportes-comunidad/soluciones-retos/<TU-USUARIO>/proyecto-final/`. Si tu Fork remoto tiene commits nuevos, ejecuta `git pull --rebase origin main` antes de `git push`.
+
    ```bash
    # Vuelve a la raíz del repositorio (en Misión 2 entraste a proyecto-final/)
    cd "$(git rev-parse --show-toplevel)"
    git status
    git add aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/
    git commit -m "feat(proyecto-final): inicializar mi sucursal KubeCafé Express"
+   git pull --rebase origin main
    git push origin main
    ```
    > 💡 Si estás trabajando en una rama distinta a `main`, cambia `targetRevision: main` por el nombre de tu rama dentro de `argocd-application.yaml` antes de aplicarlo.
@@ -488,7 +499,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 3. **Instala y expone Argo CD** siguiendo paso a paso [**`gitops/install-argocd.md`**](./gitops/install-argocd.md):
    - Instala los manifiestos oficiales en el namespace `argocd`.
    - Expone `argocd-server` vía `NodePort` (`https://$NODE_IP:$ARGO_PORT`) — o con `kubectl port-forward svc/argocd-server 8443:443 -n argocd` si estás en macOS/Windows — y obtén la contraseña inicial del usuario `admin`.
-   - Aplica el proyecto y tu aplicación:
+   - Aplica el proyecto y tu aplicación *(recuerda cambiar `TU-USUARIO-GITHUB` por tu usuario)*:
      ```bash
      kubectl apply -f proyecto-final/gitops/argocd-project.yaml
      kubectl apply -f aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/argocd-application.yaml
@@ -513,7 +524,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
    - Completa tu **bitácora paso a paso** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/bitacora.md` (**+50 XP**).
    - *(Opcional — Ruta a `1,000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA/ServiceMonitor/Gateway.
 
-3. **Ejecuta el validador automático** antes de abrir tu PR:
+3. **Ejecuta el validador automático** antes de abrir tu PR *(cambia `TU-USUARIO-GITHUB` por tu usuario)*:
    ```bash
    cd "$(git rev-parse --show-toplevel)"
    ./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB
@@ -521,10 +532,15 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
    Asegúrate de que muestre `🏆 ¡Validación completada!` sin errores ni avisos pendientes.
 
 4. **Sube tus cambios finales a tu Fork y abre el Pull Request** hacia `main` en `edwinbermudez91/Fundamentos-Kubernetes`:
+
+   > [!CAUTION]
+   > **Reemplaza `TU-USUARIO-GITHUB`** por tu usuario real de GitHub en las dos líneas siguientes antes de ejecutar.
+
    ```bash
    cd "$(git rev-parse --show-toplevel)"
    git add aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/
    git commit -m "feat(proyecto-final): entrega completa KubeCafé Express - @TU-USUARIO-GITHUB"
+   git pull --rebase origin main
    git push origin main
    ```
 
