@@ -47,7 +47,10 @@ Abre **`http://$NODE_IP:$ARGO_PORT`** desde el navegador Firefox del playground 
 
 ## 3️⃣ Conectar tu Fork con Argo CD (Multi-Source)
 
-> ⚠️ **Importante:** Para que Argo CD lea tus archivos desde GitHub, primero debes hacer `git push` de tu carpeta `aportes-comunidad/soluciones-retos/<TU-USUARIO>/proyecto-final/` a **tu propio Fork**.
+> [!IMPORTANT]
+> **Antes de aplicar tu `Application`, verifica tus imágenes para evitar `ImagePullBackOff`:**
+> 1. **En Kind (Local):** confirma que cargaste las imágenes en el clúster con `kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"`.
+> 2. **En iximiuz Labs (`registry.iximiuz.com`):** recuerda que Argo CD lee tu `mi-sucursal.yaml` desde GitHub (no usa los `--set` de Helm). Asegúrate de haber agregado `caja.image.repository`, `barista.image.repository` y `mostrador.image.repository` apuntando a `registry.iximiuz.com/kubecafe-*` en `mi-sucursal.yaml` y de haber hecho `git push` a **tu propio Fork**.
 
 ```bash
 # 1. Aplicar el AppProject restrictivo de KubeCafé

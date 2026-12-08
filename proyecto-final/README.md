@@ -448,6 +448,26 @@ kubectl run pod-inseguro --image=busybox:1.36 -n kubecafe-express \
 
 En esta misión cederás el control del despliegue a **Argo CD** para que **tu propio Fork de GitHub** sea la única fuente de verdad.
 
+> [!IMPORTANT]
+> **Prepara las imágenes según tu entorno antes de hacer `git push` (evita `ImagePullBackOff` en Argo CD):**
+> - **🅰️ Kind (Local):** asegúrate de tener las 3 imágenes cargadas en el clúster (si recreaste el clúster, vuelve a cargarlas):
+>   ```bash
+>   export KIND_CLUSTER=$(kind get clusters | head -n 1)
+>   kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"
+>   ```
+> - **🅱️ iximiuz Labs (`registry.iximiuz.com`):** en la Misión 3 usaste `--set`, pero **Argo CD lee `mi-sucursal.yaml` desde GitHub**. Agrega estas líneas al final de tu `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml` (y confirma que hiciste `docker push` en Misión 3) antes de subir tus cambios:
+>   ```yaml
+>   caja:
+>     image:
+>       repository: "registry.iximiuz.com/kubecafe-caja"
+>   barista:
+>     image:
+>       repository: "registry.iximiuz.com/kubecafe-barista"
+>   mostrador:
+>     image:
+>       repository: "registry.iximiuz.com/kubecafe-mostrador"
+>   ```
+
 1. **Sube tu carpeta de proyecto final a tu Fork** antes de conectar Argo CD (Argo CD lee desde GitHub, no desde tu disco local):
 
    <details>
@@ -583,7 +603,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 
 | Síntoma | Causa más común | Solución rápida |
 | :--- | :--- | :--- |
-| `ImagePullBackOff` | No cargaste las imágenes locales en Kind | Ejecuta `kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"` |
+| `ImagePullBackOff` | En Kind local faltó `kind load`; en iximiuz Labs Argo CD intenta descargar desde Docker Hub en vez de `registry.iximiuz.com` | **Kind:** `kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"`<br>**iximiuz Labs:** agrega `caja/barista/mostrador.image.repository: "registry.iximiuz.com/kubecafe-*"` en `mi-sucursal.yaml`, haz `git push` y sincroniza Argo CD |
 | `kubecafe-bodega-db-0` en `Pending` | El clúster no tiene `StorageClass` por defecto | Revisa `kubectl get sc` y define `database.storageClassName` en `mi-sucursal.yaml` |
 | `pod/kubecafe-caja` espera en `Init:0/1` | PostgreSQL aún está inicializando la BD | Espera ~20s o revisa `kubectl logs kubecafe-bodega-db-0 -n kubecafe-express` |
 | No abre `http://$NODE_IP:30080` en macOS/Windows | Docker Desktop no rutea directamente la IP interna del nodo Kind | Usa `kubectl port-forward svc/kubecafe-mostrador 8080:80 -n kubecafe-express` y abre `http://localhost:8080` |
