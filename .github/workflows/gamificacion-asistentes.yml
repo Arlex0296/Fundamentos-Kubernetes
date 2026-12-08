@@ -44,6 +44,7 @@ jobs:
           script: |
             const fs = require('fs');
             const {
+              CHALLENGE_VALIDATORS,
               INSTRUCTORS,
               cleanLinkedin,
               sanitizeText,
@@ -168,11 +169,17 @@ jobs:
               .map(r => {
                 const earnedXp = r.solvedCount * 10;
                 const bitacoraNote = r.hasBitacora ? ' • 📔 *Bitácora incluida*' : '';
+                const validators = CHALLENGE_VALIDATORS[r.weekKey];
+                const exerciseDetails = validators
+                  ? validators
+                      .map(v => `  - ${(r.solvedNums || []).includes(v.id) ? '✅' : '❌'} \`${v.name}\``)
+                      .join('\n')
+                  : '';
                 if (r.isComplete) {
-                  return `- ✅ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(¡Semana 100% completada! +${earnedXp} XP${bitacoraNote})*`;
+                  return `- ✅ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(¡Semana 100% completada! +${earnedXp} XP${bitacoraNote})*${exerciseDetails ? `\n${exerciseDetails}` : ''}`;
                 }
                 if (r.solvedCount > 0) {
-                  return `- ⏳ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(+${earnedXp} XP${bitacoraNote} — Faltan por resolver/corregir: ${r.missingNums.join(', ')})*`;
+                  return `- ⏳ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(+${earnedXp} XP${bitacoraNote} — Faltan por resolver/corregir: ${r.missingNums.join(', ')})*${exerciseDetails ? `\n${exerciseDetails}` : ''}`;
                 }
                 return `- 📔 **${r.weekKey}:** *Bitácora semanal registrada en tu Portafolio*`;
               });
