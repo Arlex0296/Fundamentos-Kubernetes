@@ -5,7 +5,7 @@
 </p>
 
 ¡Felicidades por llegar al **Proyecto Final** del workshop **Fundamentos de Kubernetes (7 Semanas)**! 🚀  
-Aquí integrarás **todo lo aprendido** en una arquitectura real de producción con **Docker**, **Kind + Cilium**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **Observabilidad (`/metrics`)** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
+Aquí integrarás **todo lo aprendido** en una arquitectura real de producción con **Docker**, **Kind / iximiuz Labs + Cilium**, **Harbor Registry (vía Helm con persistencia y Trivy)**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **Observabilidad (`/metrics`)** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
 
 ---
 
@@ -15,12 +15,17 @@ Antes de ejecutar comandos, entiende el **mapa completo de componentes** que vas
 
 ```mermaid
 flowchart TB
-    subgraph EXT["🌐 Exterior & GitOps (Fuente de Verdad)"]
+    subgraph EXT["🌐 Exterior, Máquina Pivote & GitOps (Fuente de Verdad)"]
         direction LR
         USER["👤 Cliente / Navegador\nNodePort :30080 o Gateway API"]
+        DEV["💻 Máquina Local / Pivote\ndocker build & push -> :30002"]
         FORK["🐙 Tu Fork en GitHub\nChart Helm + mi-sucursal.yaml"]
         CI["🛡️ GitHub Actions CI\nhelm lint + Pruebas de Seguridad"]
         FORK -.->|"PR / Push"| CI
+    end
+
+    subgraph HARBOR_NS["🐳 Namespace: harbor"]
+        HARBOR["🐳 Harbor Registry (Helm)\nNodePort :30002 · Trivy · PVCs\nProyecto público: kubecafe"]
     end
 
     subgraph ARGO_NS["📦 Namespace: argocd"]
@@ -74,8 +79,11 @@ flowchart TB
     TEST -.->|"Verifica /api/inspection"| FE
     OBS -.->|"GET /metrics"| API
     INTRUSO -.->|"❌ Timeout :5432 (NetPol)\n❌ Forbidden (PSS restricted)"| DB
+    DEV -->|"docker push (HTTP :30002)"| HARBOR
+    HARBOR -.->|"containerd pull (hosts.toml)"| APP
 
     style EXT fill:#0f172a,stroke:#334155,color:#f8fafc
+    style HARBOR_NS fill:#082f49,stroke:#0284c7,color:#f0f9ff
     style ARGO_NS fill:#431407,stroke:#ea580c,color:#fff7ed
     style K8S fill:#f8fafc,stroke:#334155,color:#0f172a
     style GOV fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
@@ -87,8 +95,10 @@ flowchart TB
     style TEST fill:#047857,stroke:#059669,color:#fff
     style OBS fill:#4338ca,stroke:#4f46e5,color:#fff
     style USER fill:#1e293b,color:#fff
+    style DEV fill:#1e293b,color:#fff
     style FORK fill:#1e293b,color:#fff
     style CI fill:#0369a1,color:#fff
+    style HARBOR fill:#0369a1,color:#fff
     style ARGO fill:#ea580c,color:#fff
     style FE fill:#0284c7,color:#fff
     style API fill:#7c3aed,color:#fff
@@ -111,6 +121,7 @@ flowchart TB
 | **Datos** | **🐘 Bodega DB** | `StatefulSet` + `Headless Service` + `volumeClaimTemplates` | `postgres:16-alpine` | Escucha `:5432` (solo accesible desde `caja`) | `UID 999`, `fsGroup: 999`, `RO RootFS` + `emptyDir` (`/var/run/postgresql`, `/tmp`), persistencia en `PVC → StorageClass → PV`. |
 | **Red Zero Trust** | **🧱 NetworkPolicies** | 6 objetos `NetworkPolicy` (Cilium) | Nativo Kubernetes | `default-deny-all` + reglas mínimas por `app` | Solo `caja` llega a `:5432`; solo `mostrador`, `barista` y `test` llegan a `caja:8000`; DNS limitado a `kube-system:53`. |
 | **Gobernanza** | **🔐 Identidad & Cuotas** | `ServiceAccount`, `ResourceQuota`, `LimitRange`, `PSS: restricted` | Nativo Kubernetes | Aplica a todo el namespace `kubecafe-express` | `automountServiceAccountToken: false`, límites de CPU/RAM por namespace y rechazo automático de Pods privilegiados/root. |
+| **Registry OCI** | **🐳 Harbor (Helm)** | `Deployments` + `StatefulSets` + `PVCs` + `Service (NodePort 30002)` | Harbor + PostgreSQL + Redis + Trivy | Expone `:30002` → `containerd` (`hosts.toml`) descarga imágenes al clúster | Proyecto público `kubecafe`, persistencia en `PVC → StorageClass`, escaneo de vulnerabilidades con **Trivy** y acceso HTTP configurado en nodos. |
 | **GitOps & CI** | **🐙 Argo CD + Helm** | `AppProject` + `Application` (Multi-Source) + `Helm Chart` | Argo CD + Helm | Sincroniza tu Fork → `kubecafe-express` | `AppProject` aislado a `kubecafe-express`, `Auto-Sync`, `Self-Heal`, `prune: true`, `helm test` (`kubecafe-test`) y CI en GitHub Actions. |
 
 ---
@@ -147,7 +158,7 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 > **¡ATENCIÓN — REEMPLAZA `TU-USUARIO-GITHUB` POR TU USUARIO REAL DE GITHUB!**  
 > En todos los comandos de esta guía donde veas **`TU-USUARIO-GITHUB`**, debes cambiarlo por tu usuario exacto de GitHub (por ejemplo `ing-ehbc` o `criguex`). Si lo copias literal, comandos como `git add`, `helm` o `kubectl apply` fallarán con `No such file or directory`.
 
-### ✅ Misión 0 · Prerrequisitos y Elección de Clúster (`Opción A: Local` vs `Opción B: iximiuz Labs`)
+## ![Misión 0](https://img.shields.io/badge/MISIÓN_0-10B981?style=for-the-badge&logo=kubernetes&logoColor=white) Prerrequisitos y Elección de Clúster (`Opción A: Local` vs `Opción B: iximiuz Labs`)
 
 Puedes completar todo el Proyecto Final **en tu computador (Kind)** o **100% online sin instalar nada (iximiuz Labs)**. Elige una de las dos opciones:
 
@@ -208,7 +219,7 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
 
 ---
 
-### Misión 1️⃣ Pon tu Marca Real en el Proyecto (`+10 XP`)
+## ![Misión 1](https://img.shields.io/badge/MISIÓN_1-3B82F6?style=for-the-badge&logo=github&logoColor=white) Pon tu Marca Real en el Proyecto (`+10 XP`)
 
 1. **Asegúrate de trabajar sobre tu propio Fork sincronizado** en GitHub (`https://github.com/TU-USUARIO-GITHUB/Fundamentos-Kubernetes`) y de estar en la raíz del repositorio:
    ```bash
@@ -234,7 +245,7 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
 
 ---
 
-### Misión 2️⃣ Containeriza tu Cafetería (`+25 XP` · Semana 00)
+## ![Misión 2](https://img.shields.io/badge/MISIÓN_2-0EA5E9?style=for-the-badge&logo=docker&logoColor=white) Containeriza tu Cafetería (`+25 XP` · Semana 00)
 
 En esta misión construirás las 3 imágenes endurecidas (`python:3.12-alpine` multi-stage y `nginx:1.27-alpine`), validarás que corren como **usuario no-root (`UID 10001`)** y probarás el flujo completo en local con Docker Compose:
 
@@ -286,7 +297,7 @@ docker compose ps
 
 ---
 
-### Misión 3️⃣ Registry Harbor (Helm) y Despliegue con `StorageClass` Dinámico (`+40 XP`)
+## ![Misión 3](https://img.shields.io/badge/MISIÓN_3-8B5CF6?style=for-the-badge&logo=helm&logoColor=white) Registry Harbor (Helm) y Despliegue con `StorageClass` Dinámico (`+40 XP`)
 
 En entornos con máquina pivote (como `dev-machine` en **iximiuz Labs**) o múltiples nodos, las imágenes construidas en Misión 2 solo viven en esa máquina. Para que los nodos del clúster (y luego **Argo CD** en Misión 5) puedan descargarlas siempre, instalaremos **Harbor Registry vía Helm** antes de desplegar nuestra aplicación.
 
@@ -354,7 +365,7 @@ helm test kubecafe -n kubecafe-express
 
 ---
 
-### Misión 4️⃣ Pruebas de Fuego (`+55 XP` · CKA / CKAD / CKS)
+## ![Misión 4](https://img.shields.io/badge/MISIÓN_4-EF4444?style=for-the-badge&logo=cilium&logoColor=white) Pruebas de Fuego (`+55 XP` · CKA / CKAD / CKS)
 
 Ejecuta las **3 pruebas prácticas** y anota lo observado en tu `bitacora.md`:
 
@@ -419,7 +430,7 @@ kubectl run pod-inseguro --image=busybox:1.36 -n kubecafe-express \
 
 ---
 
-### Misión 5️⃣ Aprovisionamiento GitOps con Argo CD desde tu Fork (`+60 XP`)
+## ![Misión 5](https://img.shields.io/badge/MISIÓN_5-F97316?style=for-the-badge&logo=argo&logoColor=white) Aprovisionamiento GitOps con Argo CD desde tu Fork (`+60 XP`)
 
 En esta misión cederás el control del despliegue a **Argo CD** para que **tu propio Fork de GitHub** sea la única fuente de verdad.
 
@@ -483,7 +494,7 @@ helm uninstall kubecafe -n kubecafe-express
 
 ---
 
-### Misión 6️⃣ Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
+## ![Misión 6](https://img.shields.io/badge/MISIÓN_6-F59E0B?style=for-the-badge&logo=checkmarx&logoColor=white) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
 
 1. **Toma las 2 capturas obligatorias** y guárdalas dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/evidencias/`:
    - En tu Mostrador, haz clic en **`📸 Modo Certificado`** y guarda la captura como **`evidencias/sello-capitan-k8s.png`**.
