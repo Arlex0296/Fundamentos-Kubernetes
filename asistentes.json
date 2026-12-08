@@ -617,5 +617,15 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "Aprender y aportar a la comunidad"
+  },
+  {
+    "github": "ing-ehbc",
+    "nombre": "Harley Cuervo",
+    "rol": "Cloud Engineer",
+    "linkedin": "",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Mejorar mis habilidades en conocimientos de kubernetes"
   }
 ]

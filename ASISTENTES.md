@@ -13,12 +13,12 @@
 
 <table>
   <tr>
-    <td align="center" width="135"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>57</code></h3></td>
+    <td align="center" width="135"><sub>⛵ <b>TRIPULANTES</b></sub><br/><h3><code>58</code></h3></td>
     <td align="center" width="135"><sub>🎓 <b>PORTAFOLIOS</b></sub><br/><h3><code>22</code></h3></td>
     <td align="center" width="135"><sub>🏆 <b>ALMIRANTES (💎)</b></sub><br/><h3><code>0</code></h3></td>
     <td align="center" width="135"><sub>🥇 <b>CAPITANES (ORO)</b></sub><br/><h3><code>2</code></h3></td>
     <td align="center" width="135"><sub>🥈 <b>TIMONELES (PLATA)</b></sub><br/><h3><code>12</code></h3></td>
-    <td align="center" width="135"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>43</code></h3></td>
+    <td align="center" width="135"><sub>🥉 <b>MARINEROS (BRONCE)</b></sub><br/><h3><code>44</code></h3></td>
   </tr>
 </table>
 
@@ -75,7 +75,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 
 ---
 
-## 👥 Tabla de Posiciones de la Tripulación (57 Tripulantes)
+## 👥 Tabla de Posiciones de la Tripulación (58 Tripulantes)
 
 <!-- INICIO_TABLA_ASISTENTES -->
 | # | 👤 Tripulante | 🎖️ Rango y Progreso | 🌐 Redes y Portafolio |
@@ -137,6 +137,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | #55 | <img src="https://github.com/valencastrillon.png?size=80" width="36" height="36" alt="valencastrillon"/> **Valen Castrillon**<br><sub>Entusiasta Cloud</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [🐙 GitHub](https://github.com/valencastrillon) · [💼 LinkedIn](https://www.linkedin.com/in/valentinacastrillonaguilar/) · [🌐 Web](https://portafoliovca.lovable.app/) |
 | #56 | <img src="https://github.com/BrayanLanda.png?size=80" width="36" height="36" alt="BrayanLanda"/> **Brayan Landa**<br><sub>Desarrollador Software</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [🐙 GitHub](https://github.com/BrayanLanda) · [💼 LinkedIn](https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/) |
 | #57 | <img src="https://github.com/r00td3fault.png?size=80" width="36" height="36" alt="r00td3fault"/> **Rodrigo Hurtado**<br><sub>Developer</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [🐙 GitHub](https://github.com/r00td3fault) · [💼 LinkedIn](https://www.linkedin.com/in/rodrigohurtadolopez/) |
+| #58 | <img src="https://github.com/ing-ehbc.png?size=80" width="36" height="36" alt="ing-ehbc"/> **Harley Cuervo**<br><sub>Cloud Engineer</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | [🐙 GitHub](https://github.com/ing-ehbc) |
 <!-- FIN_TABLA_ASISTENTES -->
 
 > [!TIP]
