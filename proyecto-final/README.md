@@ -111,7 +111,7 @@ flowchart TB
 | **Datos** | **🐘 Bodega DB** | `StatefulSet` + `Headless Service` + `volumeClaimTemplates` | `postgres:16-alpine` | Escucha `:5432` (solo accesible desde `caja`) | `UID 999`, `fsGroup: 999`, `RO RootFS` + `emptyDir` (`/var/run/postgresql`, `/tmp`), persistencia en `PVC → StorageClass → PV`. |
 | **Red Zero Trust** | **🧱 NetworkPolicies** | 6 objetos `NetworkPolicy` (Cilium) | Nativo Kubernetes | `default-deny-all` + reglas mínimas por `app` | Solo `caja` llega a `:5432`; solo `mostrador`, `barista` y `test` llegan a `caja:8000`; DNS limitado a `kube-system:53`. |
 | **Gobernanza** | **🔐 Identidad & Cuotas** | `ServiceAccount`, `ResourceQuota`, `LimitRange`, `PSS: restricted` | Nativo Kubernetes | Aplica a todo el namespace `kubecafe-express` | `automountServiceAccountToken: false`, límites de CPU/RAM por namespace y rechazo automático de Pods privilegiados/root. |
-| **GitOps & CI** | **🐙 Argo CD + Helm** | `AppProject` + `Application` (Multi-Source) + `Helm Chart` | Argo CD + Helm v3 | Sincroniza tu Fork → `kubecafe-express` | `AppProject` aislado a `kubecafe-express`, `Auto-Sync`, `Self-Heal`, `prune: true`, `helm test` (`kubecafe-test`) y CI en GitHub Actions. |
+| **GitOps & CI** | **🐙 Argo CD + Helm** | `AppProject` + `Application` (Multi-Source) + `Helm Chart` | Argo CD + Helm | Sincroniza tu Fork → `kubecafe-express` | `AppProject` aislado a `kubecafe-express`, `Auto-Sync`, `Self-Heal`, `prune: true`, `helm test` (`kubecafe-test`) y CI en GitHub Actions. |
 
 ---
 
@@ -195,9 +195,9 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
    kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
    kubectl get sc
    ```
-4. **Si `helm` no está preinstalado en `dev-machine`**, instálalo rápidamente:
+4. **Si `helm` no está preinstalado en `dev-machine`**, instala la última versión oficial de Helm (v4):
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+   curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
    helm version
    ```
 
