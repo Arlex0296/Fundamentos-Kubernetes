@@ -442,8 +442,36 @@ kubectl run pod-inseguro --image=busybox:1.36 -n kubecafe-express \
 En esta misión cederás el control del despliegue a **Argo CD** para que **tu propio Fork de GitHub** sea la única fuente de verdad.
 
 1. **Sube tu carpeta de proyecto final a tu Fork** antes de conectar Argo CD (Argo CD lee desde GitHub, no desde tu disco local):
+
+   <details>
+   <summary>🔐 <b>¿Estás en iximiuz Labs (<code>dev-machine</code>) y Git te pide usuario/contraseña? Autentícate en 15 seg sin crear tokens</b></summary>
+   <br>
+
+   1. Instala GitHub CLI (`gh`) si aún no está instalado:
+      ```bash
+      command -v gh >/dev/null || (sudo apt-get update && sudo apt-get install -y gh)
+      ```
+   2. Inicia el flujo por navegador:
+      ```bash
+      gh auth login -h github.com -p https --web
+      ```
+      - Si pregunta `Authenticate Git with your GitHub credentials?` escribe **`Y`** y presiona `Enter`.
+      - En pantalla aparecerá un código temporal de 8 caracteres (ej. **`1234-ABCD`**). **Cópialo**.
+   3. Abre en el navegador de tu computador: **[`https://github.com/login/device`](https://github.com/login/device)**
+   4. Pega el código de 8 caracteres, haz clic en **Continue** y luego en **Authorize github**.
+   5. De vuelta en la terminal de `dev-machine`, enlaza Git con `gh` y configura tu identidad de commit:
+      ```bash
+      gh auth setup-git
+      git config user.name "TU-USUARIO-GITHUB"
+      git config user.email "tu-correo@ejemplo.com"
+      ```
+   *(Al apagar el playground la VM temporal se destruye automáticamente; si deseas revocar el acceso antes, puedes hacerlo en GitHub → Settings → Applications → Authorized OAuth Apps).*
+
+   </details>
+
    ```bash
-   # Desde la raíz del repositorio
+   # Vuelve a la raíz del repositorio (en Misión 2 entraste a proyecto-final/)
+   cd "$(git rev-parse --show-toplevel)"
    git status
    git add aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/
    git commit -m "feat(proyecto-final): inicializar mi sucursal KubeCafé Express"
@@ -487,12 +515,14 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 
 3. **Ejecuta el validador automático** antes de abrir tu PR:
    ```bash
+   cd "$(git rev-parse --show-toplevel)"
    ./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB
    ```
    Asegúrate de que muestre `🏆 ¡Validación completada!` sin errores ni avisos pendientes.
 
 4. **Sube tus cambios finales a tu Fork y abre el Pull Request** hacia `main` en `edwinbermudez91/Fundamentos-Kubernetes`:
    ```bash
+   cd "$(git rev-parse --show-toplevel)"
    git add aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/
    git commit -m "feat(proyecto-final): entrega completa KubeCafé Express - @TU-USUARIO-GITHUB"
    git push origin main
