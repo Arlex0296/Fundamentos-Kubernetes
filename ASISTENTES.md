@@ -4,11 +4,12 @@
 
 <div align="center">
 
-[![Comunidad Oficial CNCF Medellín](https://img.shields.io/badge/🇨🇴_Únete_al_Capítulo-CNCF_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
-[![Registrarme en 30 seg](https://img.shields.io/badge/➕_¡Regístrate_Aquí!_(Nuevos_Tripulantes)-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Registrar Bitácora Semanal](https://img.shields.io/badge/📔_Bitácora_Semanal_y_Portafolio-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Actualizar mis Datos](https://img.shields.io/badge/✏️_Actualizar_mis_Datos_o_Redes_Sociales-f57c00?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Insignias y Portafolio](https://img.shields.io/badge/🎖️_Insignias_para_LinkedIn_y_GitHub-326CE5?style=for-the-badge&logo=linkedin)](./recursos/portafolio-y-badges.md)
+[![Comunidad Oficial CNCF Medellín](https://img.shields.io/badge/Comunidad_CNCF-Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
+[![Registrarme en 30 seg](https://img.shields.io/badge/Registrarme_Aqui-Nuevos_Tripulantes-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Registrar Bitácora Semanal](https://img.shields.io/badge/Bitacora_Semanal-y_Portafolio-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Bonus Comunidad 250 XP](https://img.shields.io/badge/Bonus_Comunidad-+250_XP-E11D48?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
+[![Actualizar mis Datos](https://img.shields.io/badge/Actualizar_mis_Datos-o_Redes_Sociales-f57c00?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Insignias y Portafolio](https://img.shields.io/badge/Insignias_y_Portafolio-LinkedIn_y_GitHub-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](./recursos/portafolio-y-badges.md)
 
 <table>
   <tr>
