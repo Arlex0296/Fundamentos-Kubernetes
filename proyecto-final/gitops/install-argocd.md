@@ -9,7 +9,7 @@ En esta guía aprenderás a configurar **Argo CD** en tu clúster Kind para que 
 ```bash
 # 1. Crear el namespace e instalar los manifiestos oficiales estables de Argo CD
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply --server-side --force-conflicts -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 
 # 2. Esperar a que los componentes principales estén disponibles
 kubectl wait --for=condition=Available deployment/argocd-server -n argocd --timeout=5m
@@ -76,3 +76,11 @@ kubectl get applications -n argocd
    ```
 2. Observa en la UI de Argo CD y con `kubectl get pods -n kubecafe-express -w`:  
    Gracias a **`selfHeal: true`**, Argo CD detecta el desvío (`OutOfSync`) y **recrea automáticamente** `kubecafe-mostrador` en segundos.
+
+---
+
+## ⬅️ Siguiente paso: Volver al Proyecto Final (Misión 6)
+
+Una vez hayas validado **Auto-Sync** y **Self-Heal** en Argo CD (`Synced & Healthy`), vuelve a la guía principal para tomar tus capturas, completar tu bitácora y abrir tu Pull Request:
+
+- 👉 [**Volver a Misión 6 en `proyecto-final/README.md`**](../README.md#misión-6️⃣-certificado-bitácora-validador-bonus-y-pr-60-xp)

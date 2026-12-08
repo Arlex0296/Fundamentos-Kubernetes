@@ -496,18 +496,38 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
    ```
    *(El `PVC` del `StatefulSet` no se borra al desinstalar el release, por lo que tus datos pueden persistir si reutilizas el namespace).*
 
-3. **Instala y expone Argo CD** siguiendo paso a paso [**`gitops/install-argocd.md`**](./gitops/install-argocd.md):
-   - Instala los manifiestos oficiales en el namespace `argocd`.
-   - Expone `argocd-server` vía `NodePort` (`https://$NODE_IP:$ARGO_PORT`) — o con `kubectl port-forward svc/argocd-server 8443:443 -n argocd` si estás en macOS/Windows — y obtén la contraseña inicial del usuario `admin`.
-   - Aplica el proyecto y tu aplicación *(recuerda cambiar `TU-USUARIO-GITHUB` por tu usuario)*:
-     ```bash
-     kubectl apply -f proyecto-final/gitops/argocd-project.yaml
-     kubectl apply -f aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/argocd-application.yaml
-     kubectl get applications -n argocd
-     ```
+3. **Instala Argo CD (y sus CRDs) antes de aplicar tu `AppProject`:**
+
+   > [!IMPORTANT]
+   > **¿Vas a usar la guía detallada externa?** Abre [**`gitops/install-argocd.md`**](./gitops/install-argocd.md), **ejecuta todos sus pasos (instalación, NodePort, AppProject y pruebas)** y luego **vuelve aquí** para continuar con la **Misión 6**. Si prefieres hacerlo directo aquí abajo, ejecuta los pasos 3, 4 y 5 en orden:
+   ```bash
+   # 1. Crea el namespace e instala Argo CD + CRDs oficiales (--server-side evita límite de tamaño de anotaciones en CRDs)
+   kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+   kubectl apply --server-side --force-conflicts -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+   kubectl wait --for=condition=Available deployment/argocd-server -n argocd --timeout=5m
+   kubectl wait --for=condition=Available deployment/argocd-repo-server -n argocd --timeout=3m
+   kubectl get crd | grep argoproj
+   ```
+
+4. **Expone la UI de Argo CD por `NodePort` y obtén la contraseña de `admin`:**
+   *(Más detalles en [**`gitops/install-argocd.md`**](./gitops/install-argocd.md))*
+   ```bash
+   kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
+   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+   export ARGO_PORT=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.ports[?(@.port==443)].nodePort}')
+   echo "🐙 Argo CD UI: https://$NODE_IP:$ARGO_PORT"
+   kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
+   ```
+
+5. **Aplica el `AppProject` y tu `Application`** *(recuerda cambiar `TU-USUARIO-GITHUB` por tu usuario)*:
+   ```bash
+   kubectl apply -f proyecto-final/gitops/argocd-project.yaml
+   kubectl apply -f aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/argocd-application.yaml
+   kubectl get applications -n argocd
+   ```
    - Espera a que aparezca **`Synced`** y **`Healthy`** en verde.
 
-4. **Ejecuta las 2 pruebas de GitOps** documentadas en [`gitops/install-argocd.md`](./gitops/install-argocd.md):
+6. **Ejecuta las 2 pruebas de GitOps** documentadas en [`gitops/install-argocd.md`](./gitops/install-argocd.md):
    - **Prueba A (`Auto-Sync`):** cambia `barista.replicaCount: 3` en tu `mi-sucursal.yaml`, haz `git commit && git push` a tu Fork y observa cómo Argo CD escala automáticamente a 3 Pods.
    - **Prueba B (`Self-Heal`):** borra a mano `kubectl delete deployment kubecafe-mostrador -n kubecafe-express` y observa cómo Argo CD lo recrea automáticamente en segundos.
 
