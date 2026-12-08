@@ -143,9 +143,12 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 
 ## 🧭 Las 6 Misiones Paso a Paso (Guía Detallada)
 
-### ✅ Misión 0 · Prerrequisitos y Verificación del Entorno
+### ✅ Misión 0 · Prerrequisitos y Elección de Clúster (`Opción A: Local` vs `Opción B: iximiuz Labs`)
 
-Antes de empezar, confirma que tienes instaladas las herramientas y tu clúster **Kind con Cilium** activo (el mismo de `semana-01-arquitectura/0.prepara-tu-laboratorio`):
+Puedes completar todo el Proyecto Final **en tu computador (Kind)** o **100% online sin instalar nada (iximiuz Labs)**. Elige una de las dos opciones:
+
+#### 🅰️ Opción A — Clúster Local (Kind + Cilium)
+Confirma que tienes instaladas las herramientas y tu clúster **Kind con Cilium** activo (el mismo de `semana-01-arquitectura/0.prepara-tu-laboratorio`):
 
 ```bash
 # 1. Verifica versiones de herramientas
@@ -166,6 +169,37 @@ kubectl get pods -n kube-system -l k8s-app=cilium
 ```
 
 > 💡 **¿Qué debes ver?** Al menos 1 nodo en estado `Ready`, un `StorageClass` marcado como `(default)` (en Kind suele ser `standard`) y los pods de `cilium` en `Running`.
+
+#### 🅱️ Opción B — Clúster Online en iximiuz Labs (Multi-Nodo + Cilium + Registry)
+Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**Kubernetes Cluster Playground en iximiuz Labs**](https://labs.iximiuz.com/playgrounds/kubernetes-cluster):
+
+<p align="center">
+  <img src="./img/iximiuz-k8s-playground.jpg" width="760" alt="Configuración de Kubernetes Cluster Playground en iximiuz Labs con Cilium y containerd" />
+</p>
+
+1. En el panel izquierdo del Playground selecciona exactamente:
+   - **Networking plugin:** `cilium` *(imprescindible para que funcione la `NetworkPolicy` Zero Trust de Misión 4)*
+   - **Container runtime:** `containerd`
+   - Haz clic en **`START PLAYGROUND`** *(te crea 4 VMs: `dev-machine`, `cplane-01`, `node-01`, `node-02` + el registro privado **`registry.iximiuz.com`**)*.
+2. Desde la terminal de **`dev-machine`**, clona tu Fork y verifica el clúster:
+   ```bash
+   git clone https://github.com/TU-USUARIO-GITHUB/Fundamentos-Kubernetes.git
+   cd Fundamentos-Kubernetes
+   kubectl get nodes -o wide
+   kubectl get pods -n kube-system -l k8s-app=cilium
+   kubectl get sc
+   ```
+3. **Si `kubectl get sc` no muestra ningún `StorageClass` por defecto** (necesario para el `StatefulSet` de PostgreSQL en Misión 3), instala `local-path-provisioner` en 1 comando:
+   ```bash
+   kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.30/deploy/local-path-storage.yaml
+   kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+   kubectl get sc
+   ```
+4. **Si `helm` no está preinstalado en `dev-machine`**, instálalo rápidamente:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+   helm version
+   ```
 
 ---
 
@@ -244,27 +278,55 @@ docker compose ps
 
 ---
 
-### Misión 3️⃣ Carga en Kind y Despliega con Helm + `StorageClass` Dinámico (`+40 XP`)
+### Misión 3️⃣ Carga tus Imágenes y Despliega con Helm + `StorageClass` Dinámico (`+40 XP`)
 
 Sigue estos pasos desde la carpeta `proyecto-final/`:
 
-```bash
-# 1. Identifica tu clúster Kind y carga las 3 imágenes locales en los nodos
-export KIND_CLUSTER=$(kind get clusters | head -n 1)
-echo "Clúster Kind activo: $KIND_CLUSTER"
-kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"
+#### 1. Carga o sube las 3 imágenes al clúster según tu entorno:
 
+- **🅰️ Opción A — Si usas Kind (Local):**
+  ```bash
+  export KIND_CLUSTER=$(kind get clusters | head -n 1)
+  echo "Clúster Kind activo: $KIND_CLUSTER"
+  kind load docker-image kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0 --name "$KIND_CLUSTER"
+  ```
+
+- **🅱️ Opción B — Si usas iximiuz Labs (`registry.iximiuz.com`):**
+  El clúster multi-nodo de iximiuz usa el registro interno `registry.iximiuz.com`. Etiqueta y sube tus 3 imágenes desde `dev-machine`:
+  ```bash
+  docker tag kubecafe-caja:1.0.0 registry.iximiuz.com/kubecafe-caja:1.0.0
+  docker tag kubecafe-barista:1.0.0 registry.iximiuz.com/kubecafe-barista:1.0.0
+  docker tag kubecafe-mostrador:1.0.0 registry.iximiuz.com/kubecafe-mostrador:1.0.0
+
+  docker push registry.iximiuz.com/kubecafe-caja:1.0.0
+  docker push registry.iximiuz.com/kubecafe-barista:1.0.0
+  docker push registry.iximiuz.com/kubecafe-mostrador:1.0.0
+  ```
+  > 💡 **Tip para Argo CD (Misión 5 en iximiuz Labs):** guarda esos 3 repositorios en tu `mi-sucursal.yaml` (`caja.image.repository: "registry.iximiuz.com/kubecafe-caja"`, etc.) y haz `git push` a tu Fork para que Argo CD también descargue las imágenes desde `registry.iximiuz.com`.
+
+#### 2. Valida y despliega el Helm Chart:
+
+```bash
 # 2. Valida la sintaxis y el renderizado del Helm Chart con tu mi-sucursal.yaml
 helm lint ./chart/kubecafe-express
 helm template kubecafe ./chart/kubecafe-express \
   -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml >/dev/null
 echo "✅ Chart válido"
 
-# 3. Despliega tu sucursal en el namespace kubecafe-express
+# 3A. Despliega en Kind (imágenes locales):
 helm upgrade --install kubecafe ./chart/kubecafe-express \
   --namespace kubecafe-express \
   --create-namespace \
   -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml
+
+# 3B. (Solo si usas iximiuz Labs sin haber editado mi-sucursal.yaml todavía):
+# helm upgrade --install kubecafe ./chart/kubecafe-express \
+#   --namespace kubecafe-express \
+#   --create-namespace \
+#   -f ../aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/mi-sucursal.yaml \
+#   --set caja.image.repository=registry.iximiuz.com/kubecafe-caja \
+#   --set barista.image.repository=registry.iximiuz.com/kubecafe-barista \
+#   --set mostrador.image.repository=registry.iximiuz.com/kubecafe-mostrador
 
 # 4. Espera a que el StatefulSet de PostgreSQL y los Deployments estén listos
 kubectl rollout status statefulset/kubecafe-bodega-db -n kubecafe-express --timeout=120s
