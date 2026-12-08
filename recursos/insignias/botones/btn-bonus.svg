@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="32" role="img" aria-label="BONUS: COMUNIDAD (+250 XP)">
+  <defs>
+    <clipPath id="r"><rect width="264" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="84" height="32" fill="#0F172A"/>
+    <rect x="84" width="180" height="32" fill="#E11D48"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="42.0" y="20">BONUS</text>
+    <text x="174.0" y="20">COMUNIDAD (+250 XP)</text>
+  </g>
+</svg>

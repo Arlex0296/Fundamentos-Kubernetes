@@ -1215,8 +1215,8 @@ En **Cloud Native Medellín (CNCF)** queremos que tu esfuerzo técnico sea visib
 
 <br/><br/>
 
-[![Llenar Bitácora Semanal](https://img.shields.io/badge/📔_Llenar_Bitácora_Semanal_(+10_XP)-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Ver Catálogo de Badges](https://img.shields.io/badge/🎖️_Insignias_y_Cómo_Compartir_en_Redes-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](./recursos/portafolio-y-badges.md)
+[![Llenar Bitácora Semanal](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Ver Catálogo de Badges](./recursos/insignias/botones/btn-insignias.svg)](./recursos/portafolio-y-badges.md)
 
 </div>
 

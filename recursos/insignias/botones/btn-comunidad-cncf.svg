@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="32" role="img" aria-label="CNCF MEDELLÍN: ÚNETE AL CAPÍTULO">
+  <defs>
+    <clipPath id="r"><rect width="292" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="128" height="32" fill="#0F172A"/>
+    <rect x="128" width="164" height="32" fill="#0D9488"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="64.0" y="20">CNCF MEDELLÍN</text>
+    <text x="210.0" y="20">ÚNETE AL CAPÍTULO</text>
+  </g>
+</svg>
