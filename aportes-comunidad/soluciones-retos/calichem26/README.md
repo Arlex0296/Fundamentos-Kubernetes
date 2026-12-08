@@ -11,7 +11,7 @@
 
 *«Reforzar mis conocimientos y aportar en lo que mas se pueda»*
 
-[🐙 **GitHub (`@calichem26`)**](https://github.com/calichem26) • [💼 **LinkedIn**](https://www.linkedin.com/in/carlos-andres-montoya-alzate-044ba433)
+<a href="https://github.com/calichem26"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@calichem26</code>)</b></a> • <a href="https://www.linkedin.com/in/carlos-andres-montoya-alzate-044ba433">💼 <b>LinkedIn</b></a>
 
 ---
 

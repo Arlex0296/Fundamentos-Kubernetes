@@ -1598,11 +1598,11 @@ function generateStudentPortfolioReadme(student, evalResult) {
       : `> 💡 *¡Suma **+10 XP Bonus** por semana! Haz clic en **[📔 Registrar mi Bitácora de Aprendizaje en 20 segundos](${quickBitacoraUrl})** para documentar lo que aprendiste y obtener un post personalizado para LinkedIn.*`;
 
   const socialLinksBar = [
-    `[🐙 **GitHub (\`@${user}\`)**](https://github.com/${user})`
+    `<a href="https://github.com/${user}"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@${user}</code>)</b></a>`
   ];
   if (linkedin) {
     socialLinksBar.push(
-      `[💼 **LinkedIn**](${linkedin})`
+      `<a href="${linkedin}">💼 <b>LinkedIn</b></a>`
     );
   }
 
@@ -1778,7 +1778,9 @@ function formatExtraSocialLink(url) {
 
 function buildSocialBadgesString(entry) {
   const user = cleanGithubUser(entry.github);
-  const links = [`[🐙 GitHub](https://github.com/${user})`];
+  const links = [
+    `<a href="https://github.com/${user}"><img src="./recursos/insignias/botones/icon-github.svg" width="15" height="15" alt="GitHub"/> GitHub</a>`
+  ];
 
   const linkedin = cleanLinkedin(entry.linkedin);
   if (linkedin) {

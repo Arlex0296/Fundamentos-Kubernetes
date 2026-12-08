@@ -11,7 +11,7 @@
 
 *«No tengo conocimiento de la nube, así que con el curso espero poder aprender a utilizarla.»*
 
-[🐙 **GitHub (`@sanjavier88`)**](https://github.com/sanjavier88)
+<a href="https://github.com/sanjavier88"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@sanjavier88</code>)</b></a>
 
 ---
 

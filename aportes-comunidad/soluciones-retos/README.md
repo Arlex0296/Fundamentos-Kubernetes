@@ -2,9 +2,9 @@
 
 <div align="center">
 
-[![Llenar Bitácora (+10 XP)](https://img.shields.io/badge/📔_Llenar_Bitácora_y_Generar_Portafolio_(+10_XP)-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Ver Ranking y Portafolios](https://img.shields.io/badge/🏆_Ranking_y_Portafolios_(ASISTENTES.md)-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](../../ASISTENTES.md)
-[![Catálogo de Insignias SVG](https://img.shields.io/badge/🎖️_Insignias_KubeCafé-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](../../recursos/portafolio-y-badges.md)
+[![Llenar Bitácora (+10 XP)](../../recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Ver Ranking y Portafolios](https://img.shields.io/badge/Ranking_y_Portafolios-ASISTENTES-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](../../ASISTENTES.md)
+[![Catálogo de Insignias SVG](../../recursos/insignias/botones/btn-insignias.svg)](../../recursos/portafolio-y-badges.md)
 
 </div>
 

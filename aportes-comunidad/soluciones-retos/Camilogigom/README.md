@@ -11,7 +11,7 @@
 
 *«Aprender sobre Docker y Kubernete. Aprovechadno al maximo estos cursos»*
 
-[🐙 **GitHub (`@Camilogigom`)**](https://github.com/Camilogigom) • [💼 **LinkedIn**](https://www.linkedin.com/in/jcgiraldogo/)
+<a href="https://github.com/Camilogigom"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@Camilogigom</code>)</b></a> • <a href="https://www.linkedin.com/in/jcgiraldogo/">💼 <b>LinkedIn</b></a>
 
 ---
 

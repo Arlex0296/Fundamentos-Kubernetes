@@ -2,9 +2,9 @@
 
 <div align="center">
 
-[![Comunidad CNCF Medellín](https://img.shields.io/badge/🇨🇴_Capítulo_Oficial-CNCF_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
-[![Registrar Bitácora Semanal](https://img.shields.io/badge/📔_Llenar_Bitácora_y_Generar_Portafolio-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Muro de la Tripulación](https://img.shields.io/badge/🏆_Ver_Ranking_y_Portafolios-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](../ASISTENTES.md)
+[![Comunidad CNCF Medellín](./insignias/botones/btn-comunidad-cncf.svg)](https://ocgroups.dev/cncf/group/2majk4r)
+[![Registrar Bitácora Semanal](./insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Muro de la Tripulación](./insignias/botones/btn-insignias.svg)](../ASISTENTES.md)
 
 </div>
 
@@ -88,7 +88,7 @@ Cada vez que llenas tu bitácora o entras a tu portafolio personal (`aportes-com
 
 <div align="center">
 
-[![Publicar en LinkedIn](https://img.shields.io/badge/1._Abrir_y_Crear_Post_en-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/feed/?shareActive=true)
+[![Publicar en LinkedIn](./insignias/botones/btn-linkedin.svg)](https://www.linkedin.com/feed/?shareActive=true)
 
 </div>
 
@@ -126,7 +126,7 @@ En WhatsApp y Telegram el mensaje y enlace se cargan automáticamente en 1 solo 
 [![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes&text=%E2%98%B8%EF%B8%8F%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20%E2%80%94%20Cloud%20Native%20Medell%C3%ADn%20%28CNCF%29)
 [![Instagram @colombiacloudnative](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/colombiacloudnative/)
 [![YouTube @CloudNativeColombia](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
-[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/cloud-native-colombia/)
+[![LinkedIn Comunidad](./insignias/botones/btn-linkedin.svg)](https://www.linkedin.com/company/cloud-native-colombia/)
 
 </div>
 

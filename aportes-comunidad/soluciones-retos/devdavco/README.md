@@ -11,7 +11,7 @@
 
 *«El conocimiento es la clave para mi avance tanto profesional como laboral.»*
 
-[🐙 **GitHub (`@devdavco`)**](https://github.com/devdavco) • [💼 **LinkedIn**](https://www.linkedin.com/in/juandavidcorrales/)
+<a href="https://github.com/devdavco"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@devdavco</code>)</b></a> • <a href="https://www.linkedin.com/in/juandavidcorrales/">💼 <b>LinkedIn</b></a>
 
 ---
 

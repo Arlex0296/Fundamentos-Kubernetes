@@ -11,7 +11,7 @@
 
 *«Un modelo que nunca sale del notebook es un experimento que todavía no llegó a ningún lado. Voy camino a Data Scientist y vine a aprender a llevar un proyecto de Python desde el código hasta un contenedor y un clúster.»*
 
-[🐙 **GitHub (`@eandreaja`)**](https://github.com/eandreaja) • [💼 **LinkedIn**](https://www.linkedin.com/in/eandreaja/)
+<a href="https://github.com/eandreaja"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@eandreaja</code>)</b></a> • <a href="https://www.linkedin.com/in/eandreaja/">💼 <b>LinkedIn</b></a>
 
 ---
 

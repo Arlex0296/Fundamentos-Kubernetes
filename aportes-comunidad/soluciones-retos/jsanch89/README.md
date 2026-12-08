@@ -11,7 +11,7 @@
 
 *«Profundizar conceptos de Kubernetes.»*
 
-[🐙 **GitHub (`@jsanch89`)**](https://github.com/jsanch89)
+<a href="https://github.com/jsanch89"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@jsanch89</code>)</b></a>
 
 ---
 

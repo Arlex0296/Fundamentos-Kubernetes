@@ -11,7 +11,7 @@
 
 *«Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes»*
 
-[🐙 **GitHub (`@karolrojas68`)**](https://github.com/karolrojas68)
+<a href="https://github.com/karolrojas68"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@karolrojas68</code>)</b></a>
 
 ---
 

@@ -11,7 +11,7 @@
 
 *«Aprender sobre contenedores y kubernetes con el ánimo de crecer profesionalmente.»*
 
-[🐙 **GitHub (`@juanjosegonzalezrosales`)**](https://github.com/juanjosegonzalezrosales) • [💼 **LinkedIn**](https://www.linkedin.com/in/juan-jos%C3%A9-gonz%C3%A1lez-rosales-40a4a8203?utm_source=share_via&utm_content=profile&utm_medium=member_android)
+<a href="https://github.com/juanjosegonzalezrosales"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@juanjosegonzalezrosales</code>)</b></a> • <a href="https://www.linkedin.com/in/juan-jos%C3%A9-gonz%C3%A1lez-rosales-40a4a8203?utm_source=share_via&utm_content=profile&utm_medium=member_android">💼 <b>LinkedIn</b></a>
 
 ---
 

@@ -11,7 +11,7 @@
 
 *«Mejorar mis habilidades en conocimientos de kubernetes»*
 
-[🐙 **GitHub (`@ing-ehbc`)**](https://github.com/ing-ehbc)
+<a href="https://github.com/ing-ehbc"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@ing-ehbc</code>)</b></a>
 
 ---
 

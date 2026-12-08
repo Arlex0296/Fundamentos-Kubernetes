@@ -11,7 +11,7 @@
 
 *«Aprender de la comunidad de Cloud Native Medellín.»*
 
-[🐙 **GitHub (`@aiops88`)**](https://github.com/aiops88) • [💼 **LinkedIn**](https://www.linkedin.com/in/airy-nc/)
+<a href="https://github.com/aiops88"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@aiops88</code>)</b></a> • <a href="https://www.linkedin.com/in/airy-nc/">💼 <b>LinkedIn</b></a>
 
 ---
 

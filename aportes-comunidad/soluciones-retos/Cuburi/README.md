@@ -11,7 +11,7 @@
 
 *«Aprovechar al maximo esta oportunidad de aprender»*
 
-[🐙 **GitHub (`@Cuburi`)**](https://github.com/Cuburi) • [💼 **LinkedIn**](https://www.linkedin.com/in/yorman-agudelo/)
+<a href="https://github.com/Cuburi"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@Cuburi</code>)</b></a> • <a href="https://www.linkedin.com/in/yorman-agudelo/">💼 <b>LinkedIn</b></a>
 
 ---
 

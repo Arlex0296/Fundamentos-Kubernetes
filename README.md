@@ -4,14 +4,14 @@
 ### Workshop Práctico de 7 Semanas + Proyecto Final KubeCafé Express — Cloud Native Medellín 🏔️☕
 
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io/es/)
-[![Cloud Native Medellín CNCF](https://img.shields.io/badge/Comunidad_CNCF-Cloud_Native_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
-[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/cloud-native-colombia/)
+[![Cloud Native Medellín CNCF](https://img.shields.io/badge/Comunidad_CNCF-Cloud_Native_Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
+[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge)](https://www.linkedin.com/company/cloud-native-colombia/)
 [![Instagram](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/colombiacloudnative/)
 [![YouTube Grabaciones](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
 [![Laboratorios iximiuz](https://img.shields.io/badge/Labs-iximiuz_Playground-blueviolet?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)
-[![Simulador KubeCafé](https://img.shields.io/badge/Simulador-KubeCafé_K8s-success?style=for-the-badge&logo=coffeescript&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
-[![Portafolios y Ranking](https://img.shields.io/badge/🎓_Portafolios_y_Ranking-ASISTENTES-8B5CF6?style=for-the-badge&logo=kubernetes&logoColor=white)](./ASISTENTES.md)
-[![PRs Welcome](https://img.shields.io/badge/PRs-¡Bienvenidos!-brightgreen.svg?style=for-the-badge)](./CONTRIBUTING.md)
+[![Simulador KubeCafé](https://img.shields.io/badge/Simulador-KubeCafe_K8s-success?style=for-the-badge&logo=coffeescript&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+[![Portafolios y Ranking](https://img.shields.io/badge/Portafolios_y_Ranking-ASISTENTES-8B5CF6?style=for-the-badge&logo=kubernetes&logoColor=white)](./ASISTENTES.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Bienvenidos-brightgreen.svg?style=for-the-badge)](./CONTRIBUTING.md)
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![GitHub Stars](https://img.shields.io/github/stars/edwinbermudez91/Fundamentos-Kubernetes?style=for-the-badge&logo=github&label=%E2%AD%90_Apoya_con_una_Estrella&color=F59E0B)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers)
 [![Validar YAML](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml/badge.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml)
@@ -66,7 +66,7 @@
 > ### 🧭 Recursos Principales del Workshop
 > | 🇨🇴 Comunidad Oficial CNCF | 📺 Grabaciones en Vivo | 🧪 Laboratorios en Navegador | ☕ Simulador KubeCafé |
 > | :--- | :--- | :--- | :--- |
-> | [![Comunidad CNCF](https://img.shields.io/badge/CNCF-Capítulo_Medellín-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](https://img.shields.io/badge/YouTube-12_Sesiones_Grabadas-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#grabaciones-youtube)<br>[**Ver las 12 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](https://img.shields.io/badge/Playgrounds-iximiuz_Labs-8A2BE2?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](https://img.shields.io/badge/KubeCafé-Cómo_Opera_K8s-00C7B7?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
+> | [![Comunidad CNCF](https://img.shields.io/badge/CNCF-Capitulo_Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](https://img.shields.io/badge/YouTube-12_Sesiones_Grabadas-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#grabaciones-youtube)<br>[**Ver las 12 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](https://img.shields.io/badge/Playgrounds-iximiuz_Labs-8A2BE2?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](https://img.shields.io/badge/KubeCafe-Como_Opera_K8s-00C7B7?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
 
 > [!TIP]
 > ### ⚡ ¿Practicas en Local? Crea tu Clúster Kind + Cilium + Headlamp en 1 Comando
@@ -79,7 +79,7 @@
 >   <img src="./recursos/img/demo-setup-lab.gif" alt="Demo en vivo de setup-lab.sh creando clúster Kind con Cilium, LoadBalancer y Headlamp" width="820" />
 > </p>
 >
-> [![Setup Rápido Kind + Cilium](https://img.shields.io/badge/⚡_Setup_Automático-Kind_+_Cilium_+_Headlamp-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh) [![Ver Requisitos y Opciones](https://img.shields.io/badge/📖_Ver_Guía_Completa-Requisitos_y_Nodos-2563EB?style=for-the-badge&logo=bookstack&logoColor=white)](./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh)
+> [![Setup Rápido Kind + Cilium](https://img.shields.io/badge/Setup_Automatico-Kind_Cilium_Headlamp-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh) [![Ver Requisitos y Opciones](https://img.shields.io/badge/Ver_Guia_Completa-Requisitos_y_Nodos-2563EB?style=for-the-badge&logo=bookstack&logoColor=white)](./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh)
 
 > [!TIP]
 > 📚 **Documentación Oficial de Referencia:**  
@@ -344,10 +344,10 @@
 
 <div align="center">
 
-[![Progreso del Workshop](https://img.shields.io/badge/🚂_Estación_Actual-Proyecto_Final_(KubeCafé_Express)-0EA5E9?style=for-the-badge)](./proyecto-final)
-[![XP Desbloqueable Hoy](https://img.shields.io/badge/⚡_XP_Máximo-1,000_XP_(Almirante_K8s)-7E22CE?style=for-the-badge)](./ASISTENTES.md)
-[![Abrir Simulador KubeCafé](https://img.shields.io/badge/🎮_Probar_en_Vivo-Simulador_KubeCafé-326CE5?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
-[![Panel Interactivo 360](https://img.shields.io/badge/☕_Panel_360°-Las_7_Semanas_Interactivas-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
+[![Progreso del Workshop](https://img.shields.io/badge/Estacion_Actual-Proyecto_Final_KubeCafe-0EA5E9?style=for-the-badge)](./proyecto-final)
+[![XP Desbloqueable Hoy](https://img.shields.io/badge/XP_Maximo-1000_XP_Almirante_K8s-7E22CE?style=for-the-badge)](./ASISTENTES.md)
+[![Abrir Simulador KubeCafé](https://img.shields.io/badge/Probar_en_Vivo-Simulador_KubeCafe-326CE5?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+[![Panel Interactivo 360](https://img.shields.io/badge/Panel_360-7_Semanas_Interactivas-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
 
 **Progreso de la Travesía Cloud Native (7 módulos + Proyecto Final activos):**  
 `✅ Semana 00` ━━━▶ `✅ Semana 01` ━━━▶ `✅ Semana 02` ━━━▶ `✅ Semana 03` ━━━▶ `✅ Semana 04` ━━━▶ `✅ Semana 05` ━━━▶ `✅ Semana 06` ━━━▶ `🎓 Proyecto Final`
@@ -1239,7 +1239,7 @@ Gracias al apoyo de nuestros aliados y patrocinadores, los tripulantes más dest
 
 | 🏛️ Fundación Antivirus para la Deserción | 🧪 iximiuz Labs |
 | :---: | :---: |
-| [![Fundación Antivirus para la Deserción](https://img.shields.io/badge/Fundación_Antivirus_para_la_Deserción-Impulso_Educativo_y_Talento-0A66C2?style=for-the-badge)](https://www.fundacionantivirusparaladesercion.org/es) | [![iximiuz Labs](https://img.shields.io/badge/iximiuz_Labs-Laboratorios_Cloud_Native_Interactivos-2ea44f?style=for-the-badge)](https://labs.iximiuz.com/) |
+| [![Fundación Antivirus para la Deserción](https://img.shields.io/badge/Fundacion_Antivirus-Impulso_Educativo_y_Talento-0A66C2?style=for-the-badge)](https://www.fundacionantivirusparaladesercion.org/es) | [![iximiuz Labs](https://img.shields.io/badge/iximiuz_Labs-Laboratorios_Cloud_Native_Interactivos-2ea44f?style=for-the-badge)](https://labs.iximiuz.com/) |
 | Acompañamiento, mentoría y oportunidades para potenciar la permanencia estudiantil y el crecimiento profesional.<br>👉 **[fundacionantivirusparaladesercion.org/es](https://www.fundacionantivirusparaladesercion.org/es)** | Plataforma interactiva de laboratorios prácticos en contenedores, Linux, Kubernetes y DevOps.<br>👉 **[labs.iximiuz.com](https://labs.iximiuz.com/)** |
 
 </div>

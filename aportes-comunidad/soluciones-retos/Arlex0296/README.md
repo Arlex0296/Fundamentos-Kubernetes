@@ -11,7 +11,7 @@
 
 *«Aporte en PR #109: Solución retos semana 00 - Arlex0296»*
 
-[🐙 **GitHub (`@Arlex0296`)**](https://github.com/Arlex0296)
+<a href="https://github.com/Arlex0296"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@Arlex0296</code>)</b></a>
 
 ---
 

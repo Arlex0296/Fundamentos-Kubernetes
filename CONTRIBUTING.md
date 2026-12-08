@@ -2,10 +2,10 @@
 
 <div align="center">
 
-[![Registrarme en 30 seg](https://img.shields.io/badge/⛵_Registrarme_en_ASISTENTES-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Llenar Bitácora (+10 XP)](https://img.shields.io/badge/📔_Bitácora_y_Portafolio_(+10_XP)-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Sincronizar Fork](https://img.shields.io/badge/🔄_Cómo_Sincronizar_tu_Fork-00C7B7?style=for-the-badge&logo=git&logoColor=white)](./recursos/como-sincronizar-tu-fork.md)
-[![Ver Ranking](https://img.shields.io/badge/🏆_Ranking_y_Portafolios-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](./ASISTENTES.md)
+[![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Llenar Bitácora (+10 XP)](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Sincronizar Fork](https://img.shields.io/badge/Sincronizar-Tu_Fork-00C7B7?style=for-the-badge&logo=git&logoColor=white)](./recursos/como-sincronizar-tu-fork.md)
+[![Ver Ranking](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
 
 </div>
 

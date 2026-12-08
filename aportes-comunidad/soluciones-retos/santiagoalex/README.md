@@ -11,7 +11,7 @@
 
 *«Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos»*
 
-[🐙 **GitHub (`@santiagoalex`)**](https://github.com/santiagoalex) • [💼 **LinkedIn**](https://linkedin.com/in/santiagoasz/)
+<a href="https://github.com/santiagoalex"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@santiagoalex</code>)</b></a> • <a href="https://linkedin.com/in/santiagoasz/">💼 <b>LinkedIn</b></a>
 
 ---
 
