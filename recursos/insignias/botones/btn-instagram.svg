@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="32" role="img" aria-label="INSTAGRAM: @COLOMBIACLOUDNATIVE">
+  <defs>
+    <clipPath id="r"><rect width="284" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="96" height="32" fill="#0F172A"/>
+    <rect x="96" width="188" height="32" fill="#E11D48"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="48.0" y="20">INSTAGRAM</text>
+    <text x="190.0" y="20">@COLOMBIACLOUDNATIVE</text>
+  </g>
+</svg>

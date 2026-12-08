@@ -311,7 +311,7 @@ jobs:
               '',
               '### 📣 ¡Comparte tu aprendizaje personalizado en LinkedIn y Redes con 1 clic!',
               '',
-              `[![Descargar Tarjeta PNG](https://img.shields.io/badge/☸️_1._Descargar_Tarjeta_PNG-(1200x630)-2ea44f?style=for-the-badge&logo=kubernetes&logoColor=white)](${cardGeneratorUrl}) ${share.badgesBar}`,
+              `[![Descargar Tarjeta PNG](https://img.shields.io/badge/1._Descargar_Tarjeta_PNG-1200x630-2ea44f?style=for-the-badge&logo=kubernetes&logoColor=white)](${cardGeneratorUrl}) ${share.badgesBar}`,
               '',
               '#### 📋 Post personalizado para LinkedIn (con tus aprendizajes de esta semana):',
               '```text',

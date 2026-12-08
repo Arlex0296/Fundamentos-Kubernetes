@@ -1426,12 +1426,12 @@ function buildShareLinks(user, nombre, rango, points, hasPortfolioDir = false, f
     : `${REPO_URL}/blob/main/ASISTENTES.md`;
 
   const rankBadgeUrl = rango.includes('Almirante')
-    ? `https://img.shields.io/badge/KubeCafé_CNCF-🏆_Almirante_K8s_(${points}_XP)-6b21a8?style=for-the-badge&logo=kubernetes&logoColor=white`
+    ? `https://img.shields.io/badge/KubeCafe_CNCF-Almirante_K8s_${points}_XP-6b21a8?style=for-the-badge&logo=kubernetes&logoColor=white`
     : rango.includes('Capitán')
-      ? `https://img.shields.io/badge/KubeCafé_CNCF-⚓_Capitán_K8s_(${points}_XP)-f59e0b?style=for-the-badge&logo=kubernetes&logoColor=white`
+      ? `https://img.shields.io/badge/KubeCafe_CNCF-Capitan_K8s_${points}_XP-f59e0b?style=for-the-badge&logo=kubernetes&logoColor=white`
       : rango.includes('Timonel')
-        ? `https://img.shields.io/badge/KubeCafé_CNCF-🧭_Timonel_K8s_(${points}_XP)-7c3aed?style=for-the-badge&logo=kubernetes&logoColor=white`
-        : `https://img.shields.io/badge/KubeCafé_CNCF-⛵_Tripulante_K8s_(${points}_XP)-0284c7?style=for-the-badge&logo=kubernetes&logoColor=white`;
+        ? `https://img.shields.io/badge/KubeCafe_CNCF-Timonel_K8s_${points}_XP-7c3aed?style=for-the-badge&logo=kubernetes&logoColor=white`
+        : `https://img.shields.io/badge/KubeCafe_CNCF-Tripulante_K8s_${points}_XP-0284c7?style=for-the-badge&logo=kubernetes&logoColor=white`;
 
   // U+2800 (Braille blank): Carácter invisible que obliga al editor de LinkedIn a respetar saltos y párrafos sin unirlos
   const B = '⠀';
@@ -1468,10 +1468,10 @@ function buildShareLinks(user, nombre, rango, points, hasPortfolioDir = false, f
   const linkedinCompanyUrl = 'https://www.linkedin.com/company/cloud-native-colombia/';
 
   const badgesBar = [
-    `[![Publicar en LinkedIn](https://img.shields.io/badge/Publicar_en-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](${linkedinShareUrl})`,
+    `[![Publicar en LinkedIn](https://img.shields.io/badge/Publicar_en-LinkedIn-0A66C2?style=for-the-badge)](${linkedinShareUrl})`,
     `[![Instagram @colombiacloudnative](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](${instagramShareUrl})`,
     `[![YouTube @CloudNativeColombia](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](${youtubeShareUrl})`,
-    `[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](${linkedinCompanyUrl})`,
+    `[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge)](${linkedinCompanyUrl})`,
     `[![Compartir en WhatsApp](https://img.shields.io/badge/Compartir_en-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](${whatsappShareUrl})`,
     `[![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](${telegramShareUrl})`
   ].join(' ');
@@ -1598,11 +1598,11 @@ function generateStudentPortfolioReadme(student, evalResult) {
       : `> 💡 *¡Suma **+10 XP Bonus** por semana! Haz clic en **[📔 Registrar mi Bitácora de Aprendizaje en 20 segundos](${quickBitacoraUrl})** para documentar lo que aprendiste y obtener un post personalizado para LinkedIn.*`;
 
   const socialLinksBar = [
-    `[![GitHub](https://img.shields.io/badge/GitHub-@${user}-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/${user})`
+    `[🐙 **GitHub (\`@${user}\`)**](https://github.com/${user})`
   ];
   if (linkedin) {
     socialLinksBar.push(
-      `[![LinkedIn](https://img.shields.io/badge/LinkedIn-Conectar-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](${linkedin})`
+      `[💼 **LinkedIn**](${linkedin})`
     );
   }
 
@@ -1619,7 +1619,7 @@ function generateStudentPortfolioReadme(student, evalResult) {
 
 *«${motivacion}»*
 
-${socialLinksBar.join(' ')}
+${socialLinksBar.join(' • ')}
 
 ---
 
@@ -1697,7 +1697,7 @@ ${bitacorasSection}
 
 <div align="center">
 
-[![Agregar Bitácora Semanal](https://img.shields.io/badge/📔_Registrar_o_Actualizar_Bitácora_Semanal_(Formulario_1_min)-2ea44f?style=for-the-badge&logo=github)](${REPO_URL}/issues/new?template=bitacora-semanal.yml)
+[![Agregar Bitácora Semanal](../../../recursos/insignias/botones/btn-bitacora.svg)](${REPO_URL}/issues/new?template=bitacora-semanal.yml)
 
 </div>
 
@@ -1729,8 +1729,8 @@ ${share.shareMessage}
 
 <div align="center">
 
-[![Descargar Tarjeta PNG](https://img.shields.io/badge/1._Descargar_Tarjeta_PNG-1200x630-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](${cardGeneratorUrl})
-[![Publicar en LinkedIn](https://img.shields.io/badge/2._Crear_Post_en-LinkedIn-0A66C2?style=for-the-badge)](${share.linkedinShareUrl})
+[![Descargar Tarjeta PNG](../../../recursos/insignias/botones/btn-tarjeta-png.svg)](${cardGeneratorUrl})
+[![Publicar en LinkedIn](../../../recursos/insignias/botones/btn-linkedin.svg)](${share.linkedinShareUrl})
 
 </div>
 
@@ -1742,9 +1742,9 @@ ${share.shareMessage}
 
 <div align="center">
 
-[![Tarjeta PNG](https://img.shields.io/badge/Tarjeta_PNG-Para_Redes-10B981?style=for-the-badge)](${cardGeneratorUrl})
-[![Compartir en WhatsApp](https://img.shields.io/badge/Compartir_en-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](${share.whatsappShareUrl})
-[![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](${share.telegramShareUrl})
+[![Tarjeta PNG](../../../recursos/insignias/botones/btn-tarjeta-png.svg)](${cardGeneratorUrl})
+[![Compartir en WhatsApp](../../../recursos/insignias/botones/btn-whatsapp.svg)](${share.whatsappShareUrl})
+[![Compartir en Telegram](../../../recursos/insignias/botones/btn-telegram.svg)](${share.telegramShareUrl})
 
 </div>
 
@@ -1752,9 +1752,9 @@ ${share.shareMessage}
 
 <div align="center">
 
-[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge)](${share.linkedinCompanyUrl})
-[![Instagram @colombiacloudnative](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](${share.instagramShareUrl})
-[![YouTube @CloudNativeColombia](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](${share.youtubeShareUrl})
+[![LinkedIn Comunidad](../../../recursos/insignias/botones/btn-linkedin.svg)](${share.linkedinCompanyUrl})
+[![Instagram @colombiacloudnative](../../../recursos/insignias/botones/btn-instagram.svg)](${share.instagramShareUrl})
+[![YouTube @CloudNativeColombia](../../../recursos/insignias/botones/btn-youtube.svg)](${share.youtubeShareUrl})
 
 </div>
 
@@ -1909,11 +1909,12 @@ function buildReadmeMosaicSection(students, instructorsList = []) {
 
 <div align="center">
 
-[![Tripulantes a Bordo](https://img.shields.io/badge/⛵_Tripulantes_a_Bordo-${students.length}-00C7B7?style=for-the-badge)](./ASISTENTES.md)
-[![Registrarme en 30 seg](https://img.shields.io/badge/➕_¡Regístrate_Aquí!_(Formulario_Visual)-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Registrar Bitácora Semanal](https://img.shields.io/badge/📔_Bitácora_Semanal_y_Portafolio-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Actualizar mis Datos](https://img.shields.io/badge/✏️_Actualizar_mis_Datos_o_Redes-f57c00?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Ver Ranking Completo](https://img.shields.io/badge/🏆_Ver_Tabla_de_Puntajes_y_Redes-326CE5?style=for-the-badge)](./ASISTENTES.md)
+[![Tripulantes a Bordo](https://img.shields.io/badge/Tripulantes_a_Bordo-${students.length}-00C7B7?style=for-the-badge)](./ASISTENTES.md)
+[![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Registrar Bitácora Semanal](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Bonus Comunidad 250 XP](./recursos/insignias/botones/btn-bonus.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
+[![Actualizar mis Datos](./recursos/insignias/botones/btn-actualizar.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Ver Ranking Completo](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
 
 ${instructorsBlock}<details>
 <summary><b>🏆 Ver Mosaico Completo de la Tripulación (${students.length} Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="32" role="img" aria-label="TARJETA PNG: DESCARGAR 1200x630">
+  <defs>
+    <clipPath id="r"><rect width="284" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="112" height="32" fill="#0F172A"/>
+    <rect x="112" width="172" height="32" fill="#10B981"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="56.0" y="20">TARJETA PNG</text>
+    <text x="198.0" y="20">DESCARGAR 1200x630</text>
+  </g>
+</svg>
