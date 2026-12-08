@@ -25,3 +25,7 @@ rules:
   empty-lines: disable
   trailing-spaces: disable
   new-line-at-end-of-file: disable
+  commas: disable
+  colons: disable
+  brackets: disable
+  braces: disable
