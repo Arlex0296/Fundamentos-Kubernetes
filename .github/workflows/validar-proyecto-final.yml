@@ -114,3 +114,30 @@ jobs:
 
           print(f"✅ CI Seguridad OK: {workloads} workloads endurecidos, Nginx/Frontend OK y 7/7 pruebas de Caja aprobadas.")
           EOF
+
+  escanear-imagenes-trivy:
+    name: Build y Escaneo Trivy (HIGH/CRITICAL)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Construir las 3 imágenes y verificar usuario non-root (UID 10001)
+        run: |
+          docker build -t kubecafe-caja:1.0.0 ./proyecto-final/app/caja
+          docker build -t kubecafe-barista:1.0.0 ./proyecto-final/app/barista
+          docker build -t kubecafe-mostrador:1.0.0 ./proyecto-final/app/mostrador
+          for img in kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0; do
+            uid=$(docker run --rm --entrypoint id "$img" -u)
+            test "$uid" = "10001"
+            echo "✅ $img corre como UID $uid"
+          done
+
+      - name: Escanear vulnerabilidades HIGH/CRITICAL con Trivy
+        run: |
+          for img in kubecafe-caja:1.0.0 kubecafe-barista:1.0.0 kubecafe-mostrador:1.0.0; do
+            echo "🔍 Escaneando $img..."
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+              ghcr.io/aquasecurity/trivy:latest image \
+              --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$img"
+          done

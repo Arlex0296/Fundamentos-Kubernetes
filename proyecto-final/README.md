@@ -247,9 +247,10 @@ docker run --rm --entrypoint id kubecafe-caja:1.0.0
 docker run --rm --entrypoint id kubecafe-barista:1.0.0
 docker run --rm --entrypoint id kubecafe-mostrador:1.0.0
 
-# 3. (Opcional - Seguridad) Escanea vulnerabilidades con Trivy:
-# trivy image --severity HIGH,CRITICAL kubecafe-caja:1.0.0
-# trivy image --severity HIGH,CRITICAL kubecafe-mostrador:1.0.0
+# 3. (Seguridad) Escanea vulnerabilidades en las 3 imágenes con Trivy (también se ejecuta en CI):
+# trivy image --severity HIGH,CRITICAL --ignore-unfixed kubecafe-caja:1.0.0
+# trivy image --severity HIGH,CRITICAL --ignore-unfixed kubecafe-barista:1.0.0
+# trivy image --severity HIGH,CRITICAL --ignore-unfixed kubecafe-mostrador:1.0.0
 
 # 4. Levanta el stack completo (PostgreSQL 16 + Caja + Barista + Mostrador)
 docker compose up -d
