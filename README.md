@@ -1,64 +1,83 @@
 <div align="center">
 
-# ☸️ De Cero a Capitán en Kubernetes
-### Workshop Práctico de 7 Semanas + Proyecto Final KubeCafé Express — Cloud Native Medellín 🏔️☕
+<img src="./recursos/img/hero-banner-kubecafe.png" width="100%" alt="De Cero a Capitán en Kubernetes — Workshop Práctico de 7 Semanas + Proyecto Final KubeCafé Express — Cloud Native Medellín" />
 
+<br><br>
+
+<!-- Fila 1: Estado del Repositorio y Estrellas (estilo uniforme for-the-badge) -->
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io/es/)
-[![Cloud Native Medellín CNCF](https://img.shields.io/badge/Comunidad_CNCF-Cloud_Native_Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Bienvenidos-10B981?style=for-the-badge&logo=git&logoColor=white)](./CONTRIBUTING.md)
+[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-F59E0B?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Validar YAML](https://img.shields.io/github/actions/workflow/status/edwinbermudez91/Fundamentos-Kubernetes/lint-yaml.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=YAML%20CI)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml)
+[![Validar Enlaces](https://img.shields.io/github/actions/workflow/status/edwinbermudez91/Fundamentos-Kubernetes/check-links.yml?style=for-the-badge&logo=markdown&logoColor=white&label=Links)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/edwinbermudez91/Fundamentos-Kubernetes?style=for-the-badge&logo=github&label=%E2%AD%90%20Apoya%20con%20una%20Estrella&color=F59E0B)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers)
+
+<!-- Fila 2: Comunidad Oficial -->
+[![Cloud Native Medellín CNCF](https://img.shields.io/badge/CNCF-Cloud_Native_Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
+[![YouTube Grabaciones](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
 [![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge)](https://www.linkedin.com/company/cloud-native-colombia/)
 [![Instagram](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/colombiacloudnative/)
-[![YouTube Grabaciones](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
-[![Laboratorios iximiuz](https://img.shields.io/badge/Labs-iximiuz_Playground-blueviolet?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)
-[![Simulador KubeCafé](https://img.shields.io/badge/Simulador-KubeCafe_K8s-success?style=for-the-badge&logo=coffeescript&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
-[![Portafolios y Ranking](https://img.shields.io/badge/Portafolios_y_Ranking-ASISTENTES-8B5CF6?style=for-the-badge&logo=kubernetes&logoColor=white)](./ASISTENTES.md)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Bienvenidos-brightgreen.svg?style=for-the-badge)](./CONTRIBUTING.md)
-[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![GitHub Stars](https://img.shields.io/github/stars/edwinbermudez91/Fundamentos-Kubernetes?style=for-the-badge&logo=github&label=%E2%AD%90_Apoya_con_una_Estrella&color=F59E0B)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers)
-[![Validar YAML](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml/badge.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml)
-[![Validar Enlaces](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml/badge.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml)
 
 <p align="center">
   <b>Un repositorio vivo construido por y para la comunidad.</b><br>
-  Aprende haciendo, rompe cosas sin miedo en tu entorno local y haz tu primer aporte al Open Source.<br>
-  <sub>⭐ <b>¿Te está sirviendo este workshop? ¡Regálanos una estrella arriba a la derecha!</b> Cada ⭐ ayuda a que más personas en el mundo descubran este material gratuito en español y permite que el proyecto siga creciendo.</sub>
+  Aprende haciendo, rompe cosas sin miedo en tu entorno local o en el navegador y haz tu primer aporte al Open Source.<br>
+  <sub>⭐ <b>¿Te está sirviendo este workshop? ¡Regálanos una estrella arriba a la derecha!</b> Cada ⭐ ayuda a que más personas descubran este material gratuito en español.</sub>
 </p>
 
-[🇨🇴 Únete al Capítulo CNCF Medellín](https://ocgroups.dev/cncf/group/2majk4r) •
-[🏢 LinkedIn (@cloud-native-colombia)](https://www.linkedin.com/company/cloud-native-colombia/) •
-[📸 Instagram (@colombiacloudnative)](https://www.instagram.com/colombiacloudnative/) •
-[📺 Grabaciones en YouTube (12 Sesiones)](#grabaciones-youtube) •
-[🧪 Laboratorios Online en iximiuz](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/) •
-[☕ Simulador KubeCafé (Cómo Opera K8s)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) •
-[🎓 Proyecto Final (+250 XP)](./proyecto-final) •
-[🏆 Bonus Comunidad (+250 XP)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml) •
-[🏆 Muro y Portafolios (`ASISTENTES.md`)](./ASISTENTES.md) •
-[📂 Carpeta de Portafolios](./aportes-comunidad/soluciones-retos) •
-[🎓 Guía de Portafolio y Badges](./recursos/portafolio-y-badges.md) •
-[📔 Formulario de Bitácora Semanal](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml) •
-[⚡ Guía Shell DX (Terminal Pro)](./recursos/guia-shell-dx-kubernetes.md) •
-[🔄 Sincronizar tu Fork](./recursos/como-sincronizar-tu-fork.md) •
-[❓ FAQ Comunidad](./recursos/faq.md) •
-[📊 Diapositivas (PDF)](./recursos/diapositivas/README.md) •
-[☕ Analogía KubeCafé](./recursos/de-un-tinto-a-kubernetes.md) •
-[⚓ Guía de Harbor](./recursos/guia-harbor-registry.md) •
-[🛡️ Guía de Trivy](./recursos/guia-trivy-seguridad.md) •
-[🤖 Guía de Ollama](./recursos/guia-ollama-ia-local.md) •
-[📂 Explorador Visual](#directorio-visual) •
+<!-- Barra Principal de Acciones (CTAs) -->
+[![Empezar Ahora](https://img.shields.io/badge/🚀_Empezar_Ahora-Paso_0-10B981?style=for-the-badge)](#paso-0-prepara-tu-laboratorio)
+[![Proyecto Final](https://img.shields.io/badge/🎓_Proyecto_Final-+250_XP-F59E0B?style=for-the-badge)](./proyecto-final)
+[![Laboratorios iximiuz](https://img.shields.io/badge/🧪_Labs_Online-iximiuz_Playground-8B5CF6?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)
+[![Simulador KubeCafé](https://img.shields.io/badge/☕_Simulador_Visual-KubeCafe_K8s-0EA5E9?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+[![Portafolios y Ranking](https://img.shields.io/badge/🏆_Ranking_y_Muro-ASISTENTES-EC4899?style=for-the-badge)](./ASISTENTES.md)
 
-**🗺️ Módulos del Curso:**
-[🐳 Sem 00: Docker](./semana-00-fundamentos-docker) •
-[🌱 Sem 01: Pods](./semana-01-arquitectura) •
-[🔄 Sem 02: Deployments](./semana-02-deployments) •
-[🌐 Sem 03: Services & Gateway](./semana-03-services-gateway) •
-[💾 Sem 04: Config & Storage](./semana-04-configuracion-almacenamiento) •
-[🛡️ Sem 05: Salud & Seguridad](./semana-05-operacion-seguridad) •
-[⚓ Sem 06: Helm](./semana-06-helm) •
-[🎓 Proyecto Final: KubeCafé Express](./proyecto-final)
-[🚀 Empezar Ahora](#paso-0-prepara-tu-laboratorio) •
-[🗺️ Mapa de Ruta](#mapa-de-ruta) •
-[🏆 Rangos y Premios](#-rangos-de-navegación-y-puntaje-gamificación)
+<br>
+
+<!-- Barra Limpia de Módulos del Curso -->
+[![Sem 00](https://img.shields.io/badge/00-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](./semana-00-fundamentos-docker)
+[![Sem 01](https://img.shields.io/badge/01-Pods-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](./semana-01-arquitectura)
+[![Sem 02](https://img.shields.io/badge/02-Deployments-10B981?style=flat-square&logo=kubernetes&logoColor=white)](./semana-02-deployments)
+[![Sem 03](https://img.shields.io/badge/03-Redes_%26_Gateway-06B6D4?style=flat-square&logo=cilium&logoColor=white)](./semana-03-services-gateway)
+[![Sem 04](https://img.shields.io/badge/04-Config_%26_Storage-8B5CF6?style=flat-square&logo=kubernetes&logoColor=white)](./semana-04-configuracion-almacenamiento)
+[![Sem 05](https://img.shields.io/badge/05-Seguridad_%26_RBAC-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white)](./semana-05-operacion-seguridad)
+[![Sem 06](https://img.shields.io/badge/06-Helm-EC4899?style=flat-square&logo=helm&logoColor=white)](./semana-06-helm)
+[![Proyecto Final](https://img.shields.io/badge/PF-KubeCafe_Express-F59E0B?style=flat-square&logo=argo&logoColor=white)](./proyecto-final)
 
 </div>
+
+<table align="center">
+  <tr>
+    <th align="left">🏆 Portafolio y Gamificación</th>
+    <th align="left">🛠️ Guías Técnicas y Recursos</th>
+    <th align="left">🧭 Navegación y Ayuda</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      • <a href="./ASISTENTES.md"><b>Muro y Portafolios (<code>ASISTENTES.md</code>)</b></a><br>
+      • <a href="./aportes-comunidad/soluciones-retos">Carpeta de Portafolios</a><br>
+      • <a href="./recursos/portafolio-y-badges.md">Guía de Portafolio y Badges</a><br>
+      • <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml">Formulario de Bitácora Semanal</a><br>
+      • <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml"><b>Bonus Comunidad (+250 XP)</b></a><br>
+      • <a href="#-rangos-de-navegación-y-puntaje-gamificación">Rangos y Premios (hasta 1,000 XP)</a>
+    </td>
+    <td valign="top">
+      • <a href="./recursos/de-un-tinto-a-kubernetes.md"><b>Analogía KubeCafé (Del Tinto a K8s)</b></a><br>
+      • <a href="./recursos/diapositivas/README.md">Diapositivas de Clases (PDF)</a><br>
+      • <a href="./recursos/guia-harbor-registry.md">Guía de Harbor Registry</a><br>
+      • <a href="./recursos/guia-trivy-seguridad.md">Guía de Seguridad con Trivy</a><br>
+      • <a href="./recursos/guia-ollama-ia-local.md">Guía de IA Local con Ollama</a><br>
+      • <a href="./recursos/guia-shell-dx-kubernetes.md">Guía Shell DX (Terminal Pro)</a>
+    </td>
+    <td valign="top">
+      • <a href="#mapa-de-ruta"><b>Mapa de Ruta del Curso</b></a><br>
+      • <a href="#directorio-visual">Explorador Visual del Repo</a><br>
+      • <a href="#grabaciones-youtube"><b>Grabaciones en YouTube (12 Sesiones)</b></a><br>
+      • <a href="./recursos/como-sincronizar-tu-fork.md">Cómo Sincronizar tu Fork</a><br>
+      • <a href="./recursos/faq.md">Preguntas Frecuentes (FAQ)</a><br>
+      • <a href="https://ocgroups.dev/cncf/group/2majk4r">Únete al Capítulo CNCF Medellín</a>
+    </td>
+  </tr>
+</table>
 
 ---
 
