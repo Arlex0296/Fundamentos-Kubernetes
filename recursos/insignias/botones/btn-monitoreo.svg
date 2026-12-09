@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="30" role="img" aria-label="OBSERVABILIDAD: PROMETHEUS + GRAFANA">
+  <defs>
+    <clipPath id="r"><rect width="306" height="30" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="130" height="30" fill="#0F172A"/>
+    <rect x="130" width="176" height="30" fill="#E6522C"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="700">
+    <text x="65.0" y="18.9">OBSERVABILIDAD</text>
+    <text x="218.0" y="18.9">PROMETHEUS + GRAFANA</text>
+  </g>
+</svg>

@@ -18,7 +18,7 @@ Antes de ejecutar comandos, entiende el **mapa completo de componentes** que vas
 </p>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-Ver_Diagrama_Interactivo_Mermaid-2563EB?style=for-the-badge&logo=mermaid&logoColor=white" alt="Desplegar diagrama interactivo Mermaid" /></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🗺️ Ver diagrama interactivo detallado (Mermaid)</b></summary>
 
 ```mermaid
 flowchart TB
@@ -168,7 +168,7 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 > **¡ATENCIÓN — REEMPLAZA `TU-USUARIO-GITHUB` POR TU USUARIO REAL DE GITHUB!**  
 > En todos los comandos de esta guía donde veas **`TU-USUARIO-GITHUB`**, debes cambiarlo por tu usuario exacto de GitHub (por ejemplo `ing-ehbc` o `criguex`). Si lo copias literal, comandos como `git add`, `helm` o `kubectl apply` fallarán con `No such file or directory`.
 
-## ![Misión 0](https://img.shields.io/badge/MISIÓN_0-10B981?style=for-the-badge&logo=kubernetes&logoColor=white) Prerrequisitos y Elección de Clúster (`Opción A: Local` vs `Opción B: iximiuz Labs`)
+## ![Misión 0](../recursos/insignias/botones/mision-0.svg) Prerrequisitos y Elección de Clúster (`Opción A: Local` vs `Opción B: iximiuz Labs`)
 
 Puedes completar todo el Proyecto Final **en tu computador (Kind)** o **100% online sin instalar nada (iximiuz Labs)**. Elige una de las dos opciones:
 
@@ -229,7 +229,7 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
 
 ---
 
-## ![Misión 1](https://img.shields.io/badge/MISIÓN_1-3B82F6?style=for-the-badge&logo=github&logoColor=white) Pon tu Marca Real en el Proyecto (`+10 XP`)
+## ![Misión 1](../recursos/insignias/botones/mision-1.svg) Pon tu Marca Real en el Proyecto (`+10 XP`)
 
 1. **Asegúrate de trabajar sobre tu propio Fork sincronizado** en GitHub (`https://github.com/TU-USUARIO-GITHUB/Fundamentos-Kubernetes`) y de estar en la raíz del repositorio:
    ```bash
@@ -255,7 +255,7 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
 
 ---
 
-## ![Misión 2](https://img.shields.io/badge/MISIÓN_2-0EA5E9?style=for-the-badge&logo=docker&logoColor=white) Containeriza tu Cafetería (`+25 XP` · Semana 00)
+## ![Misión 2](../recursos/insignias/botones/mision-2.svg) Containeriza tu Cafetería (`+25 XP` · Semana 00)
 
 En esta misión construirás las 3 imágenes endurecidas (`python:3.12-alpine` multi-stage y `nginx:1.27-alpine`), validarás que corren como **usuario no-root (`UID 10001`)** y probarás el flujo completo en local con Docker Compose:
 
@@ -307,7 +307,7 @@ docker compose ps
 
 ---
 
-## ![Misión 3](https://img.shields.io/badge/MISIÓN_3-8B5CF6?style=for-the-badge&logo=helm&logoColor=white) Registry Harbor (Helm) y Despliegue con `StorageClass` Dinámico (`+40 XP`)
+## ![Misión 3](../recursos/insignias/botones/mision-3.svg) Registry Harbor (Helm) y Despliegue con `StorageClass` Dinámico (`+40 XP`)
 
 En entornos con máquina pivote (como `dev-machine` en **iximiuz Labs**) o múltiples nodos, las imágenes construidas en Misión 2 solo viven en esa máquina. Para que los nodos del clúster (y luego **Argo CD** en Misión 5) puedan descargarlas siempre, instalaremos **Harbor Registry vía Helm** antes de desplegar nuestra aplicación.
 
@@ -375,7 +375,7 @@ helm test kubecafe -n kubecafe-express
 
 ---
 
-## ![Misión 4](https://img.shields.io/badge/MISIÓN_4-EF4444?style=for-the-badge&logo=cilium&logoColor=white) Pruebas de Fuego (`+55 XP` · CKA / CKAD / CKS)
+## ![Misión 4](../recursos/insignias/botones/mision-4.svg) Pruebas de Fuego (`+55 XP` · CKA / CKAD / CKS)
 
 Ejecuta las **3 pruebas prácticas** y anota lo observado en tu `bitacora.md`:
 
@@ -440,7 +440,7 @@ kubectl run pod-inseguro --image=busybox:1.36 -n kubecafe-express \
 
 ---
 
-## ![Misión 5](https://img.shields.io/badge/MISIÓN_5-F97316?style=for-the-badge&logo=argo&logoColor=white) Aprovisionamiento GitOps con Argo CD desde tu Fork (`+60 XP`)
+## ![Misión 5](../recursos/insignias/botones/mision-5.svg) Aprovisionamiento GitOps con Argo CD desde tu Fork (`+60 XP`)
 
 En esta misión cederás el control del despliegue a **Argo CD** para que **tu propio Fork de GitHub** sea la única fuente de verdad.
 
@@ -452,7 +452,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 *(Argo CD lee desde GitHub, no desde tu disco local)*:
 
 <details>
-<summary><img src="https://img.shields.io/badge/🔐_DESPLEGAR-Autenticarse_en_Git_sin_Tokens_(iximiuz_Labs)-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Desplegar guía de autenticación Git en iximiuz Labs" /></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🔐 ¿Estás en iximiuz Labs (<code>dev-machine</code>) y Git te pide usuario/contraseña? Autentícate en 15 seg sin crear tokens</b></summary>
 <br>
 
 1. Instala GitHub CLI (`gh`) si aún no está instalado:
@@ -504,7 +504,7 @@ helm uninstall kubecafe -n kubecafe-express
 
 ---
 
-## ![Observabilidad](https://img.shields.io/badge/BONUS_OBSERVABILIDAD-Prometheus_%2B_Grafana-E6522C?style=for-the-badge&logo=prometheus&logoColor=white) Monitoreo en Tiempo Real (`+100 XP` Bonus Producción)
+## ![Observabilidad](../recursos/insignias/botones/mision-obs.svg) Monitoreo en Tiempo Real (`+100 XP` Bonus Producción)
 
 Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con **Prometheus** y **Grafana** para monitorear en tiempo real los pedidos (`kubecafe_orders_total`), baristas activos (`kubecafe_baristas_active`) y estado de PostgreSQL (`kubecafe_db_up`).
 
@@ -513,7 +513,7 @@ Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con 
 
 ---
 
-## ![Misión 6](https://img.shields.io/badge/MISIÓN_6-F59E0B?style=for-the-badge&logo=checkmarx&logoColor=white) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
+## ![Misión 6](../recursos/insignias/botones/mision-6.svg) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
 
 1. **Toma las 2 capturas obligatorias** y guárdalas dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/evidencias/`:
    - En tu Mostrador, haz clic en **`📸 Modo Certificado`** y guarda la captura como **`evidencias/sello-capitan-k8s.png`**.

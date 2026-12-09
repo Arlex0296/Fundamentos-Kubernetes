@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="26" role="img" aria-label="01: PODS">
+  <defs>
+    <clipPath id="r"><rect width="104" height="26" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="44" height="26" fill="#0F172A"/>
+    <rect x="44" width="60" height="26" fill="#326CE5"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="700">
+    <text x="22.0" y="16.4">01</text>
+    <text x="74.0" y="16.4">PODS</text>
+  </g>
+</svg>

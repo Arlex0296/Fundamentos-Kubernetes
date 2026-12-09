@@ -4,19 +4,25 @@
 
 <br><br>
 
-<!-- Fila 1: Estado del Repositorio y Estrellas (estilo uniforme for-the-badge) -->
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io/es/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Bienvenidos-10B981?style=for-the-badge&logo=git&logoColor=white)](./CONTRIBUTING.md)
-[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-F59E0B?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Validar YAML](https://img.shields.io/github/actions/workflow/status/edwinbermudez91/Fundamentos-Kubernetes/lint-yaml.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=YAML%20CI)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml)
-[![Validar Enlaces](https://img.shields.io/github/actions/workflow/status/edwinbermudez91/Fundamentos-Kubernetes/check-links.yml?style=for-the-badge&logo=markdown&logoColor=white&label=Links)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/edwinbermudez91/Fundamentos-Kubernetes?style=for-the-badge&logo=github&label=%E2%AD%90%20Apoya%20con%20una%20Estrella&color=F59E0B)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers)
+<!-- Fila 1: Estado del Repositorio y Estrellas (SVG locales sin fallos de proxy) -->
+<p align="center">
+  <a href="https://kubernetes.io/es/"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="28" alt="Kubernetes Workshop" /></a>
+  <a href="./CONTRIBUTING.md"><img src="./recursos/insignias/botones/badge-prs.svg" height="28" alt="PRs Bienvenidos" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="28" alt="Licencia MIT" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers"><img src="./recursos/insignias/botones/badge-estrella.svg" height="28" alt="Apoya con una Estrella" /></a>
+</p>
 
-<!-- Fila 2: Comunidad Oficial -->
-[![Cloud Native Medellín CNCF](https://img.shields.io/badge/CNCF-Cloud_Native_Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)
-[![YouTube Grabaciones](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
-[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge)](https://www.linkedin.com/company/cloud-native-colombia/)
-[![Instagram](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/colombiacloudnative/)
+<!-- Fila 2: Comunidad Oficial y Estado CI -->
+<p align="center">
+  <a href="https://ocgroups.dev/cncf/group/2majk4r"><img src="./recursos/insignias/botones/btn-comunidad-cncf.svg" height="28" alt="CNCF Cloud Native Medellín" /></a>
+  <a href="https://www.youtube.com/@CloudNativeColombia"><img src="./recursos/insignias/botones/btn-youtube.svg" height="28" alt="YouTube @CloudNativeColombia" /></a>
+  <a href="https://www.linkedin.com/company/cloud-native-colombia/"><img src="./recursos/insignias/botones/btn-linkedin.svg" height="28" alt="LinkedIn Cloud Native Colombia" /></a>
+  <a href="https://www.instagram.com/colombiacloudnative/"><img src="./recursos/insignias/botones/btn-instagram.svg" height="28" alt="Instagram @colombiacloudnative" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml/badge.svg" alt="Validar YAML" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml/badge.svg" alt="Validar Enlaces" /></a>
+</p>
 
 <p align="center">
   <b>Un repositorio vivo construido por y para la comunidad.</b><br>
@@ -25,23 +31,25 @@
 </p>
 
 <!-- Barra Principal de Acciones (CTAs) -->
-[![Empezar Ahora](https://img.shields.io/badge/🚀_Empezar_Ahora-Paso_0-10B981?style=for-the-badge)](#paso-0-prepara-tu-laboratorio)
-[![Proyecto Final](https://img.shields.io/badge/🎓_Proyecto_Final-+250_XP-F59E0B?style=for-the-badge)](./proyecto-final)
-[![Laboratorios iximiuz](https://img.shields.io/badge/🧪_Labs_Online-iximiuz_Playground-8B5CF6?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)
-[![Simulador KubeCafé](https://img.shields.io/badge/☕_Simulador_Visual-KubeCafe_K8s-0EA5E9?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
-[![Portafolios y Ranking](https://img.shields.io/badge/🏆_Ranking_y_Muro-ASISTENTES-EC4899?style=for-the-badge)](./ASISTENTES.md)
-
-<br>
+<p align="center">
+  <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/cta-empezar.svg" height="32" alt="Empezar Ahora" /></a>
+  <a href="./proyecto-final"><img src="./recursos/insignias/botones/cta-proyecto-final.svg" height="32" alt="Proyecto Final +250 XP" /></a>
+  <a href="https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/"><img src="./recursos/insignias/botones/cta-iximiuz.svg" height="32" alt="Laboratorios iximiuz" /></a>
+  <a href="https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html"><img src="./recursos/insignias/botones/cta-simulador.svg" height="32" alt="Simulador KubeCafé" /></a>
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/cta-ranking.svg" height="32" alt="Portafolios y Ranking" /></a>
+</p>
 
 <!-- Barra Limpia de Módulos del Curso -->
-[![Sem 00](https://img.shields.io/badge/00-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](./semana-00-fundamentos-docker)
-[![Sem 01](https://img.shields.io/badge/01-Pods-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](./semana-01-arquitectura)
-[![Sem 02](https://img.shields.io/badge/02-Deployments-10B981?style=flat-square&logo=kubernetes&logoColor=white)](./semana-02-deployments)
-[![Sem 03](https://img.shields.io/badge/03-Redes_%26_Gateway-06B6D4?style=flat-square&logo=cilium&logoColor=white)](./semana-03-services-gateway)
-[![Sem 04](https://img.shields.io/badge/04-Config_%26_Storage-8B5CF6?style=flat-square&logo=kubernetes&logoColor=white)](./semana-04-configuracion-almacenamiento)
-[![Sem 05](https://img.shields.io/badge/05-Seguridad_%26_RBAC-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white)](./semana-05-operacion-seguridad)
-[![Sem 06](https://img.shields.io/badge/06-Helm-EC4899?style=flat-square&logo=helm&logoColor=white)](./semana-06-helm)
-[![Proyecto Final](https://img.shields.io/badge/PF-KubeCafe_Express-F59E0B?style=flat-square&logo=argo&logoColor=white)](./proyecto-final)
+<p align="center">
+  <a href="./semana-00-fundamentos-docker"><img src="./recursos/insignias/botones/mod-00.svg" height="25" alt="Sem 00: Docker" /></a>
+  <a href="./semana-01-arquitectura"><img src="./recursos/insignias/botones/mod-01.svg" height="25" alt="Sem 01: Pods" /></a>
+  <a href="./semana-02-deployments"><img src="./recursos/insignias/botones/mod-02.svg" height="25" alt="Sem 02: Deployments" /></a>
+  <a href="./semana-03-services-gateway"><img src="./recursos/insignias/botones/mod-03.svg" height="25" alt="Sem 03: Redes & Gateway" /></a>
+  <a href="./semana-04-configuracion-almacenamiento"><img src="./recursos/insignias/botones/mod-04.svg" height="25" alt="Sem 04: Config & Storage" /></a>
+  <a href="./semana-05-operacion-seguridad"><img src="./recursos/insignias/botones/mod-05.svg" height="25" alt="Sem 05: Seguridad & RBAC" /></a>
+  <a href="./semana-06-helm"><img src="./recursos/insignias/botones/mod-06.svg" height="25" alt="Sem 06: Helm" /></a>
+  <a href="./proyecto-final"><img src="./recursos/insignias/botones/mod-pf.svg" height="25" alt="Proyecto Final: KubeCafé Express" /></a>
+</p>
 
 </div>
 
@@ -434,7 +442,7 @@ flowchart LR
 ### 🎒 Explorador Interactivo de Misiones (Haz clic para inspeccionar cada semana)
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🐳_Semana_00:_Docker_(_+50_XP_)-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Desplegar Semana 00" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐳 Semana 00: De Código a Contenedor con Docker (+50 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Antes de abrir una sucursal con múltiples mesas, debes aprender a tostar el grano (`Código`), escribir la receta exacta (`Dockerfile`) y sellar bolsas de café idénticas (`Imágenes OCI`) que sepan igual en cualquier computador.
@@ -450,7 +458,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🌱_Semana_01:_Arquitectura_y_Pods_(_+40_XP_)-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 01" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🌱 Semana 01: El Motor por Dentro y tu Primer Pod (+40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Inauguramos el local entendiendo cómo la **Oficina de Gerencia (`Control Plane`)** recibe órdenes en la **Caja (`API Server`)**, las anota en el **Libro Contable (`etcd`)**, elige una **Mesa libre (`Scheduler`)** y le ordena al **Barista (`kubelet`)** servir tu primera **Bandeja (`Pod`)**.
@@ -469,7 +477,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🔄_Semana_02:_Deployments_y_Probes_(_+40_XP_)-10B981?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 02" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🔄 Semana 02: Despliegues sin Caídas y Autorreparación (+40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Un Pod suelto es frágil: si se derrama la taza, nadie la repone. Aquí contratamos al **Supervisor de Barra (`ReplicaSet` + `Deployment`)** para garantizar que **siempre haya 3 baristas activos** (*Self-Healing*) y cambiar la receta del café en caliente sin cerrar la tienda (*Rolling Update* y *Rollback*).
@@ -486,7 +494,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🌐_Semana_03:_Redes_Cilium_y_Gateway_(_+40_XP_)-06B6D4?style=for-the-badge&logo=cilium&logoColor=white" alt="Desplegar Semana 03" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🌐 Semana 03: Redes en K8s — Services, CoreDNS y Gateway API (+40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Los baristas (`Pods`) cambian de IP cada vez que se reinician. Aquí contratamos al **Mesero (`Service`)** para dar una dirección fija interna (`ClusterIP`) o externa (`NodePort`), usamos el directorio **CoreDNS** entre namespaces y abrimos la **Puerta Principal (`Gateway`)** con la **Recepcionista (`HTTPRoute`)**.
@@ -506,7 +514,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-💾_Semana_04:_Config_Storage_y_StatefulSet_(_+50_XP_)-8B5CF6?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 04" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>💾 Semana 04: Configuración, Storage y StatefulSets (+50 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Separamos las **especias (`ConfigMap`)** y la **receta secreta (`Secret`)** de la imagen del contenedor, y conectamos una **Bodega externa (`PV/PVC`)** con `StorageClass` dinámico para que las ventas sobrevivan aunque se borre o reinicie el Pod.
@@ -526,7 +534,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🛡️_Semana_05:_Salud_Seguridad_y_RBAC_(_+40_XP_)-0EA5E9?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 05" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (+40 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Instalamos **termómetros de salud (`Startup/Readiness/Liveness Probes`)**, topes de agua y electricidad (`Limits` y `ResourceQuotas`), baristas sin privilegios (`SecurityContext`), carnets de permisos (`RBAC`) y aislamiento de red (`NetworkPolicies`).
@@ -544,7 +552,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-⚓_Semana_06:_Empaquetado_con_Helm_(_+60_XP_)-EC4899?style=for-the-badge&logo=helm&logoColor=white" alt="Desplegar Semana 06" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>⚓ Semana 06: Empaquetado y Despliegues con Helm (+60 XP)</b></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Creamos el **Kit de Franquicia (`Helm Chart`)** parametrizado con `values.yaml` para desplegar, validar (`helm lint`/`template`), actualizar (`helm upgrade`), revertir (`helm rollback`) y probar (`helm test`) sucursales en segundos.
@@ -561,17 +569,24 @@ flowchart LR
 </details>
 
 <details open>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🎓_Proyecto_Final:_KubeCafé_Express_(_+250_XP_·_1000_XP_)-F59E0B?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Proyecto Final KubeCafé Express" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🎓 Proyecto Final: KubeCafé Express — Harbor, GitOps, StatefulSet &amp; Observabilidad (+250 XP · Ruta a 1,000 XP)</b></summary>
 <br>
 
 > ☕ **Misión Final:** Integra las 7 semanas en una sucursal completa (**Mostrador Nginx + Caja Python + Barista Worker + Harbor Registry vía Helm + PostgreSQL StatefulSet + NetworkPolicy Zero Trust + Helm + Argo CD + Prometheus & Grafana**) apuntando a tu propio Fork.
 
-[![Entrar al Proyecto Final](https://img.shields.io/badge/🚀_Abrir_Proyecto_Final-proyecto--final%2F-F59E0B?style=for-the-badge)](./proyecto-final) [![Guía Harbor](https://img.shields.io/badge/🐳_Harbor_Helm-install--harbor.md-0284C7?style=for-the-badge)](./proyecto-final/registry/install-harbor.md) [![Guía Argo CD](https://img.shields.io/badge/🐙_Argo_CD_GitOps-install--argocd.md-EA580C?style=for-the-badge)](./proyecto-final/gitops/install-argocd.md) [![Guía Prometheus y Grafana](https://img.shields.io/badge/📊_Prometheus_%2B_Grafana-install--monitoring.md-E6522C?style=for-the-badge)](./proyecto-final/observability/install-monitoring.md) [![Plantilla Bitácora](https://img.shields.io/badge/📔_Bitácora-+50_XP-10B981?style=for-the-badge)](./proyecto-final/bitacora.md) [![Ruta Almirante 1000 XP](https://img.shields.io/badge/🏆_Ruta_Almirante-1000_XP-8B5CF6?style=for-the-badge)](./proyecto-final#-ruta-bonus-a-los-1000-xp-rango-máximo--almirante-k8s)
+<p>
+  <a href="./proyecto-final"><img src="./recursos/insignias/botones/btn-pf-abrir.svg" height="28" alt="Abrir Proyecto Final" /></a>
+  <a href="./proyecto-final/registry/install-harbor.md"><img src="./recursos/insignias/botones/btn-harbor.svg" height="28" alt="Guía Harbor Helm" /></a>
+  <a href="./proyecto-final/gitops/install-argocd.md"><img src="./recursos/insignias/botones/btn-argocd.svg" height="28" alt="Guía Argo CD GitOps" /></a>
+  <a href="./proyecto-final/observability/install-monitoring.md"><img src="./recursos/insignias/botones/btn-monitoreo.svg" height="28" alt="Guía Prometheus y Grafana" /></a>
+  <a href="./proyecto-final/bitacora.md"><img src="./recursos/insignias/botones/btn-bitacora.svg" height="28" alt="Plantilla Bitácora" /></a>
+  <a href="./proyecto-final#-ruta-bonus-a-los-1000-xp-rango-máximo--almirante-k8s"><img src="./recursos/insignias/botones/btn-almirante.svg" height="28" alt="Ruta Almirante 1000 XP" /></a>
+</p>
 </details>
 
 <a id="grabaciones-youtube"></a>
 <details open>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-📺_Grabaciones_YouTube_(@CloudNativeColombia)-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Desplegar Grabaciones YouTube" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📺 Grabaciones de las Sesiones en Vivo (YouTube — @CloudNativeColombia)</b></summary>
 <br>
 
 | Módulo | Sesión | Grabación | Fecha |
@@ -594,7 +609,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-☕_Vista_Rápida_y_Glosario_KubeCafé-78350F?style=for-the-badge&logo=coffeescript&logoColor=white" alt="Desplegar Glosario KubeCafé" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>☕ Vista Rápida de KubeCafé (Tabla de Correspondencia y Glosario Cafetero)</b></summary>
 <br>
 
 > 💡 **Glosario rápido de términos cafeteros usados en la analogía:**
@@ -636,7 +651,7 @@ flowchart LR
 No necesitas tarjeta de crédito ni cuentas en la nube; todo corre en tu computador. Haz clic abajo según lo que quieras revisar:
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-💻_Checklist_de_Herramientas_Necesarias-334155?style=for-the-badge" alt="Desplegar Checklist de Herramientas" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>💻 Checklist de herramientas necesarias (antes de la Clase 1)</b></summary>
 <br>
 
 1. **Contenedores:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) o Docker Engine corriendo.
@@ -649,7 +664,7 @@ No necesitas tarjeta de crédito ni cuentas en la nube; todo corre en tu computa
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-⚡_Prueba_Rápida:_¿Mi_Computador_Está_Listo?-10B981?style=for-the-badge" alt="Desplegar Prueba Rápida" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>⚡ Prueba rápida: ¿Cómo sé si mi computador ya está listo?</b></summary>
 <br>
 
 Abre tu terminal y ejecuta estos comandos. Si te responden una versión sin errores, ¡estás listo para despegar!
@@ -663,7 +678,7 @@ helm version
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🌐_Laboratorios_en_Navegador_y_Codespaces-0EA5E9?style=for-the-badge" alt="Desplegar Laboratorios en Navegador" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🌐 ¿Tu computador tiene pocos recursos? (Laboratorios en navegador y Codespaces)</b></summary>
 <br>
 
 Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria RAM para levantar clústeres locales, tienes **dos alternativas opcionales en la nube** sin instalar nada en tu PC:
@@ -678,7 +693,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🚀_Guía_Shell_DX_(Starship,_fzf,_Krew_y_Alias_CKA)-8B5CF6?style=for-the-badge" alt="Desplegar Guía Shell DX" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🚀 Guía Shell DX para Kubernetes (Starship, fzf, Krew y Alias CKA)</b></summary>
 <br>
 
 ¿Quieres ver en tiempo real en qué clúster y namespace estás parado, autocompletar nombres de Pods con `Tab` y cambiar de entorno en dos teclas?  
@@ -742,7 +757,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </table>
 
 <details>
-<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-👨‍🚀_Certificaciones_CNCF_del_Capitán_(CertDirectory)-0086FF?style=for-the-badge&logo=cncf&logoColor=white" alt="Desplegar Certificaciones CNCF" /></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>👨‍🚀 Ver certificaciones CNCF del Capitán (CertDirectory)</b></summary>
 <br>
 <a href="https://certdirectory.io/profile/edwinbermudez?utm_source=github&utm_medium=readme">
   <picture>

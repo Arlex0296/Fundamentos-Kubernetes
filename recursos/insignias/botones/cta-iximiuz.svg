@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="267" height="32" role="img" aria-label="LABS ONLINE: IXIMIUZ PLAYGROUND">
+  <defs>
+    <clipPath id="r"><rect width="267" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="107" height="32" fill="#0F172A"/>
+    <rect x="107" width="160" height="32" fill="#7C3AED"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="53.5" y="20.2">LABS ONLINE</text>
+    <text x="187.0" y="20.2">IXIMIUZ PLAYGROUND</text>
+  </g>
+</svg>
