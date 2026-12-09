@@ -18,13 +18,7 @@ FROM python:3.12-alpine
 WORKDIR /app
 
 # ❌ ERROR: Copia el archivo como root y no define un usuario no privilegiado
-
-RUN addgroup -g 10001 -S appgroup && \
-    adduser -u 10001 -S appuser -G appgroup
-
-COPY --chown=appuser:appgroup app.py .
-
-USER appuser
+COPY app.py .
 
 EXPOSE 8080
 
