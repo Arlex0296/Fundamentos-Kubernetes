@@ -5,7 +5,7 @@
 </p>
 
 ¡Felicidades por llegar al **Proyecto Final** del workshop **Fundamentos de Kubernetes (7 Semanas)**! 🚀  
-Aquí integrarás **todo lo aprendido** en una arquitectura real de producción con **Docker**, **Kind / iximiuz Labs + Cilium**, **Harbor Registry (vía Helm con persistencia y Trivy)**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **Observabilidad (`/metrics`)** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
+Aquí integrarás **todo lo aprendido** en una arquitectura real de producción con **Docker**, **Kind / iximiuz Labs + Cilium**, **Harbor Registry (vía Helm con persistencia y Trivy)**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **Observabilidad con Prometheus + Grafana** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
 
 ---
 
@@ -131,6 +131,7 @@ flowchart TB
 | **Red Zero Trust** | **🧱 NetworkPolicies** | 6 objetos `NetworkPolicy` (Cilium) | Nativo Kubernetes | `default-deny-all` + reglas mínimas por `app` | Solo `caja` llega a `:5432`; solo `mostrador`, `barista` y `test` llegan a `caja:8000`; DNS limitado a `kube-system:53`. |
 | **Gobernanza** | **🔐 Identidad & Cuotas** | `ServiceAccount`, `ResourceQuota`, `LimitRange`, `PSS: restricted` | Nativo Kubernetes | Aplica a todo el namespace `kubecafe-express` | `automountServiceAccountToken: false`, límites de CPU/RAM por namespace y rechazo automático de Pods privilegiados/root. |
 | **Registry OCI** | **🐳 Harbor (Helm)** | `Deployments` + `StatefulSets` + `PVCs` + `Service (NodePort 30002)` | Harbor + PostgreSQL + Redis + Trivy | DNS interno `harbor.local:30002` (`containerd`) + Web UI por `NodePort :30002` | Proyecto público `kubecafe`, persistencia en `PVC → StorageClass`, escaneo de vulnerabilidades con **Trivy** y acceso HTTP configurado en nodos. |
+| **Observabilidad** | **📊 Prometheus + Grafana** | `kube-prometheus-stack` (Helm) + `ServiceMonitor` | Prometheus + Grafana (`NodePort :30090 / :30300`) | Scrape `GET /metrics` de `caja:8000` cada `15s` | `NetworkPolicy` permite scrape solo desde namespace `monitoring` cuando `serviceMonitor.enabled: true`. |
 | **GitOps & CI** | **🐙 Argo CD + Helm** | `AppProject` + `Application` (Multi-Source) + `Helm Chart` | Argo CD + Helm | Sincroniza tu Fork → `kubecafe-express` | `AppProject` aislado a `kubecafe-express`, `Auto-Sync`, `Self-Heal`, `prune: true`, `helm test` (`kubecafe-test`) y CI en GitHub Actions. |
 
 ---
@@ -512,7 +513,11 @@ helm uninstall kubecafe -n kubecafe-express
 2. **Completa tu documentación técnica:**
    - Responde las **4 preguntas de arquitectura** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/README.md` (reemplazando todos los `...`).
    - Completa tu **bitácora paso a paso** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/bitacora.md` (**+50 XP**).
-   - *(Opcional — Ruta a `1,000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA/ServiceMonitor/Gateway.
+   - *(Opcional — Ruta a `1,000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA, **Observabilidad (Prometheus + Grafana)** o Gateway API.
+
+> [!TIP]
+> **¿Quieres activar el stack completo de Observabilidad (+100 XP Bonus Producción)?**  
+> Sigue la guía [**`observability/install-monitoring.md`**](./observability/install-monitoring.md) para instalar **Prometheus + Grafana** vía Helm, habilitar `monitoring.serviceMonitor.enabled: true` y visualizar `kubecafe_orders_total`, `kubecafe_baristas_active` y `kubecafe_db_up` en tiempo real.
 
 3. **Ejecuta el validador automático** antes de abrir tu PR *(cambia `TU-USUARIO-GITHUB` por tu usuario)*:
    ```bash

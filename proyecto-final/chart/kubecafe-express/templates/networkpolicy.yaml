@@ -54,6 +54,11 @@ spec:
             matchLabels:
               app: kubecafe-test
               release: {{ .Release.Name }}
+{{- if .Values.monitoring.serviceMonitor.enabled }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+{{- end }}
       ports:
         - protocol: TCP
           port: 8000
