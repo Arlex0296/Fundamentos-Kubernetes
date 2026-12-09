@@ -1,0 +1,23 @@
+== 2026-12-09 13:26:09 -05 Gateway y HTTPRoute
+NAME          CLASS    ADDRESS          PROGRAMMED   AGE
+gateway-lab   cilium   172.20.255.200   True         14m
+NAME                       HOSTNAMES   AGE
+kubecafe-mostrador-route               13m
+== curl a traves del Gateway (IP del LoadBalancer de Cilium, desde un nodo del Kind)
+HTTP/1.1 200 OK
+server: envoy
+date: Wed, 09 Dec 2026 18:26:10 GMT
+content-type: text/html
+content-length: 12460
+last-modified: Wed, 09 Dec 2026 15:41:06 GMT
+etag: "6b197692-30ac"
+x-content-type-options: nosniff
+== curl API por el Gateway
+HTTP/1.1 200 OK
+server: envoy
+date: Wed, 09 Dec 2026 18:26:10 GMT
+content-type: application/json
+content-length: 1647
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
