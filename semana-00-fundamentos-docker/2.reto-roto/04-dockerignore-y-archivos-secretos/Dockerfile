@@ -21,7 +21,7 @@ RUN addgroup -g 10001 -S appgroup && \
     adduser -u 10001 -S appuser -G appgroup
 
 # ❌ ERROR: Copia TODO el directorio de trabajo sin filtrar con .dockerignore
-COPY . .
+COPY . .dockerignore
 
 USER appuser
 
