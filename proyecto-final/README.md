@@ -530,6 +530,7 @@ Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con 
    ./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB
    ```
    Asegúrate de que muestre `🏆 ¡Validación completada!` sin errores ni avisos pendientes.
+   Mientras sigues trabajando puedes correrlo con `--borrador` (lo pendiente sale como aviso y no falla). Sin esa bandera es el modo entrega: bitácora, las 4 respuestas y las 2 capturas (`sello-capitan-k8s` y `argocd-synced`) son obligatorias, y `repoURL` debe ser de tu Fork (`github.com/TU-USUARIO-GITHUB/`).
 
 4. **Sube tus cambios finales a tu Fork y abre el Pull Request** hacia `main` en `edwinbermudez91/Fundamentos-Kubernetes`:
 
