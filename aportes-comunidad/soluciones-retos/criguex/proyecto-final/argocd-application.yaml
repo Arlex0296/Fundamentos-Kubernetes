@@ -18,6 +18,9 @@ spec:
     - repoURL: https://github.com/criguex/Fundamentos-Kubernetes.git
       targetRevision: criguex/proyecto-final
       ref: values
+    - repoURL: https://github.com/criguex/Fundamentos-Kubernetes.git
+      targetRevision: criguex/proyecto-final
+      path: aportes-comunidad/soluciones-retos/criguex/proyecto-final/observabilidad
   destination:
     server: https://kubernetes.default.svc
     namespace: kubecafe-express
