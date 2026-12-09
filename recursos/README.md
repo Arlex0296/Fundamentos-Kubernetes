@@ -13,7 +13,7 @@ En esta carpeta encontrarás todas las guías complementarias, herramientas visu
 | [**🖼️ Generador de Tarjeta PNG (`tarjeta-portafolio.html`)**](./tarjeta-portafolio.html) | Generador de tarjeta visual (`1200×630`) con rango, XP e insignias lista para descargar y compartir en LinkedIn y redes. |
 | [**☕ De un Tinto a Kubernetes (`de-un-tinto-a-kubernetes.md`)**](./de-un-tinto-a-kubernetes.md) | Guía visual completa con diagramas Mermaid y la analogía de la cafetería KubeCafé conectando todas las semanas. |
 | [**📊 Diapositivas en PDF (`diapositivas/`)**](./diapositivas/README.md) | Presentaciones oficiales del workshop listas para descargar (`0.Fundamentos-Docker.pdf` hasta `5.KubeCafe-Operacion-Salud-y-Seguridad.pdf`). |
-| [**🎓 Proyecto Final (`proyecto-final/`)**](../proyecto-final/README.md) | Proyecto integrador E2E **KubeCafé Express** (`Docker + StatefulSet + NetworkPolicy + Helm + Argo CD GitOps`). |
+| [**🎓 Proyecto Final (`proyecto-final/`)**](../proyecto-final/README.md) | Proyecto integrador E2E **KubeCafé Express** (`Docker + Harbor + StatefulSet + NetworkPolicy + Helm + Argo CD + Prometheus & Grafana`). |
 
 ---
 
@@ -31,3 +31,4 @@ En esta carpeta encontrarás todas las guías complementarias, herramientas visu
 | [**☁️ GitHub Codespaces (`codespaces.md`)**](./codespaces.md) | Guía opcional paso a paso (con disclaimers de cuota gratuita) para practicar en el navegador sin instalar nada local. |
 | [**🏅 Portafolio y Badges (`portafolio-y-badges.md`)**](./portafolio-y-badges.md) | Cómo funciona el sistema automático de puntos (XP), rangos e insignias para compartir en LinkedIn y GitHub. |
 | [**🐝 Laboratorios Interactivos de Cilium (Isovalent Labs)**](https://labs.isovalent.com/#/overview) | Plataforma oficial gratuita de ejercicios prácticos de **Cilium**, eBPF, Gateway API, Network Policies y Hubble. |
+| [**🎯 Mock Exams para Certificación CKNE (Isovalent Labs)**](https://labs.isovalent.com/#/ckne) | Simulacros de examen y laboratorios gratuitos de preparación para **CKNE** (*Certified Kubernetes Network Engineer*). |
