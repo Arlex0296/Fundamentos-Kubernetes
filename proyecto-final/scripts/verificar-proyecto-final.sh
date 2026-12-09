@@ -37,17 +37,46 @@ except ImportError:
 target_dir = pathlib.Path(sys.argv[1])
 user_gh = sys.argv[2]
 
-with open(target_dir / "mi-sucursal.yaml", "r", encoding="utf-8") as f:
-    s_data = yaml.safe_load(f)
-assert s_data.get("participant", {}).get("ownerGithub"), "Falta participant.ownerGithub"
+class UniqueKeyLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        mapping = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if key in mapping:
+                raise ValueError(
+                    f"Clave YAML duplicada '{key}' en línea {key_node.start_mark.line + 1} "
+                    f"(revisa no haber repetido '{key}:' dos veces)"
+                )
+            mapping.add(key)
+        return super().construct_mapping(node, deep)
 
-with open(target_dir / "argocd-application.yaml", "r", encoding="utf-8") as f:
-    a_data = yaml.safe_load(f)
+def load_strict_yaml(path: pathlib.Path):
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.load(f, Loader=UniqueKeyLoader)
+
+s_data = load_strict_yaml(target_dir / "mi-sucursal.yaml")
+assert isinstance(s_data, dict) and s_data.get("participant", {}).get("ownerGithub"), "Falta participant.ownerGithub"
+
+a_data = load_strict_yaml(target_dir / "argocd-application.yaml")
 sources = a_data.get("spec", {}).get("sources", [])
 assert any(user_gh.lower() in str(src.get("repoURL", "")).lower() for src in sources), (
     f"argocd-application.yaml debe apuntar al Fork de {user_gh}"
 )
-print("✅ YAML válido y Argo CD apunta al Fork del participante")
+print("✅ YAML válido (sin claves duplicadas) y Argo CD apunta al Fork del participante")
+
+# Detectar Bonus Producción activo
+bonus_features = []
+if s_data.get("hpa", {}).get("enabled") is True:
+    bonus_features.append("HPA")
+if (
+    s_data.get("monitoring", {}).get("serviceMonitor", {}).get("enabled") is True
+    or s_data.get("serviceMonitor", {}).get("enabled") is True
+):
+    bonus_features.append("Observabilidad (ServiceMonitor)")
+if s_data.get("gateway", {}).get("enabled") is True:
+    bonus_features.append("Gateway API")
+if bonus_features:
+    print(f"🚀 Bonus Producción detectado (+100 XP): {', '.join(bonus_features)}")
 
 bonus_path = target_dir / "comunidad-bonus.json"
 if bonus_path.exists():
@@ -59,6 +88,10 @@ if bonus_path.exists():
 readme_txt = (target_dir / "README.md").read_text(encoding="utf-8")
 if "*Tu respuesta:* ..." in readme_txt:
     print("⚠️  Aviso: aún quedan respuestas sin completar ('...') en README.md")
+
+bitacora_txt = (target_dir / "bitacora.md").read_text(encoding="utf-8")
+if "`...`" in bitacora_txt:
+    print("⚠️  Aviso: aún quedan campos sin completar ('`...`') en bitacora.md")
 
 evidencias_dir = target_dir / "evidencias"
 imgs = [p for p in evidencias_dir.glob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}] if evidencias_dir.exists() else []

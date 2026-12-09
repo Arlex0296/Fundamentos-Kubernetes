@@ -45,11 +45,12 @@ jobs:
           from pathlib import Path
           from unittest.mock import patch, MagicMock
 
-          # 1. Hardening K8s sobre todos los workloads renderizados
+          # 1. Hardening K8s y gobernanza sobre todos los workloads renderizados
           helm_yaml = subprocess.check_output(
               ["helm", "template", "ci-check", "proyecto-final/chart/kubecafe-express"],
               text=True,
           )
+          assert "kind: ResourceQuota" in helm_yaml and "kind: LimitRange" in helm_yaml, "ResourceQuota/LimitRange deben estar activos por defecto"
           workloads = 0
           for doc in helm_yaml.split("\n---"):
               if re.search(r"^kind:\s*(Deployment|StatefulSet|Pod)\s*$", doc, re.M):
@@ -64,12 +65,20 @@ jobs:
                   assert ":latest" not in doc, "No se permiten tags :latest"
           assert workloads >= 5, f"Se esperaban >= 5 workloads, encontrados: {workloads}"
 
-          # 2. Frontend sin API key y Nginx bloqueando /api/internal/
+          # 1b. Observabilidad (ServiceMonitor + NetworkPolicy para namespace monitoring)
+          helm_obs = subprocess.check_output(
+              ["helm", "template", "ci-obs", "proyecto-final/chart/kubecafe-express", "--set", "monitoring.serviceMonitor.enabled=true"],
+              text=True,
+          )
+          assert "kind: ServiceMonitor" in helm_obs and "kubernetes.io/metadata.name: monitoring" in helm_obs
+
+          # 2. Frontend sin API key y Nginx bloqueando /api/internal/ + CSP
           index_txt = Path("proyecto-final/app/mostrador/index.html").read_text(encoding="utf-8")
           nginx_txt = Path("proyecto-final/app/mostrador/nginx.conf").read_text(encoding="utf-8")
           assert "X-API-Key" not in index_txt and "kubecafe-dev-key" not in index_txt
           assert "location /api/internal/" in nginx_txt and "return 403;" in nginx_txt
           assert "server_tokens off;" in nginx_txt
+          assert "Content-Security-Policy" in nginx_txt and "frame-ancestors 'none'" in nginx_txt
 
           # 3. Pruebas unitarias de seguridad en caja/app.py
           pg8000_mod = types.ModuleType("pg8000")
@@ -98,6 +107,8 @@ jobs:
 
           assert call_handler("POST", "/orders", {}, b'{"customer":"Ana"}')[0] == 401
           assert call_handler("POST", "/orders", {"X-API-Key": "int-test-key"}, b'{"customer":"Ana"}')[0] == 401
+          assert call_handler("POST", "/orders", {"X-API-Key": "pub-test-key", "Content-Length": "abc"}, b"{}")[0] == 400
+          assert call_handler("POST", "/orders", {"X-API-Key": "pub-test-key", "Content-Length": "2"}, b"[]")[0] == 400
           assert call_handler("POST", "/internal/claim", {"X-API-Key": "pub-test-key"}, b'{"barista_pod":"b1"}')[0] == 401
           assert call_handler("POST", "/internal/complete", {"X-API-Key": "pub-test-key"}, b'{"id":1}')[0] == 401
 

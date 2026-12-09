@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="22" role="img" aria-label="SEGURIDAD &amp; RBAC: DISPONIBLE">
+  <defs>
+    <clipPath id="r"><rect width="183" height="22" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="110" height="22" fill="#0F172A"/>
+    <rect x="110" width="73" height="22" fill="#0284C7"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="8.8" font-weight="700">
+    <text x="55.0" y="14.1">SEGURIDAD &amp; RBAC</text>
+    <text x="146.5" y="14.1">DISPONIBLE</text>
+  </g>
+</svg>

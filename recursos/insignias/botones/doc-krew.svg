@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="26" role="img" aria-label="GESTOR DE PLUGINS: KREW SIG CLI">
+  <defs>
+    <clipPath id="r"><rect width="214" height="26" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="125" height="26" fill="#0F172A"/>
+    <rect x="125" width="89" height="26" fill="#0D9488"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="62.5" y="16.6">GESTOR DE PLUGINS</text>
+    <text x="169.5" y="16.6">KREW SIG CLI</text>
+  </g>
+</svg>

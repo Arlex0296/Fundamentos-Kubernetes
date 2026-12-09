@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="155" height="22" role="img" aria-label="COMUNIDAD: PORTAFOLIOS">
+  <defs>
+    <clipPath id="r"><rect width="155" height="22" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="74" height="22" fill="#0F172A"/>
+    <rect x="74" width="81" height="22" fill="#D97706"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="8.8" font-weight="700">
+    <text x="37.0" y="14.1">COMUNIDAD</text>
+    <text x="114.5" y="14.1">PORTAFOLIOS</text>
+  </g>
+</svg>

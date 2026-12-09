@@ -96,7 +96,7 @@ Como usaremos **Kind** (*Kubernetes in Docker*), cada nodo de nuestro clúster c
 ### 📦 Cómo instalar Docker según tu Sistema Operativo
 
 <details open>
-<summary><b>🍏 macOS (Docker Desktop, OrbStack o Colima)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🍏 macOS (Docker Desktop, OrbStack o Colima)</b></summary>
 <br>
 
 * **Opción A — Docker Desktop (Oficial):**
@@ -112,7 +112,7 @@ Como usaremos **Kind** (*Kubernetes in Docker*), cada nodo de nuestro clúster c
 </details>
 
 <details>
-<summary><b>🪟 Windows (Docker Desktop + WSL 2)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🪟 Windows (Docker Desktop + WSL 2)</b></summary>
 <br>
 
 1. Asegúrate de tener activado **WSL 2** abriendo PowerShell como Administrador:
@@ -128,7 +128,7 @@ Como usaremos **Kind** (*Kubernetes in Docker*), cada nodo de nuestro clúster c
 </details>
 
 <details>
-<summary><b>🐧 Linux (Docker Engine Oficial — Ubuntu / Debian / Fedora)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐧 Linux (Docker Engine Oficial — Ubuntu / Debian / Fedora)</b></summary>
 <br>
 
 1. Instala **Docker Engine** usando el script oficial de conveniencia o desde los repositorios oficiales ([docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)):
@@ -168,7 +168,7 @@ docker ps
 ### 💻 Cómo instalar `kubectl` según tu Sistema Operativo
 
 <details open>
-<summary><b>🍏 macOS (Homebrew o Binario Oficial)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🍏 macOS (Homebrew o Binario Oficial)</b></summary>
 <br>
 
 **Opción A — Con Homebrew (Recomendada):**
@@ -185,7 +185,7 @@ sudo mv ./kubectl /usr/local/bin/kubectl
 </details>
 
 <details>
-<summary><b>🐧 Linux (Ubuntu / Debian / Fedora / Binario Oficial)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐧 Linux (Ubuntu / Debian / Fedora / Binario Oficial)</b></summary>
 <br>
 
 **Opción A — Descarga directa del binario oficial (x86_64 / AMD64):**
@@ -208,7 +208,7 @@ sudo apt-get install -y kubectl
 </details>
 
 <details>
-<summary><b>🪟 Windows (Winget, Chocolatey o PowerShell)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🪟 Windows (Winget, Chocolatey o PowerShell)</b></summary>
 <br>
 
 Abre **PowerShell como Administrador** y ejecuta una de las siguientes opciones:
@@ -239,7 +239,7 @@ kubectl version --client
 Selecciona tu terminal y ejecuta el bloque correspondiente para dejar **el autocompletado de `kubectl` + el alias `k` con autocompletado** configurados de forma permanente:
 
 <details open>
-<summary><b>🐚 Zsh (Por defecto en macOS y muy común en Linux)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐚 Zsh (Por defecto en macOS y muy común en Linux)</b></summary>
 <br>
 
 ```zsh
@@ -258,7 +258,7 @@ source ~/.zshrc
 </details>
 
 <details>
-<summary><b>🐚 Bash (Por defecto en Linux Ubuntu / Debian / WSL / Git Bash)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐚 Bash (Por defecto en Linux Ubuntu / Debian / WSL / Git Bash)</b></summary>
 <br>
 
 1. Asegúrate de tener instalado el paquete `bash-completion` (en Linux):
@@ -281,7 +281,7 @@ source ~/.bashrc
 </details>
 
 <details>
-<summary><b>🪟 PowerShell (Windows)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🪟 PowerShell (Windows)</b></summary>
 <br>
 
 Ejecuta en PowerShell para agregar el alias `k` y el autocompletado a tu perfil (`$PROFILE`):
@@ -344,7 +344,7 @@ kind delete cluster --name cnm-lab
 Por defecto, Kind crea un solo servidor que hace de jefe (*Control Plane*) y obrero (*Worker*) al mismo tiempo. En esta carpeta tienes plantillas YAML para crear clústeres como en el mundo real:
 
 <details>
-<summary><b>📄 1. Clúster Multi-Nodo Estándar (1 Cerebro + 2 Obreros) — <code>kind-multinode.yaml</code></b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📄 1. Clúster Multi-Nodo Estándar (1 Cerebro + 2 Obreros) — <code>kind-multinode.yaml</code></b></summary>
 <br>
 
 Ideal para ver cómo Kubernetes reparte tus Pods en distintos servidores usando el CNI estándar de Kind (`kindnet`). Funciona directamente de la caja sin pasos adicionales:
@@ -368,7 +368,7 @@ kind create cluster --name cnm-multinodo --config semana-01-arquitectura/0.prepa
 </details>
 
 <details>
-<summary><b>🐝 2. Clúster Multi-Nodo con Cilium CNI (1 Cerebro + 2 Obreros) — <code>kind-cilium.yaml</code></b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐝 2. Clúster Multi-Nodo con Cilium CNI (1 Cerebro + 2 Obreros) — <code>kind-cilium.yaml</code></b></summary>
 <br>
 
 **Cilium** es un plugin de red (CNI) de última generación impulsado por **eBPF** (tecnología que inyecta programas seguros directamente en el kernel de Linux sin tocar el código fuente). Proporciona conectividad de red de altísimo rendimiento, seguridad avanzada y observabilidad profunda para tus Pods.
@@ -449,7 +449,7 @@ kubectl get nodes
 </details>
 
 <details>
-<summary><b>🌐 3. Clúster listo para Gateway API / Ingress (Puertos 80 y 443 abiertos) — <code>kind-gateway.yaml</code></b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🌐 3. Clúster listo para Gateway API / Ingress (Puertos 80 y 443 abiertos) — <code>kind-gateway.yaml</code></b></summary>
 <br>
 
 Ideal para la **Semana 3 (Redes con Gateway API)**. Conecta los puertos `80` y `443` de tu computador directamente con el clúster para exponer tus `Gateway` y `HTTPRoute` en el navegador sin usar `port-forward`:

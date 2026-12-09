@@ -93,7 +93,7 @@
 > ### 🧭 Recursos Principales del Workshop
 > | 🇨🇴 Comunidad Oficial CNCF | 📺 Grabaciones en Vivo | 🧪 Laboratorios en Navegador | ☕ Simulador KubeCafé |
 > | :--- | :--- | :--- | :--- |
-> | [![Comunidad CNCF](https://img.shields.io/badge/CNCF-Capitulo_Medellin-00C7B7?style=for-the-badge&logo=cncf&logoColor=white)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](https://img.shields.io/badge/YouTube-12_Sesiones_Grabadas-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#grabaciones-youtube)<br>[**Ver las 12 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](https://img.shields.io/badge/Playgrounds-iximiuz_Labs-8A2BE2?style=for-the-badge&logo=docker&logoColor=white)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](https://img.shields.io/badge/KubeCafe-Como_Opera_K8s-00C7B7?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
+> | [![Comunidad CNCF](./recursos/insignias/botones/soc-cncf.svg)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](./recursos/insignias/botones/btn-yt-12sesiones.svg)](#grabaciones-youtube)<br>[**Ver las 12 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](./recursos/insignias/botones/cta-iximiuz.svg)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](./recursos/insignias/botones/cta-simulador.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
 
 > [!TIP]
 > ### ⚡ ¿Practicas en Local? Crea tu Clúster Kind + Cilium + Headlamp en 1 Comando
@@ -160,7 +160,7 @@
         <a href="./semana-00-fundamentos-docker"><code>semana-00-fundamentos-docker/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-00-fundamentos-docker"><img src="https://img.shields.io/badge/Docker-Disponible-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Disponible"/></a><br/>
+        <a href="./semana-00-fundamentos-docker"><img src="./recursos/insignias/botones/dir-00.svg" alt="Docker Disponible"/></a><br/>
         <sub><b>+50 XP</b> (5 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -174,7 +174,7 @@
         <a href="./semana-01-arquitectura"><code>semana-01-arquitectura/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-01-arquitectura"><img src="https://img.shields.io/badge/K8s_Pods-Disponible-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="K8s Pods Disponible"/></a><br/>
+        <a href="./semana-01-arquitectura"><img src="./recursos/insignias/botones/dir-01.svg" alt="K8s Pods Disponible"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -188,7 +188,7 @@
         <a href="./semana-02-deployments"><code>semana-02-deployments/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-02-deployments"><img src="https://img.shields.io/badge/Deployments-Disponible-10B981?style=flat-square&logo=kubernetes&logoColor=white" alt="Deployments Disponible"/></a><br/>
+        <a href="./semana-02-deployments"><img src="./recursos/insignias/botones/dir-02.svg" alt="Deployments Disponible"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -202,7 +202,7 @@
         <a href="./semana-03-services-gateway"><code>semana-03-services-gateway/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-03-services-gateway"><img src="https://img.shields.io/badge/Cilium_%26_Gateway-Disponible-06B6D4?style=flat-square&logo=cilium&logoColor=white" alt="Cilium y Gateway API Disponible"/></a><br/>
+        <a href="./semana-03-services-gateway"><img src="./recursos/insignias/botones/dir-03.svg" alt="Cilium y Gateway API Disponible"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -216,7 +216,7 @@
         <a href="./semana-04-configuracion-almacenamiento"><code>semana-04-configuracion-almacenamiento/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-04-configuracion-almacenamiento"><img src="https://img.shields.io/badge/Config_%26_PV-Disponible-8B5CF6?style=flat-square&logo=kubernetes&logoColor=white" alt="Config y PV Disponible"/></a><br/>
+        <a href="./semana-04-configuracion-almacenamiento"><img src="./recursos/insignias/botones/dir-04.svg" alt="Config y PV Disponible"/></a><br/>
         <sub><b>+50 XP</b> (5 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -230,7 +230,7 @@
         <a href="./semana-05-operacion-seguridad"><code>semana-05-operacion-seguridad/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-05-operacion-seguridad"><img src="https://img.shields.io/badge/Seguridad_%26_RBAC-Disponible-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white" alt="Seguridad Disponible"/></a><br/>
+        <a href="./semana-05-operacion-seguridad"><img src="./recursos/insignias/botones/dir-05.svg" alt="Seguridad Disponible"/></a><br/>
         <sub><b>+40 XP</b> (4 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -244,7 +244,7 @@
         <a href="./semana-06-helm"><code>semana-06-helm/</code></a>
       </td>
       <td align="center">
-        <a href="./semana-06-helm"><img src="https://img.shields.io/badge/Helm_Charts-Disponible-EC4899?style=flat-square&logo=helm&logoColor=white" alt="Helm Disponible"/></a><br/>
+        <a href="./semana-06-helm"><img src="./recursos/insignias/botones/dir-06.svg" alt="Helm Disponible"/></a><br/>
         <sub><b>+60 XP</b> (6 Retos + 10 Bitácora)</sub>
       </td>
       <td>
@@ -258,7 +258,7 @@
         <a href="./proyecto-final"><code>proyecto-final/</code></a>
       </td>
       <td align="center">
-        <a href="./proyecto-final"><img src="https://img.shields.io/badge/Proyecto_Final-Activo-F59E0B?style=flat-square&logo=kubernetes&logoColor=white" alt="Proyecto Final Activo"/></a><br/>
+        <a href="./proyecto-final"><img src="./recursos/insignias/botones/dir-pf.svg" alt="Proyecto Final Activo"/></a><br/>
         <sub><b>+250 XP</b> (Base) · hasta <b>1,000 XP</b></sub>
       </td>
       <td>
@@ -272,7 +272,7 @@
         <a href="./aportes-comunidad"><code>aportes-comunidad/</code></a>
       </td>
       <td align="center">
-        <a href="./aportes-comunidad"><img src="https://img.shields.io/badge/Comunidad-Portafolios-F59E0B?style=flat-square&logo=github&logoColor=white" alt="Comunidad Portafolios"/></a>
+        <a href="./aportes-comunidad"><img src="./recursos/insignias/botones/dir-comunidad.svg" alt="Comunidad Portafolios"/></a>
       </td>
       <td>
         Entregas de retos rotos (+XP), <b>Portafolios KubeCafé</b> verificados y bitácoras.<br/>
@@ -285,7 +285,7 @@
         <a href="./recursos"><code>recursos/</code></a>
       </td>
       <td align="center">
-        <a href="./recursos"><img src="https://img.shields.io/badge/Recursos-Simulador_%26_PDF-8B5CF6?style=flat-square&logo=coffeescript&logoColor=white" alt="Recursos Simulador"/></a>
+        <a href="./recursos"><img src="./recursos/insignias/botones/dir-recursos.svg" alt="Recursos Simulador"/></a>
       </td>
       <td>
         Simulador KubeCafé, diapositivas PDF, Trivy, Harbor, Ollama, Cheat Sheet y Labs Cilium.<br/>
@@ -298,7 +298,7 @@
         <a href="./scripts"><code>scripts/</code></a>
       </td>
       <td align="center">
-        <a href="./scripts"><img src="https://img.shields.io/badge/Node.js-Automatizaci%C3%B3n-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js Automatización"/></a>
+        <a href="./scripts"><img src="./recursos/insignias/botones/dir-scripts.svg" alt="Node.js Automatización"/></a>
       </td>
       <td>
         Automatización que valida los retos, calcula puntajes XP y genera cada portafolio.
@@ -424,10 +424,10 @@
 
 <div align="center">
 
-[![Progreso del Workshop](https://img.shields.io/badge/Estacion_Actual-Proyecto_Final_KubeCafe-0EA5E9?style=for-the-badge)](./proyecto-final)
-[![XP Desbloqueable Hoy](https://img.shields.io/badge/XP_Maximo-1000_XP_Almirante_K8s-7E22CE?style=for-the-badge)](./ASISTENTES.md)
-[![Abrir Simulador KubeCafé](https://img.shields.io/badge/Probar_en_Vivo-Simulador_KubeCafe-326CE5?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
-[![Panel Interactivo 360](https://img.shields.io/badge/Panel_360-7_Semanas_Interactivas-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
+[![Progreso del Workshop](./recursos/insignias/botones/bar-estacion.svg)](./proyecto-final)
+[![XP Desbloqueable Hoy](./recursos/insignias/botones/bar-xp-max.svg)](./ASISTENTES.md)
+[![Abrir Simulador KubeCafé](./recursos/insignias/botones/bar-simulador.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+[![Panel Interactivo 360](./recursos/insignias/botones/bar-panel360.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
 
 **Progreso de la Travesía Cloud Native (7 módulos + Proyecto Final activos):**  
 `✅ Semana 00` ━━━▶ `✅ Semana 01` ━━━▶ `✅ Semana 02` ━━━▶ `✅ Semana 03` ━━━▶ `✅ Semana 04` ━━━▶ `✅ Semana 05` ━━━▶ `✅ Semana 06` ━━━▶ `🎓 Proyecto Final`
@@ -1331,7 +1331,7 @@ Gracias al apoyo de nuestros aliados y patrocinadores, los tripulantes más dest
 
 | 🏛️ Fundación Antivirus para la Deserción | 🧪 iximiuz Labs |
 | :---: | :---: |
-| [![Fundación Antivirus para la Deserción](https://img.shields.io/badge/Fundacion_Antivirus-Impulso_Educativo_y_Talento-0A66C2?style=for-the-badge)](https://www.fundacionantivirusparaladesercion.org/es) | [![iximiuz Labs](https://img.shields.io/badge/iximiuz_Labs-Laboratorios_Cloud_Native_Interactivos-2ea44f?style=for-the-badge)](https://labs.iximiuz.com/) |
+| [![Fundación Antivirus para la Deserción](./recursos/insignias/botones/sp-antivirus.svg)](https://www.fundacionantivirusparaladesercion.org/es) | [![iximiuz Labs](./recursos/insignias/botones/sp-iximiuz.svg)](https://labs.iximiuz.com/) |
 | Acompañamiento, mentoría y oportunidades para potenciar la permanencia estudiantil y el crecimiento profesional.<br>👉 **[fundacionantivirusparaladesercion.org/es](https://www.fundacionantivirusparaladesercion.org/es)** | Plataforma interactiva de laboratorios prácticos en contenedores, Linux, Kubernetes y DevOps.<br>👉 **[labs.iximiuz.com](https://labs.iximiuz.com/)** |
 
 </div>

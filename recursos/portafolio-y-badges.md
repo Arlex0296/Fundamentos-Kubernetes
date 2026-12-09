@@ -122,10 +122,10 @@ En WhatsApp y Telegram el mensaje y enlace se cargan automáticamente en 1 solo 
 
 <div align="center">
 
-[![Compartir en WhatsApp](https://img.shields.io/badge/Compartir_en-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://api.whatsapp.com/send?text=%E2%98%B8%EF%B8%8F%20Estoy%20construyendo%20mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20el%20workshop%20De%20Cero%20a%20Capit%C3%A1n%20en%20Kubernetes%20%28CNCF%20Medell%C3%ADn%29%20%F0%9F%8F%94%EF%B8%8F%E2%98%95%20https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes)
-[![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes&text=%E2%98%B8%EF%B8%8F%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20%E2%80%94%20Cloud%20Native%20Medell%C3%ADn%20%28CNCF%29)
-[![Instagram @colombiacloudnative](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/colombiacloudnative/)
-[![YouTube @CloudNativeColombia](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
+[![Compartir en WhatsApp](./insignias/botones/btn-whatsapp.svg)](https://api.whatsapp.com/send?text=%E2%98%B8%EF%B8%8F%20Estoy%20construyendo%20mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20el%20workshop%20De%20Cero%20a%20Capit%C3%A1n%20en%20Kubernetes%20%28CNCF%20Medell%C3%ADn%29%20%F0%9F%8F%94%EF%B8%8F%E2%98%95%20https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes)
+[![Compartir en Telegram](./insignias/botones/btn-telegram.svg)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes&text=%E2%98%B8%EF%B8%8F%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20%E2%80%94%20Cloud%20Native%20Medell%C3%ADn%20%28CNCF%29)
+[![Instagram @colombiacloudnative](./insignias/botones/soc-instagram.svg)](https://www.instagram.com/colombiacloudnative/)
+[![YouTube @CloudNativeColombia](./insignias/botones/soc-youtube.svg)](https://www.youtube.com/@CloudNativeColombia)
 [![LinkedIn Comunidad](./insignias/botones/btn-linkedin.svg)](https://www.linkedin.com/company/cloud-native-colombia/)
 
 </div>

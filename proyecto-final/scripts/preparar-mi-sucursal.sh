@@ -85,6 +85,17 @@ participant:
 
 barista:
   replicaCount: 1
+  # Descomenta si usas Harbor Registry (Misión 3 en iximiuz Labs / multi-nodo):
+  # image:
+  #   repository: "harbor.local:30002/kubecafe/kubecafe-barista"
+
+# Descomenta caja y mostrador si usas Harbor Registry (Misión 3):
+# caja:
+#   image:
+#     repository: "harbor.local:30002/kubecafe/kubecafe-caja"
+# mostrador:
+#   image:
+#     repository: "harbor.local:30002/kubecafe/kubecafe-mostrador"
 
 networkPolicy:
   enabled: true
@@ -92,6 +103,12 @@ networkPolicy:
 pdb:
   enabled: true
   minAvailable: 1
+
+# Bonus Producción (+100 XP) — Observabilidad con Prometheus + Grafana:
+# monitoring:
+#   serviceMonitor:
+#     enabled: true
+#     interval: "15s"
 """
 (target_dir / "mi-sucursal.yaml").write_text(mi_sucursal, encoding="utf-8")
 

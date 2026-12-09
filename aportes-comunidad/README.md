@@ -202,7 +202,7 @@ git push origin TU-USUARIO/semana-01
 ## ❓ Preguntas y Dudas Frecuentes de la Comunidad
 
 <details>
-<summary><b>1. ¿Puedo subir mis archivos directamente desde la página web de GitHub sin usar comandos Git?</b></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>1. ¿Puedo subir mis archivos directamente desde la página web de GitHub sin usar comandos Git?</b></summary>
 <br>
 
 ¡Sí! Si tienes problemas con Git en tu terminal, puedes hacerlo desde el navegador:
@@ -215,7 +215,7 @@ git push origin TU-USUARIO/semana-01
 </details>
 
 <details>
-<summary><b>2. El comando `kubectl apply` dice que no puede cambiar un campo de un Pod que ya existe. ¿Qué hago?</b></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>2. El comando `kubectl apply` dice que no puede cambiar un campo de un Pod que ya existe. ¿Qué hago?</b></summary>
 <br>
 
 Los Pods activos en Kubernetes no permiten modificar ciertos campos en caliente (como los puertos o recursos). Si ya habías aplicado el Pod roto antes, bórralo primero y vuelve a crearlo con tu archivo corregido:
@@ -230,7 +230,7 @@ kubectl replace --force -f aportes-comunidad/soluciones-retos/TU-USUARIO/semana-
 </details>
 
 <details>
-<summary><b>3. ¿Qué pasa si solo logré resolver 2 de los 4 retos de la semana? ¿Puedo enviarlos igual?</b></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>3. ¿Qué pasa si solo logré resolver 2 de los 4 retos de la semana? ¿Puedo enviarlos igual?</b></summary>
 <br>
 
 **¡Claro que sí!** Cada reto válido suma **+10 XP** individuales en tu marcador de [`ASISTENTES.md`](../ASISTENTES.md). Además, si tienes dudas con alguno de los retos restantes, puedes dejar tu pregunta en los comentarios de tu Pull Request y un mentor te dará pistas para completarlo.

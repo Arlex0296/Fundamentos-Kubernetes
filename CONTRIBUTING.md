@@ -4,7 +4,7 @@
 
 [![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
 [![Llenar Bitácora (+10 XP)](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Sincronizar Fork](https://img.shields.io/badge/Sincronizar-Tu_Fork-00C7B7?style=for-the-badge&logo=git&logoColor=white)](./recursos/como-sincronizar-tu-fork.md)
+[![Sincronizar Fork](./recursos/insignias/botones/doc-sync-fork.svg)](./recursos/como-sincronizar-tu-fork.md)
 [![Ver Ranking](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
 
 </div>
@@ -176,7 +176,7 @@ git push origin TU-USUARIO/semana-01
 ## ❓ Preguntas Frecuentes de la Comunidad
 
 <details>
-<summary><b>1. ¿Tengo que hacer Fork y Clone cada semana?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>1. ¿Tengo que hacer Fork y Clone cada semana?</b></summary>
 <br>
 
 **¡No!** El *Fork* y el *Clone* (Pasos 1 y 2) se hacen **una sola vez** al inicio del workshop.  
@@ -188,7 +188,7 @@ En las semanas siguientes (Semana 2, 3, 4, etc.) solo tienes que:
 </details>
 
 <details>
-<summary><b>2. ¿Cómo descargo los nuevos ejercicios que el profesor suba al repositorio original?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>2. ¿Cómo descargo los nuevos ejercicios que el profesor suba al repositorio original?</b></summary>
 <br>
 
 A medida que avancen las semanas, el repositorio principal tendrá nuevos ejemplos y retos. Para traerlos a tu copia:
@@ -204,7 +204,7 @@ A medida que avancen las semanas, el repositorio principal tendrá nuevos ejempl
 </details>
 
 <details>
-<summary><b>3. ¿Qué pasa si me equivoco en un archivo o cometo un error?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>3. ¿Qué pasa si me equivoco en un archivo o cometo un error?</b></summary>
 <br>
 
 ¡Absolutamente nada malo! **Este repositorio está hecho para romper cosas sin miedo y aprender.**  
