@@ -21,6 +21,12 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: kubecafe-express
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: kubecafe-barista
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true
