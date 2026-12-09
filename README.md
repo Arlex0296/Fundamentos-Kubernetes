@@ -230,7 +230,7 @@
       </td>
       <td>
         Integración E2E: Docker hardening, MySQL StatefulSet, Cilium/Gateway API, RBAC, NetworkPolicy, Helm, Argo CD GitOps y pruebas.<br/>
-        <sub><a href="./proyecto-final/README.md">📖 Guía</a> • <a href="./proyecto-final/app">☕ App</a> • <a href="./proyecto-final/chart">⚓ Chart</a> • <a href="./proyecto-final/gitops">🔄 GitOps</a> • <a href="./proyecto-final/bitacora.md">📝 Bitácora</a></sub>
+        <sub><a href="./proyecto-final/README.md">📖 Guía</a> • <a href="./proyecto-final/app">☕ App</a> • <a href="./proyecto-final/registry/install-harbor.md">🐳 Harbor</a> • <a href="./proyecto-final/chart">⚓ Chart</a> • <a href="./proyecto-final/gitops/install-argocd.md">🔄 GitOps</a> • <a href="./proyecto-final/observability/install-monitoring.md">📊 Monitoreo</a> • <a href="./proyecto-final/bitacora.md">📝 Bitácora</a></sub>
       </td>
     </tr>
     <tr>
@@ -415,7 +415,7 @@ flowchart LR
 ### 🎒 Explorador Interactivo de Misiones (Haz clic para inspeccionar cada semana)
 
 <details>
-<summary><b>🐳 Semana 00: De Código a Contenedor con Docker (🟢 Disponible — Gana +50 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🐳_Semana_00:_Docker_(_+50_XP_)-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Desplegar Semana 00" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Antes de abrir una sucursal con múltiples mesas, debes aprender a tostar el grano (`Código`), escribir la receta exacta (`Dockerfile`) y sellar bolsas de café idénticas (`Imágenes OCI`) que sepan igual en cualquier computador.
@@ -431,7 +431,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🌱 Semana 01: El Motor por Dentro y tu Primer Pod (🟢 Disponible — Gana +40 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🌱_Semana_01:_Arquitectura_y_Pods_(_+40_XP_)-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 01" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Inauguramos el local entendiendo cómo la **Oficina de Gerencia (`Control Plane`)** recibe órdenes en la **Caja (`API Server`)**, las anota en el **Libro Contable (`etcd`)**, elige una **Mesa libre (`Scheduler`)** y le ordena al **Barista (`kubelet`)** servir tu primera **Bandeja (`Pod`)**.
@@ -450,7 +450,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🔄 Semana 02: Despliegues sin Caídas y Autorreparación (🟢 Disponible — Gana +40 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🔄_Semana_02:_Deployments_y_Probes_(_+40_XP_)-10B981?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 02" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Un Pod suelto es frágil: si se derrama la taza, nadie la repone. Aquí contratamos al **Supervisor de Barra (`ReplicaSet` + `Deployment`)** para garantizar que **siempre haya 3 baristas activos** (*Self-Healing*) y cambiar la receta del café en caliente sin cerrar la tienda (*Rolling Update* y *Rollback*).
@@ -467,7 +467,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🌐 Semana 03: Redes en K8s — Services, CoreDNS y Gateway API (🟢 Disponible — Gana +40 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🌐_Semana_03:_Redes_Cilium_y_Gateway_(_+40_XP_)-06B6D4?style=for-the-badge&logo=cilium&logoColor=white" alt="Desplegar Semana 03" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Los baristas (`Pods`) cambian de IP cada vez que se reinician. Aquí contratamos al **Mesero (`Service`)** para dar una dirección fija interna (`ClusterIP`) o externa (`NodePort`), usamos el directorio **CoreDNS** entre namespaces y abrimos la **Puerta Principal (`Gateway`)** con la **Recepcionista (`HTTPRoute`)**.
@@ -487,7 +487,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>💾 Semana 04: Configuración, Storage y StatefulSets (🟢 Disponible — Gana +50 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-💾_Semana_04:_Config_Storage_y_StatefulSet_(_+50_XP_)-8B5CF6?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 04" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Separamos las **especias (`ConfigMap`)** y la **receta secreta (`Secret`)** de la imagen del contenedor, y conectamos una **Bodega externa (`PV/PVC`)** con `StorageClass` dinámico para que las ventas sobrevivan aunque se borre o reinicie el Pod.
@@ -507,7 +507,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (🟢 Disponible — Gana +40 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🛡️_Semana_05:_Salud_Seguridad_y_RBAC_(_+40_XP_)-0EA5E9?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Semana 05" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Instalamos **termómetros de salud (`Startup/Readiness/Liveness Probes`)**, topes de agua y electricidad (`Limits` y `ResourceQuotas`), baristas sin privilegios (`SecurityContext`), carnets de permisos (`RBAC`) y aislamiento de red (`NetworkPolicies`).
@@ -525,7 +525,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>⚓ Semana 06: Empaquetado y Despliegues con Helm (🟢 Disponible — Gana +60 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-⚓_Semana_06:_Empaquetado_con_Helm_(_+60_XP_)-EC4899?style=for-the-badge&logo=helm&logoColor=white" alt="Desplegar Semana 06" /></summary>
 <br>
 
 > ☕ **Misión en KubeCafé:** Creamos el **Kit de Franquicia (`Helm Chart`)** parametrizado con `values.yaml` para desplegar, validar (`helm lint`/`template`), actualizar (`helm upgrade`), revertir (`helm rollback`) y probar (`helm test`) sucursales en segundos.
@@ -542,17 +542,17 @@ flowchart LR
 </details>
 
 <details open>
-<summary><b>🎓 Proyecto Final: KubeCafé Express — GitOps, StatefulSet &amp; Zero Trust (🔥 Activo — +250 XP · Ruta a 1,000 XP)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🎓_Proyecto_Final:_KubeCafé_Express_(_+250_XP_·_1000_XP_)-F59E0B?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Desplegar Proyecto Final KubeCafé Express" /></summary>
 <br>
 
-> ☕ **Misión Final:** Integra las 7 semanas en una sucursal completa (**Mostrador Nginx + Caja Python + Barista Worker + PostgreSQL StatefulSet + NetworkPolicy Zero Trust + Helm + Argo CD por NodePort**) apuntando a tu propio Fork.
+> ☕ **Misión Final:** Integra las 7 semanas en una sucursal completa (**Mostrador Nginx + Caja Python + Barista Worker + Harbor Registry vía Helm + PostgreSQL StatefulSet + NetworkPolicy Zero Trust + Helm + Argo CD + Prometheus & Grafana**) apuntando a tu propio Fork.
 
-* 🚀 [**Entrar al Proyecto Final (`proyecto-final/`)**](./proyecto-final) | 📔 [**Plantilla de Bitácora (+50 XP)**](./proyecto-final/bitacora.md) | 🐙 [**Guía Argo CD (`NodePort`)**](./proyecto-final/gitops/install-argocd.md) | 🏆 [**Ruta a 1,000 XP (Almirante K8s)**](./proyecto-final#-ruta-bonus-a-los-1000-xp-rango-máximo--almirante-k8s)
+[![Entrar al Proyecto Final](https://img.shields.io/badge/🚀_Abrir_Proyecto_Final-proyecto--final%2F-F59E0B?style=for-the-badge)](./proyecto-final) [![Guía Harbor](https://img.shields.io/badge/🐳_Harbor_Helm-install--harbor.md-0284C7?style=for-the-badge)](./proyecto-final/registry/install-harbor.md) [![Guía Argo CD](https://img.shields.io/badge/🐙_Argo_CD_GitOps-install--argocd.md-EA580C?style=for-the-badge)](./proyecto-final/gitops/install-argocd.md) [![Guía Prometheus y Grafana](https://img.shields.io/badge/📊_Prometheus_%2B_Grafana-install--monitoring.md-E6522C?style=for-the-badge)](./proyecto-final/observability/install-monitoring.md) [![Plantilla Bitácora](https://img.shields.io/badge/📔_Bitácora-+50_XP-10B981?style=for-the-badge)](./proyecto-final/bitacora.md) [![Ruta Almirante 1000 XP](https://img.shields.io/badge/🏆_Ruta_Almirante-1000_XP-8B5CF6?style=for-the-badge)](./proyecto-final#-ruta-bonus-a-los-1000-xp-rango-máximo--almirante-k8s)
 </details>
 
 <a id="grabaciones-youtube"></a>
 <details open>
-<summary><b>📺 Grabaciones de las Sesiones en Vivo (YouTube — @CloudNativeColombia)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-📺_Grabaciones_YouTube_(@CloudNativeColombia)-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Desplegar Grabaciones YouTube" /></summary>
 <br>
 
 | Módulo | Sesión | Grabación | Fecha |
@@ -575,7 +575,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>☕ Desplegar Vista Rápida de KubeCafé (Tabla de Correspondencia y Glosario Cafetero)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-☕_Vista_Rápida_y_Glosario_KubeCafé-78350F?style=for-the-badge&logo=coffeescript&logoColor=white" alt="Desplegar Glosario KubeCafé" /></summary>
 <br>
 
 > 💡 **Glosario rápido de términos cafeteros usados en la analogía:**
@@ -617,7 +617,7 @@ flowchart LR
 No necesitas tarjeta de crédito ni cuentas en la nube; todo corre en tu computador. Haz clic abajo según lo que quieras revisar:
 
 <details>
-<summary><b>💻 Ver herramientas necesarias (Checklist antes de la Clase 1)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-💻_Checklist_de_Herramientas_Necesarias-334155?style=for-the-badge" alt="Desplegar Checklist de Herramientas" /></summary>
 <br>
 
 1. **Contenedores:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) o Docker Engine corriendo.
@@ -630,7 +630,7 @@ No necesitas tarjeta de crédito ni cuentas en la nube; todo corre en tu computa
 </details>
 
 <details>
-<summary><b>⚡ Prueba rápida: ¿Cómo sé si mi computador ya está listo?</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-⚡_Prueba_Rápida:_¿Mi_Computador_Está_Listo?-10B981?style=for-the-badge" alt="Desplegar Prueba Rápida" /></summary>
 <br>
 
 Abre tu terminal y ejecuta estos comandos. Si te responden una versión sin errores, ¡estás listo para despegar!
@@ -644,7 +644,7 @@ helm version
 </details>
 
 <details>
-<summary><b>🌐 ¿Tu computador tiene pocos recursos? (Laboratorios en el navegador y GitHub Codespaces — Opcional)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🌐_Laboratorios_en_Navegador_y_Codespaces-0EA5E9?style=for-the-badge" alt="Desplegar Laboratorios en Navegador" /></summary>
 <br>
 
 Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria RAM para levantar clústeres locales, tienes **dos alternativas opcionales en la nube** sin instalar nada en tu PC:
@@ -659,7 +659,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </details>
 
 <details>
-<summary><b>🚀 Toca tu terminal como un instrumento (Guía Shell DX para Kubernetes: Starship, fzf, Krew y Alias CKA)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-🚀_Guía_Shell_DX_(Starship,_fzf,_Krew_y_Alias_CKA)-8B5CF6?style=for-the-badge" alt="Desplegar Guía Shell DX" /></summary>
 <br>
 
 ¿Quieres ver en tiempo real en qué clúster y namespace estás parado, autocompletar nombres de Pods con `Tab` y cambiar de entorno en dos teclas?  
@@ -723,7 +723,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </table>
 
 <details>
-<summary><sub>👨‍🚀 <b>Ver certificaciones CNCF del Capitán (CertDirectory)</b></sub></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-👨‍🚀_Certificaciones_CNCF_del_Capitán_(CertDirectory)-0086FF?style=for-the-badge&logo=cncf&logoColor=white" alt="Desplegar Certificaciones CNCF" /></summary>
 <br>
 <a href="https://certdirectory.io/profile/edwinbermudez?utm_source=github&utm_medium=readme">
   <picture>

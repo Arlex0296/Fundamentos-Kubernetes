@@ -21,9 +21,10 @@ Usa esta bitácora como plantilla para documentar tu progreso en cada una de las
   - Contenedores corriendo como usuario no-root (`UID 10001`): `...`
   - Respuesta de Mostrador (`http://localhost:8080`) y `/api/inspection`: `...`
 
-### Misión 3 · Kind + Helm + `StatefulSet` (`+40 XP`)
-- **Comandos ejecutados:** `kind load docker-image ...`, `helm lint`, `helm upgrade --install`, `helm test`
+### Misión 3 · Harbor Registry (Helm) + `StatefulSet` (`+40 XP`)
+- **Comandos ejecutados:** `helm upgrade --install harbor ...`, `docker push harbor.local:30002/kubecafe/...`, `helm lint`, `helm upgrade --install`, `helm test`
 - **Resultado observado:**
+  - Imágenes publicadas en Harbor (`harbor.local:30002/kubecafe/`) y `containerd` configurado: `...`
   - `PVC` en estado `Bound` con `StorageClass`: `...`
   - `helm test kubecafe -n kubecafe-express`: `...`
   - Acceso por `NodePort` (`http://$NODE_IP:$MOSTRADOR_PORT`): `...`
@@ -37,9 +38,13 @@ Usa esta bitácora como plantilla para documentar tu progreso en cada una de las
    - *Resultado desde Pod intruso:* `...`
 
 ### Misión 5 · GitOps con Argo CD (`+60 XP`)
-- **Exposición por `NodePort`:** `https://$NODE_IP:$ARGO_PORT`
+- **Exposición por `NodePort` (HTTP):** `http://$NODE_IP:$ARGO_PORT`
 - **Prueba A (`Auto-Sync` desde tu Fork):** `...`
 - **Prueba B (`Self-Heal` tras borrar `kubecafe-mostrador`):** `...`
+
+### Bonus Observabilidad · Prometheus + Grafana (`+100 XP` Bonus Producción · Opcional)
+- **Stack instalado:** `kube-prometheus-stack` vía Helm en namespace `monitoring` (`monitoring.serviceMonitor.enabled: true`)
+- **Target `kubecafe-caja-monitor` en Prometheus (`UP`) y Dashboard en Grafana:** `...`
 
 ### Misión 6 · Bitácora, Validador y PR (`+60 XP` — `+50 XP` bitácora + `+10 XP` PR/evidencias)
 - **Validador (`./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB`):** `...`
