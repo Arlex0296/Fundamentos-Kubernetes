@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubecafe-criguex
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: kubecafe-project
+  sources:
+    - repoURL: https://github.com/criguex/Fundamentos-Kubernetes.git
+      targetRevision: criguex/proyecto-final
+      path: proyecto-final/chart/kubecafe-express
+      helm:
+        releaseName: kubecafe
+        valueFiles:
+          - $values/aportes-comunidad/soluciones-retos/criguex/proyecto-final/mi-sucursal.yaml
+    - repoURL: https://github.com/criguex/Fundamentos-Kubernetes.git
+      targetRevision: criguex/proyecto-final
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kubecafe-express
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

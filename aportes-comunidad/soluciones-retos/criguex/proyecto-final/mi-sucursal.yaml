@@ -1,0 +1,22 @@
+# ☕ Configuración personalizada de KubeCafé Express para @criguex
+participant:
+  ownerGithub: "criguex"
+  ownerName: "Cristian Guerra"
+  ownerRole: "Senior SDET / QA Automation Engineer"
+  ownerRank: "⚓ Capitán K8s"
+  ownerXp: 400
+  ownerMotivation: "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
+  completedWeeks: "semana-00,semana-01,semana-02,semana-03,semana-04,semana-05,semana-06"
+  cafeName: "KubeCafé by criguex"
+  city: "Medellín"
+  signatureDrink: "Tinto Especial"
+
+barista:
+  replicaCount: 1
+
+networkPolicy:
+  enabled: true
+
+pdb:
+  enabled: true
+  minAvailable: 1
