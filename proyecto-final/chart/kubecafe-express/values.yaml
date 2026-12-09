@@ -85,9 +85,12 @@ pdb:
   enabled: true
   minAvailable: 1
 
+# Gobernanza del namespace: ResourceQuota + LimitRange activos por defecto
+# Previene el agotamiento de CPU, memoria y Pods en clústeres compartidos.
 governance:
-  enabled: false
+  enabled: true
   quota:
+    # Tope máximo para todo el stack (db + caja + mostrador + barista escalado + helm test)
     pods: "12"
     requestsCpu: "1"
     requestsMemory: "1Gi"
