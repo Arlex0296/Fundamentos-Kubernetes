@@ -50,7 +50,7 @@ flowchart TB
             CM["📄 ConfigMap\nPerfil, Ciudad, Bebida, DB Host"]
             SEC["🔑 Secret\nAPI_KEY · INTERNAL_API_KEY · DB_PASSWORD"]
             TEST["🧪 Helm Test Pod (kubecafe-test)\nUID 10001 · RO RootFS"]
-            OBS["📊 Prometheus / ServiceMonitor\nScrape /metrics (Bonus)"]
+            OBS["📊 Prometheus + Grafana (Namespace: monitoring)\nServiceMonitor · Scrape /metrics :30090 / :30300 (Bonus)"]
         end
 
         subgraph APP["⚙️ Capa de Aplicación (UID 10001 · RO RootFS · Drop ALL · Seccomp RuntimeDefault)"]
