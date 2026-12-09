@@ -18,7 +18,7 @@ Antes de ejecutar comandos, entiende el **mapa completo de componentes** que vas
 </p>
 
 <details>
-<summary>🗺️ <b>Ver diagrama interactivo detallado (Mermaid)</b></summary>
+<summary><img src="https://img.shields.io/badge/▶_DESPLEGAR-Ver_Diagrama_Interactivo_Mermaid-2563EB?style=for-the-badge&logo=mermaid&logoColor=white" alt="Desplegar diagrama interactivo Mermaid" /></summary>
 
 ```mermaid
 flowchart TB
@@ -154,7 +154,7 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 
 | Bonus | Qué entregar | Puntos |
 | :--- | :--- | :---: |
-| **Bonus Producción** | Activar `hpa.enabled: true`, `serviceMonitor.enabled: true` o `gateway.enabled: true` en `mi-sucursal.yaml` + captura en `evidencias/` | **+100 XP** |
+| **Bonus Producción** | Activar `hpa.enabled: true`, **`monitoring.serviceMonitor.enabled: true`** ([guía Prometheus + Grafana](./observability/install-monitoring.md)) o `gateway.enabled: true` en `mi-sucursal.yaml` + captura en `evidencias/` | **+100 XP** |
 | **Video Demo Completo** | Grabar un video mostrando todo tu proyecto KubeCafé Express funcionando (Kind + Helm + Argo CD) y poner la URL en `comunidad-bonus.json` (`video_demo_url`) | **+100 XP** |
 | **Publicación en Redes** | Compartir tu logro en LinkedIn/X/Instagram con `#CloudNativeMedellin` y poner la URL en `comunidad-bonus.json` (`social_post_url`) | **+50 XP** |
 | **Peer Review / Ayuda** | Revisar un PR o ayudar en un Issue del repo y registrar la URL en `comunidad-bonus.json` (`peer_review_url`) | **+50 XP** |
@@ -452,7 +452,7 @@ En esta misión cederás el control del despliegue a **Argo CD** para que **tu p
 *(Argo CD lee desde GitHub, no desde tu disco local)*:
 
 <details>
-<summary>🔐 <b>¿Estás en iximiuz Labs (<code>dev-machine</code>) y Git te pide usuario/contraseña? Autentícate en 15 seg sin crear tokens</b></summary>
+<summary><img src="https://img.shields.io/badge/🔐_DESPLEGAR-Autenticarse_en_Git_sin_Tokens_(iximiuz_Labs)-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Desplegar guía de autenticación Git en iximiuz Labs" /></summary>
 <br>
 
 1. Instala GitHub CLI (`gh`) si aún no está instalado:
@@ -504,6 +504,15 @@ helm uninstall kubecafe -n kubecafe-express
 
 ---
 
+## ![Observabilidad](https://img.shields.io/badge/BONUS_OBSERVABILIDAD-Prometheus_%2B_Grafana-E6522C?style=for-the-badge&logo=prometheus&logoColor=white) Monitoreo en Tiempo Real (`+100 XP` Bonus Producción)
+
+Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con **Prometheus** y **Grafana** para monitorear en tiempo real los pedidos (`kubecafe_orders_total`), baristas activos (`kubecafe_baristas_active`) y estado de PostgreSQL (`kubecafe_db_up`).
+
+> [!IMPORTANT]
+> **Guía completa de Observabilidad:** Abre [**`observability/install-monitoring.md`**](./observability/install-monitoring.md), **ejecuta todos sus pasos** (instalar `kube-prometheus-stack` vía Helm en el namespace `monitoring`, activar `monitoring.serviceMonitor.enabled: true` en `mi-sucursal.yaml`, verificar el target `UP` en Prometheus y crear tu dashboard en Grafana) y luego **vuelve aquí** para continuar con la **Misión 6**.
+
+---
+
 ## ![Misión 6](https://img.shields.io/badge/MISIÓN_6-F59E0B?style=for-the-badge&logo=checkmarx&logoColor=white) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
 
 1. **Toma las 2 capturas obligatorias** y guárdalas dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/evidencias/`:
@@ -513,11 +522,7 @@ helm uninstall kubecafe -n kubecafe-express
 2. **Completa tu documentación técnica:**
    - Responde las **4 preguntas de arquitectura** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/README.md` (reemplazando todos los `...`).
    - Completa tu **bitácora paso a paso** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/bitacora.md` (**+50 XP**).
-   - *(Opcional — Ruta a `1,000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA, **Observabilidad (Prometheus + Grafana)** o Gateway API.
-
-> [!TIP]
-> **¿Quieres activar el stack completo de Observabilidad (+100 XP Bonus Producción)?**  
-> Sigue la guía [**`observability/install-monitoring.md`**](./observability/install-monitoring.md) para instalar **Prometheus + Grafana** vía Helm, habilitar `monitoring.serviceMonitor.enabled: true` y visualizar `kubecafe_orders_total`, `kubecafe_baristas_active` y `kubecafe_db_up` en tiempo real.
+   - *(Opcional — Ruta a `1,000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA, **Observabilidad ([guía Prometheus + Grafana](./observability/install-monitoring.md))** o Gateway API.
 
 3. **Ejecuta el validador automático** antes de abrir tu PR *(cambia `TU-USUARIO-GITHUB` por tu usuario)*:
    ```bash
