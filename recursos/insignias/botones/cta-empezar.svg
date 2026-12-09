@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="32" role="img" aria-label="EMPEZAR: PASO 0 · LAB">
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="28" role="img" aria-label="EMPEZAR: PASO 0">
   <defs>
-    <clipPath id="r"><rect width="192" height="32" rx="6" fill="#fff"/></clipPath>
+    <clipPath id="r"><rect width="124" height="28" rx="5" fill="#fff"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
-    <rect width="77" height="32" fill="#0F172A"/>
-    <rect x="77" width="115" height="32" fill="#10B981"/>
+    <rect width="68" height="28" fill="#0F172A"/>
+    <rect x="68" width="56" height="28" fill="#10B981"/>
   </g>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
-    <text x="38.5" y="20.2">EMPEZAR</text>
-    <text x="134.5" y="20.2">PASO 0 · LAB</text>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.0" font-weight="700">
+    <text x="34.0" y="17.9">EMPEZAR</text>
+    <text x="96.0" y="17.9">PASO 0</text>
   </g>
 </svg>

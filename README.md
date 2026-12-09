@@ -4,20 +4,20 @@
 
 <br><br>
 
-<!-- Fila 1: Estado del Repositorio y Estrellas (SVG locales sin fallos de proxy) -->
+<!-- Fila 1: Estado del Repositorio y Estrellas -->
 <p align="center">
-  <a href="https://kubernetes.io/es/"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="28" alt="Kubernetes Workshop" /></a>
-  <a href="./CONTRIBUTING.md"><img src="./recursos/insignias/botones/badge-prs.svg" height="28" alt="PRs Bienvenidos" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="28" alt="Licencia MIT" /></a>
-  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers"><img src="./recursos/insignias/botones/badge-estrella.svg" height="28" alt="Apoya con una Estrella" /></a>
+  <a href="https://kubernetes.io/es/"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="26" alt="Kubernetes Cloud Native" /></a>
+  <a href="./CONTRIBUTING.md"><img src="./recursos/insignias/botones/badge-prs.svg" height="26" alt="PRs Bienvenidos" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="26" alt="Licencia MIT" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers"><img src="./recursos/insignias/botones/badge-estrella.svg" height="26" alt="Apoya con una Estrella" /></a>
 </p>
 
-<!-- Fila 2: Comunidad Oficial y Estado CI -->
+<!-- Fila 2: Comunidad Oficial (1 sola fila uniforme) -->
 <p align="center">
-  <a href="https://ocgroups.dev/cncf/group/2majk4r"><img src="./recursos/insignias/botones/btn-comunidad-cncf.svg" height="28" alt="CNCF Cloud Native Medellín" /></a>
-  <a href="https://www.youtube.com/@CloudNativeColombia"><img src="./recursos/insignias/botones/btn-youtube.svg" height="28" alt="YouTube @CloudNativeColombia" /></a>
-  <a href="https://www.linkedin.com/company/cloud-native-colombia/"><img src="./recursos/insignias/botones/btn-linkedin.svg" height="28" alt="LinkedIn Cloud Native Colombia" /></a>
-  <a href="https://www.instagram.com/colombiacloudnative/"><img src="./recursos/insignias/botones/btn-instagram.svg" height="28" alt="Instagram @colombiacloudnative" /></a>
+  <a href="https://ocgroups.dev/cncf/group/2majk4r"><img src="./recursos/insignias/botones/soc-cncf.svg" height="26" alt="CNCF Medellín" /></a>
+  <a href="https://www.youtube.com/@CloudNativeColombia"><img src="./recursos/insignias/botones/soc-youtube.svg" height="26" alt="YouTube @CloudNativeColombia" /></a>
+  <a href="https://www.linkedin.com/company/cloud-native-colombia/"><img src="./recursos/insignias/botones/soc-linkedin.svg" height="26" alt="LinkedIn Cloud Native Colombia" /></a>
+  <a href="https://www.instagram.com/colombiacloudnative/"><img src="./recursos/insignias/botones/soc-instagram.svg" height="26" alt="Instagram @colombiacloudnative" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml/badge.svg" alt="Validar YAML" /></a>
@@ -30,25 +30,25 @@
   <sub>⭐ <b>¿Te está sirviendo este workshop? ¡Regálanos una estrella arriba a la derecha!</b> Cada ⭐ ayuda a que más personas descubran este material gratuito en español.</sub>
 </p>
 
-<!-- Barra Principal de Acciones (CTAs) -->
+<!-- Barra Principal de Acciones (5 CTAs en 1 sola fila) -->
 <p align="center">
-  <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/cta-empezar.svg" height="32" alt="Empezar Ahora" /></a>
-  <a href="./proyecto-final"><img src="./recursos/insignias/botones/cta-proyecto-final.svg" height="32" alt="Proyecto Final +250 XP" /></a>
-  <a href="https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/"><img src="./recursos/insignias/botones/cta-iximiuz.svg" height="32" alt="Laboratorios iximiuz" /></a>
-  <a href="https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html"><img src="./recursos/insignias/botones/cta-simulador.svg" height="32" alt="Simulador KubeCafé" /></a>
-  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/cta-ranking.svg" height="32" alt="Portafolios y Ranking" /></a>
+  <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/cta-empezar.svg" height="28" alt="Empezar Ahora" /></a>
+  <a href="./proyecto-final"><img src="./recursos/insignias/botones/cta-proyecto-final.svg" height="28" alt="Proyecto Final +250 XP" /></a>
+  <a href="https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/"><img src="./recursos/insignias/botones/cta-iximiuz.svg" height="28" alt="Laboratorios iximiuz" /></a>
+  <a href="https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html"><img src="./recursos/insignias/botones/cta-simulador.svg" height="28" alt="Simulador KubeCafé" /></a>
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/cta-ranking.svg" height="28" alt="Portafolios y Ranking" /></a>
 </p>
 
-<!-- Barra Limpia de Módulos del Curso -->
+<!-- Barra Limpia de Módulos del Curso (8 módulos en 1 sola fila) -->
 <p align="center">
-  <a href="./semana-00-fundamentos-docker"><img src="./recursos/insignias/botones/mod-00.svg" height="25" alt="Sem 00: Docker" /></a>
-  <a href="./semana-01-arquitectura"><img src="./recursos/insignias/botones/mod-01.svg" height="25" alt="Sem 01: Pods" /></a>
-  <a href="./semana-02-deployments"><img src="./recursos/insignias/botones/mod-02.svg" height="25" alt="Sem 02: Deployments" /></a>
-  <a href="./semana-03-services-gateway"><img src="./recursos/insignias/botones/mod-03.svg" height="25" alt="Sem 03: Redes & Gateway" /></a>
-  <a href="./semana-04-configuracion-almacenamiento"><img src="./recursos/insignias/botones/mod-04.svg" height="25" alt="Sem 04: Config & Storage" /></a>
-  <a href="./semana-05-operacion-seguridad"><img src="./recursos/insignias/botones/mod-05.svg" height="25" alt="Sem 05: Seguridad & RBAC" /></a>
-  <a href="./semana-06-helm"><img src="./recursos/insignias/botones/mod-06.svg" height="25" alt="Sem 06: Helm" /></a>
-  <a href="./proyecto-final"><img src="./recursos/insignias/botones/mod-pf.svg" height="25" alt="Proyecto Final: KubeCafé Express" /></a>
+  <a href="./semana-00-fundamentos-docker"><img src="./recursos/insignias/botones/mod-00.svg" height="24" alt="Sem 00: Docker" /></a>
+  <a href="./semana-01-arquitectura"><img src="./recursos/insignias/botones/mod-01.svg" height="24" alt="Sem 01: Pods" /></a>
+  <a href="./semana-02-deployments"><img src="./recursos/insignias/botones/mod-02.svg" height="24" alt="Sem 02: Deployments" /></a>
+  <a href="./semana-03-services-gateway"><img src="./recursos/insignias/botones/mod-03.svg" height="24" alt="Sem 03: Redes & Gateway" /></a>
+  <a href="./semana-04-configuracion-almacenamiento"><img src="./recursos/insignias/botones/mod-04.svg" height="24" alt="Sem 04: Config & Storage" /></a>
+  <a href="./semana-05-operacion-seguridad"><img src="./recursos/insignias/botones/mod-05.svg" height="24" alt="Sem 05: Seguridad & RBAC" /></a>
+  <a href="./semana-06-helm"><img src="./recursos/insignias/botones/mod-06.svg" height="24" alt="Sem 06: Helm" /></a>
+  <a href="./proyecto-final"><img src="./recursos/insignias/botones/mod-pf.svg" height="24" alt="Proyecto Final: KubeCafé Express" /></a>
 </p>
 
 </div>
@@ -106,26 +106,32 @@
 >   <img src="./recursos/img/demo-setup-lab.gif" alt="Demo en vivo de setup-lab.sh creando clúster Kind con Cilium, LoadBalancer y Headlamp" width="820" />
 > </p>
 >
-> [![Setup Rápido Kind + Cilium](https://img.shields.io/badge/Setup_Automatico-Kind_Cilium_Headlamp-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh) [![Ver Requisitos y Opciones](https://img.shields.io/badge/Ver_Guia_Completa-Requisitos_y_Nodos-2563EB?style=for-the-badge&logo=bookstack&logoColor=white)](./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh)
+> <p align="center">
+>   <a href="./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh"><img src="./recursos/insignias/botones/btn-setup-auto.svg" height="28" alt="Setup Automático Kind + Cilium + Headlamp" /></a>
+>   <a href="./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh"><img src="./recursos/insignias/botones/btn-setup-guia.svg" height="28" alt="Ver Guía Completa" /></a>
+> </p>
 
-> [!TIP]
-> 📚 **Documentación Oficial de Referencia:**  
-> Consulta siempre las fuentes oficiales para validar especificaciones, APIs, parámetros y buenas prácticas:  
-> * 🐳 **Docker & Contenedores:** [Documentación Oficial](https://docs.docker.com/) • [Referencia Dockerfile](https://docs.docker.com/reference/dockerfile/) • [CLI Docker](https://docs.docker.com/reference/cli/docker/) • [Docker Compose](https://docs.docker.com/compose/) • [Volúmenes](https://docs.docker.com/engine/storage/volumes/) • [Redes](https://docs.docker.com/engine/network/)  
-> * ☸️ **Kubernetes (Español):** [Documentación Principal](https://kubernetes.io/es/docs/home/) • [Cheat Sheet `kubectl`](https://kubernetes.io/es/docs/reference/kubectl/cheatsheet/) • [Arquitectura](https://kubernetes.io/es/docs/concepts/overview/components/) • [Workloads & StatefulSets](https://kubernetes.io/es/docs/concepts/workloads/) • [Almacenamiento (PV/PVC)](https://kubernetes.io/es/docs/concepts/storage/) • [Seguridad, RBAC y Pod Security](https://kubernetes.io/es/docs/concepts/security/)  
-> * 🌐 **Redes, CNI & Gateway:** [Cilium Docs](https://docs.cilium.io/) • [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) • [NetworkPolicies](https://kubernetes.io/es/docs/concepts/services-networking/network-policies/)  
-> * ⚓ **Clúster, Helm & GitOps:** [Kind](https://kind.sigs.k8s.io/) • [Helm](https://helm.sh/docs/) • [Argo CD](https://argo-cd.readthedocs.io/) • [Headlamp](https://headlamp.dev/docs/latest/)  
-> * 🛡️ **Seguridad, Observabilidad & CNCF:** [Portal CNCF](https://www.cncf.io/) • [CNCF Landscape](https://landscape.cncf.io/) • [Trivy Security](https://trivy.dev/docs/) • [Prometheus](https://prometheus.io/docs/) • [Certificaciones CNCF (Kubestronaut)](https://www.cncf.io/training/kubestronaut/)
+<details>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📚 Documentación Oficial de Referencia (Docker, Kubernetes, Cilium, Helm, Argo CD y CNCF)</b></summary>
+<br>
 
-> [!TIP]
-> **¿Es tu primera vez usando GitHub o Kubernetes?** ¡Estás en el lugar correcto! Tu primera misión toma solo 30 segundos: regístrate en el [**Muro de Asistentes (`ASISTENTES.md`)**](./ASISTENTES.md) usando nuestro [**⛵ Formulario Visual de Registro**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
+| Ecosistema | Documentación Oficial Directa |
+| :--- | :--- |
+| 🐳 **Docker & Contenedores** | [Docs Oficiales](https://docs.docker.com/) • [Dockerfile](https://docs.docker.com/reference/dockerfile/) • [CLI](https://docs.docker.com/reference/cli/docker/) • [Compose](https://docs.docker.com/compose/) • [Volúmenes](https://docs.docker.com/engine/storage/volumes/) • [Redes](https://docs.docker.com/engine/network/) |
+| ☸️ **Kubernetes (Español)** | [Inicio](https://kubernetes.io/es/docs/home/) • [Cheat Sheet `kubectl`](https://kubernetes.io/es/docs/reference/kubectl/cheatsheet/) • [Arquitectura](https://kubernetes.io/es/docs/concepts/overview/components/) • [Workloads](https://kubernetes.io/es/docs/concepts/workloads/) • [Storage PV/PVC](https://kubernetes.io/es/docs/concepts/storage/) • [Seguridad & RBAC](https://kubernetes.io/es/docs/concepts/security/) |
+| 🌐 **Redes, CNI & Gateway** | [Cilium Docs](https://docs.cilium.io/) • [Gateway API](https://gateway-api.sigs.k8s.io/) • [NetworkPolicies](https://kubernetes.io/es/docs/concepts/services-networking/network-policies/) |
+| ⚓ **Clúster, Registry & GitOps** | [Kind](https://kind.sigs.k8s.io/) • [Helm](https://helm.sh/docs/) • [Harbor](https://goharbor.io/docs/) • [Argo CD](https://argo-cd.readthedocs.io/) • [Headlamp](https://headlamp.dev/docs/latest/) |
+| 🛡️ **Seguridad, Observabilidad & CNCF** | [Portal CNCF](https://www.cncf.io/) • [CNCF Landscape](https://landscape.cncf.io/) • [Trivy](https://trivy.dev/docs/) • [Prometheus](https://prometheus.io/docs/) • [Grafana](https://grafana.com/docs/) • [Kubestronaut](https://www.cncf.io/training/kubestronaut/) |
+
+</details>
 
 > [!NOTE]
-> ☕ **Hilo Conductor del Workshop — KubeCafé (La Analogía del Café):**  
-> Todo lo que aprenderás desde la **Semana 00** hasta la **Semana 06** y el [**🎓 Proyecto Final: KubeCafé Express**](./proyecto-final) está conectado mediante la operación de una cafetería de especialidad de alta escala (**KubeCafé**).  
-> * 🎮 **Simulador Interactivo paso a paso:** [**Abrir Simulador en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`recursos/simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))*  
-> * 📖 Guía interactiva con diagramas y retos: [**☕ Kubernetes explicado con la Analogía del Café (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md)  
-> * 📊 Presentaciones en PDF: [**🐳 Semana 00 — Fundamentos de Docker**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | [**☕ Semana 01 — KubeCafé: De Docker a Kubernetes**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | [**☕ Semana 02 — KubeCafé: De un Pod al Deployment**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | [**☕ Semana 03 — KubeCafé: Services y Gateway API**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | [**💾 Semana 04 — KubeCafé: Configuración y Almacenamiento**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | [**🛡️ Semana 05 — KubeCafé: Operación, Salud y Seguridad**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
+> ### ☕ Hilo Conductor del Workshop — KubeCafé y Tu Primera Misión
+> - **⛵ ¿Primera vez aquí?** Regístrate en 30 seg en el [**Muro de Asistentes (`ASISTENTES.md`)**](./ASISTENTES.md) con el [**Formulario Visual de Registro**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
+> - **🎮 Aprende con la Analogía del Café:** todo el workshop conecta con una cafetería de especialidad (**KubeCafé**). Explora el [**Simulador Interactivo en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))* y lee [**Del Tinto a Kubernetes (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md).
+> - **📊 Diapositivas en PDF:** [Sem 00 · Docker](./recursos/diapositivas/0.Fundamentos-Docker.pdf) • [Sem 01 · Arquitectura & Pods](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) • [Sem 02 · Deployments](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) • [Sem 03 · Services & Gateway](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) • [Sem 04 · Config & Storage](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) • [Sem 05 · Salud & Seguridad](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
+
+<br>
 
 > [!IMPORTANT]
 > 📢 **¿Hiciste Fork de este repositorio antes?**  
@@ -304,56 +310,103 @@
 ---
 
 <!-- INICIO_PODIO_PORTAFOLIOS -->
-## 🏆 Podio de Portafolios Destacados (Top 5)
+## 🏆 Podio de Portafolios Destacados (Top 10)
 
 <div align="center">
 
 <table>
   <tr>
-    <td align="center" width="175">
+    <td align="center" width="165">
       <b>🥇 #1</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Portafolio de Cristian Guerra (@criguex)">
-        <img src="https://github.com/criguex.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="criguex"/><br/>
+        <img src="https://github.com/criguex.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
         <b>Cristian Guerra</b>
       </a><br/>
       <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md"><b>🎓 Ver Portafolio</b></a>
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="165">
       <b>🥈 #2</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md" title="Portafolio de Andrea Jaramillo (@eandreaja)">
-        <img src="https://github.com/eandreaja.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="eandreaja"/><br/>
+        <img src="https://github.com/eandreaja.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="eandreaja"/><br/>
         <b>Andrea Jaramillo</b>
       </a><br/>
       <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md"><b>🎓 Ver Portafolio</b></a>
+      <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="165">
       <b>🥉 #3</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Portafolio de Fernando Avila (@RAVILA28)">
-        <img src="https://github.com/RAVILA28.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="RAVILA28"/><br/>
+        <img src="https://github.com/RAVILA28.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <b>Fernando Avila</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md"><b>🎓 Ver Portafolio</b></a>
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="165">
       <b>🏅 #4</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Portafolio de Santiago Sanchez (@santiagoalex)">
-        <img src="https://github.com/santiagoalex.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="santiagoalex"/><br/>
+        <img src="https://github.com/santiagoalex.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <b>Santiago Sanchez</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md"><b>🎓 Ver Portafolio</b></a>
+      <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="165">
       <b>🏅 #5</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Portafolio de Juan José González Rosales (@juanjosegonzalezrosales)">
-        <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
+        <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><b>🎓 Ver Portafolio</b></a>
+      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="165">
+      <b>🎖️ #6</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md" title="Portafolio de Karol Rojas (@karolrojas68)">
+        <img src="https://github.com/karolrojas68.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
+        <b>Karol Rojas</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🎖️ #7</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Portafolio de Yorman Agudelo (@Cuburi)">
+        <img src="https://github.com/Cuburi.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
+        <b>Yorman Agudelo</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🎖️ #8</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Portafolio de Arlex0296 (@Arlex0296)">
+        <img src="https://github.com/Arlex0296.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
+        <b>Arlex0296</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>250 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🎖️ #9</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Portafolio de Johan Andrés López Zuluaga (@parte193)">
+        <img src="https://github.com/parte193.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
+        <b>Johan Andrés</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🎖️ #10</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md" title="Portafolio de Carlos Andres Montoya Alzate (@calichem26)">
+        <img src="https://github.com/calichem26.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="calichem26"/><br/>
+        <b>Carlos Andres</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>220 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
 </table>
@@ -707,12 +760,16 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 
 <div align="center">
 
-[![Tripulantes a Bordo](https://img.shields.io/badge/Tripulantes_a_Bordo-58-00C7B7?style=for-the-badge)](./ASISTENTES.md)
-[![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Registrar Bitácora Semanal](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Bonus Comunidad 250 XP](./recursos/insignias/botones/btn-bonus.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
-[![Actualizar mis Datos](./recursos/insignias/botones/btn-actualizar.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Ver Ranking Completo](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
+<p align="center">
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-tripulantes.svg" height="28" alt="Tripulantes a Bordo: 58" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-registro.svg" height="28" alt="Registrarme en 30 seg" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml"><img src="./recursos/insignias/botones/btn-bitacora.svg" height="28" alt="Registrar Bitácora Semanal" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml"><img src="./recursos/insignias/botones/btn-bonus.svg" height="28" alt="Bonus Comunidad 250 XP" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-actualizar.svg" height="28" alt="Actualizar mis Datos" /></a>
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-insignias.svg" height="28" alt="Ver Ranking Completo" /></a>
+</p>
 
 ### 👨‍🏫 Capitán y Colaboradores de la Nave
 
@@ -757,7 +814,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </table>
 
 <details>
-<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="22" align="absmiddle" alt="Desplegar" /> &nbsp;<b>👨‍🚀 Ver certificaciones CNCF del Capitán (CertDirectory)</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>👨‍🚀 Ver certificaciones CNCF del Capitán (CertDirectory)</b></summary>
 <br>
 <a href="https://certdirectory.io/profile/edwinbermudez?utm_source=github&utm_medium=readme">
   <picture>
@@ -768,7 +825,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </details>
 
 <details>
-<summary><b>🏆 Ver Mosaico Completo de la Tripulación (58 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🏆 Ver Mosaico Completo de la Tripulación (58 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
 <br>
 
 <table>

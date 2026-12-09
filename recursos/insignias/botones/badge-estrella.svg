@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="28" role="img" aria-label="GITHUB: APOYA CON UNA ESTRELLA">
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="26" role="img" aria-label="★ GITHUB: DAR ESTRELLA">
   <defs>
-    <clipPath id="r"><rect width="260" height="28" rx="6" fill="#fff"/></clipPath>
+    <clipPath id="r"><rect width="164" height="26" rx="5" fill="#fff"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
-    <rect width="69" height="28" fill="#0F172A"/>
-    <rect x="69" width="191" height="28" fill="#F59E0B"/>
+    <rect width="70" height="26" fill="#0F172A"/>
+    <rect x="70" width="94" height="26" fill="#F59E0B"/>
   </g>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="700">
-    <text x="34.5" y="17.6">GITHUB</text>
-    <text x="164.5" y="17.6">APOYA CON UNA ESTRELLA</text>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="35.0" y="16.6">★ GITHUB</text>
+    <text x="117.0" y="16.6">DAR ESTRELLA</text>
   </g>
 </svg>

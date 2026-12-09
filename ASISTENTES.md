@@ -48,7 +48,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | <img src="./recursos/insignias/proyecto-final.svg" width="84" alt="Proyecto Final KubeCafé"/> | **🎓 Proyecto Final**<br><sub>KubeCafé Express</sub> | **+250 XP** | Desplegaste la arquitectura completa E2E (Docker, StatefulSet, Cilium/Gateway API, RBAC, Helm y Argo CD GitOps). |
 
 <details>
-<summary>📝 <b>¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (Haz clic para ver los 3 pasos)</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📝 ¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (3 pasos)</b></summary>
 
 1. **➕ Registro o Actualización de Perfil (30 segundos):**
    - 👉 **[Abrir Formulario Visual de Registro / Actualización](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)**

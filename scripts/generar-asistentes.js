@@ -1909,23 +1909,37 @@ function buildReadmeMosaicSection(students, instructorsList = []) {
       const profileLink = cleanLinkedin(inst.linkedin) || `https://github.com/${user}`;
       return `    <td align="center" width="150">\n      <a href="${profileLink}" title="${fullName} (@${user})">\n        <img src="https://github.com/${user}.png?size=100" width="68" height="68" style="border-radius: 50%;" alt="${user}"/><br/>\n        <sub><b>${shortName}</b></sub>\n      </a><br/>\n      <sub>${roleTag}</sub>\n    </td>`;
     });
-    instructorsBlock = `### 👨‍🏫 Capitán y Colaboradores de la Nave\n\n<table>\n  <tr>\n${instCells.join('\n')}\n  </tr>\n</table>\n\n<details>\n<summary><sub>👨‍🚀 <b>Ver certificaciones CNCF del Capitán (CertDirectory)</b></sub></summary>\n<br>\n<a href="https://certdirectory.io/profile/edwinbermudez?utm_source=github&utm_medium=readme">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="https://certdirectory.io/badge/edwinbermudez.svg?style=card&theme=dark">\n    <img alt="Edwin Bermúdez on CertDirectory" src="https://certdirectory.io/badge/edwinbermudez.svg?style=card">\n  </picture>\n</a>\n</details>\n\n`;
+    instructorsBlock = `### 👨‍🏫 Capitán y Colaboradores de la Nave\n\n<table>\n  <tr>\n${instCells.join('\n')}\n  </tr>\n</table>\n\n<details>\n<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>👨‍🚀 Ver certificaciones CNCF del Capitán (CertDirectory)</b></summary>\n<br>\n<a href="https://certdirectory.io/profile/edwinbermudez?utm_source=github&utm_medium=readme">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="https://certdirectory.io/badge/edwinbermudez.svg?style=card&theme=dark">\n    <img alt="Edwin Bermúdez on CertDirectory" src="https://certdirectory.io/badge/edwinbermudez.svg?style=card">\n  </picture>\n</a>\n</details>\n\n`;
   }
+
+  // Generar badge SVG local con el conteo exacto de tripulantes para mantener altura y padding uniformes
+  const countStr = `${students.length} A BORDO`;
+  const lw = 112;
+  const rw = Math.max(Math.round(countStr.length * 7.2 + 18), 86);
+  const tw = lw + rw;
+  const countSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="32" role="img" aria-label="TRIPULANTES: ${countStr}">\n  <defs><clipPath id="r"><rect width="${tw}" height="32" rx="6" fill="#fff"/></clipPath></defs>\n  <g clip-path="url(#r)"><rect width="${lw}" height="32" fill="#0F172A"/><rect x="${lw}" width="${rw}" height="32" fill="#0D9488"/></g>\n  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700"><text x="${(lw / 2).toFixed(1)}" y="20">TRIPULANTES</text><text x="${(lw + rw / 2).toFixed(1)}" y="20">${countStr}</text></g>\n</svg>\n`;
+  try {
+    fs.writeFileSync(path.join(__dirname, '..', 'recursos/insignias/botones/btn-tripulantes.svg'), countSvg, 'utf8');
+  } catch (_) {}
 
   return `<!-- INICIO_MOSAICO_TRIPULACION -->
 ## 👥 Tripulación a Bordo y Ranking (${students.length} Tripulantes)
 
 <div align="center">
 
-[![Tripulantes a Bordo](https://img.shields.io/badge/Tripulantes_a_Bordo-${students.length}-00C7B7?style=for-the-badge)](./ASISTENTES.md)
-[![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Registrar Bitácora Semanal](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Bonus Comunidad 250 XP](./recursos/insignias/botones/btn-bonus.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
-[![Actualizar mis Datos](./recursos/insignias/botones/btn-actualizar.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Ver Ranking Completo](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
+<p align="center">
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-tripulantes.svg" height="28" alt="Tripulantes a Bordo: ${students.length}" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-registro.svg" height="28" alt="Registrarme en 30 seg" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml"><img src="./recursos/insignias/botones/btn-bitacora.svg" height="28" alt="Registrar Bitácora Semanal" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml"><img src="./recursos/insignias/botones/btn-bonus.svg" height="28" alt="Bonus Comunidad 250 XP" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-actualizar.svg" height="28" alt="Actualizar mis Datos" /></a>
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-insignias.svg" height="28" alt="Ver Ranking Completo" /></a>
+</p>
 
 ${instructorsBlock}<details>
-<summary><b>🏆 Ver Mosaico Completo de la Tripulación (${students.length} Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🏆 Ver Mosaico Completo de la Tripulación (${students.length} Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
 <br>
 
 <table>
@@ -1941,13 +1955,13 @@ ${rowsHtml.join('\n')}
 }
 
 function buildReadmePodiumSection(students) {
-  const top5 = students.filter(s => s.hasPortfolioDir).slice(0, 5);
-  if (top5.length === 0) {
+  const topList = students.filter(s => s.hasPortfolioDir).slice(0, 10);
+  if (topList.length === 0) {
     return `<!-- INICIO_PODIO_PORTAFOLIOS -->\n<!-- FIN_PODIO_PORTAFOLIOS -->`;
   }
 
-  const medals = ['🥇 #1', '🥈 #2', '🥉 #3', '🏅 #4', '🏅 #5'];
-  const cells = top5.map((entry, idx) => {
+  const medals = ['🥇 #1', '🥈 #2', '🥉 #3', '🏅 #4', '🏅 #5', '🎖️ #6', '🎖️ #7', '🎖️ #8', '🎖️ #9', '🎖️ #10'];
+  const cells = topList.map((entry, idx) => {
     const user = cleanGithubUser(entry.github);
     const fullName = sanitizeText(entry.nombre || user);
     const parts = fullName.split(/\s+/);
@@ -1955,18 +1969,21 @@ function buildReadmePodiumSection(students) {
     const rango = (entry.rango || '⛵ Marinero').trim();
     const xp = entry.puntos || 10;
     const portfolioUrl = `./aportes-comunidad/soluciones-retos/${entry.userFolderName || user}/README.md`;
-    return `    <td align="center" width="175">\n      <b>${medals[idx] || `#${idx + 1}`}</b><br/>\n      <a href="${portfolioUrl}" title="Portafolio de ${fullName} (@${user})">\n        <img src="https://github.com/${user}.png?size=120" width="68" height="68" style="border-radius: 50%;" alt="${user}"/><br/>\n        <b>${shortName}</b>\n      </a><br/>\n      <sub>${rango} • 💎 <b>${xp} XP</b></sub><br/>\n      <a href="${portfolioUrl}"><b>🎓 Ver Portafolio</b></a>\n    </td>`;
+    return `    <td align="center" width="165">\n      <b>${medals[idx] || `#${idx + 1}`}</b><br/>\n      <a href="${portfolioUrl}" title="Portafolio de ${fullName} (@${user})">\n        <img src="https://github.com/${user}.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="${user}"/><br/>\n        <b>${shortName}</b>\n      </a><br/>\n      <sub>${rango} • 💎 <b>${xp} XP</b></sub><br/>\n      <a href="${portfolioUrl}"><sub><b>🎓 Ver Portafolio</b></sub></a>\n    </td>`;
   });
 
+  const rows = [];
+  for (let i = 0; i < cells.length; i += 5) {
+    rows.push(`  <tr>\n${cells.slice(i, i + 5).join('\n')}\n  </tr>`);
+  }
+
   return `<!-- INICIO_PODIO_PORTAFOLIOS -->
-## 🏆 Podio de Portafolios Destacados (Top 5)
+## 🏆 Podio de Portafolios Destacados (Top ${topList.length})
 
 <div align="center">
 
 <table>
-  <tr>
-${cells.join('\n')}
-  </tr>
+${rows.join('\n')}
 </table>
 
 <sub>🎓 <b>Explora todos los portafolios verificados:</b> <a href="./ASISTENTES.md"><b>🏆 Tabla de Posiciones y Portafolios (ASISTENTES.md)</b></a> • <a href="./aportes-comunidad/soluciones-retos"><b>📂 Carpeta de Portafolios</b></a> • <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml"><b>📔 Sumar +10 XP con mi Bitácora</b></a></sub>
@@ -2085,7 +2102,7 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | <img src="./recursos/insignias/proyecto-final.svg" width="84" alt="Proyecto Final KubeCafé"/> | **🎓 Proyecto Final**<br><sub>KubeCafé Express</sub> | **+250 XP** | Desplegaste la arquitectura completa E2E (Docker, StatefulSet, Cilium/Gateway API, RBAC, Helm y Argo CD GitOps). |
 
 <details>
-<summary>📝 <b>¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (Haz clic para ver los 3 pasos)</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📝 ¿Cómo registrarte, actualizar tus datos o llenar tu Bitácora Semanal? (3 pasos)</b></summary>
 
 1. **➕ Registro o Actualización de Perfil (30 segundos):**
    - 👉 **[Abrir Formulario Visual de Registro / Actualización](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)**

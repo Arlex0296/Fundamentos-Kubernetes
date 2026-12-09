@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="176" height="26" role="img" aria-label="03: REDES &amp; GATEWAY">
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="24" role="img" aria-label="03: REDES">
   <defs>
-    <clipPath id="r"><rect width="176" height="26" rx="6" fill="#fff"/></clipPath>
+    <clipPath id="r"><rect width="70" height="24" rx="5" fill="#fff"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
-    <rect width="40" height="26" fill="#0F172A"/>
-    <rect x="40" width="136" height="26" fill="#0891B2"/>
+    <rect width="25" height="24" fill="#0F172A"/>
+    <rect x="25" width="45" height="24" fill="#0891B2"/>
   </g>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="700">
-    <text x="20.0" y="16.6">03</text>
-    <text x="108.0" y="16.6">REDES &amp; GATEWAY</text>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.2" font-weight="700">
+    <text x="12.5" y="15.4">03</text>
+    <text x="47.5" y="15.4">REDES</text>
   </g>
 </svg>

@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="113" height="26" role="img" aria-label="00: DOCKER">
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="24" role="img" aria-label="00: DOCKER">
   <defs>
-    <clipPath id="r"><rect width="113" height="26" rx="6" fill="#fff"/></clipPath>
+    <clipPath id="r"><rect width="79" height="24" rx="5" fill="#fff"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
-    <rect width="44" height="26" fill="#0F172A"/>
-    <rect x="44" width="69" height="26" fill="#2496ED"/>
+    <rect width="25" height="24" fill="#0F172A"/>
+    <rect x="25" width="54" height="24" fill="#2496ED"/>
   </g>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="700">
-    <text x="22.0" y="16.4">00</text>
-    <text x="78.5" y="16.4">DOCKER</text>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.2" font-weight="700">
+    <text x="12.5" y="15.4">00</text>
+    <text x="52.0" y="15.4">DOCKER</text>
   </g>
 </svg>
