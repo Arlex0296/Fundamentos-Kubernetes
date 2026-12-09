@@ -13,6 +13,13 @@ Aquí integrarás **todo lo aprendido** en una arquitectura real de producción 
 
 Antes de ejecutar comandos, entiende el **mapa completo de componentes** que vas a construir e integrar en Kubernetes con estándares de producción (`Zero Trust`, `Pod Security: restricted`, `StatefulSet` y `GitOps`):
 
+<p align="center">
+  <img src="./img/arquitectura-kubecafe-express.png" width="900" alt="Arquitectura Cloud Native y GitOps de KubeCafé Express" />
+</p>
+
+<details>
+<summary>🗺️ <b>Ver diagrama interactivo detallado (Mermaid)</b></summary>
+
 ```mermaid
 flowchart TB
     subgraph EXT["🌐 Exterior, Máquina Pivote & GitOps (Fuente de Verdad)"]
@@ -110,6 +117,8 @@ flowchart TB
     linkStyle default stroke:#16a34a,stroke-width:2.5px
     linkStyle 17 stroke:#dc2626,stroke-width:3px
 ```
+
+</details>
 
 ### 🧩 Desglose por Componente (Responsabilidad, Seguridad y Objetos K8s)
 
