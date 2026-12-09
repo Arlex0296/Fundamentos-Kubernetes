@@ -99,8 +99,20 @@ if bonus_path.exists():
 pendientes = []
 
 readme_txt = (target_dir / "README.md").read_text(encoding="utf-8")
-respuestas = re.findall(r"\*Tu respuesta:\*(.*)", readme_txt)
-vacias = [r for r in respuestas if r.strip() in {"", "..."}]
+lineas = readme_txt.splitlines()
+respuestas = []
+for i, linea in enumerate(lineas):
+    m = re.search(r"\*Tu respuesta:\*(.*)", linea)
+    if not m:
+        continue
+    resto = m.group(1).strip()
+    if not resto:
+        # la respuesta puede empezar en la línea siguiente
+        siguiente = next((x.strip() for x in lineas[i + 1:] if x.strip()), "")
+        if not re.match(r"^(#|\d+\.\s|[-*]\s+\*Tu respuesta:\*)", siguiente):
+            resto = siguiente
+    respuestas.append(resto)
+vacias = [r for r in respuestas if r in {"", "..."}]
 if len(respuestas) < 4 or vacias:
     pendientes.append(f"README.md: {4 - min(len(respuestas), 4) + len(vacias)} de las 4 respuestas de arquitectura sin completar ('...')")
 
@@ -108,7 +120,8 @@ bitacora_txt = (target_dir / "bitacora.md").read_text(encoding="utf-8")
 if not bitacora_txt.strip():
     pendientes.append("bitacora.md está vacía")
 else:
-    campos = len(re.findall(r":\s*`\.\.\.`\s*$", bitacora_txt, re.M))
+    # un campo pendiente es una línea de lista que termina en el marcador `...` de la plantilla
+    campos = len(re.findall(r"^\s*(?:[-*]|\d+\.)\s.*`\.\.\.`\s*$", bitacora_txt, re.M))
     if campos:
         pendientes.append(f"bitacora.md: {campos} campo(s) sin completar ('`...`')")
 
