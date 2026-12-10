@@ -59,6 +59,24 @@ fi
 echo ""
 echo "🔍 Validando sintaxis YAML en ${USER_DIR}..."
 YAML_ERRORS=0
+
+# Python solo sirve como validador si arranca de verdad y tiene PyYAML.
+# `command -v python3` no alcanza: en Windows, python3 puede ser el alias de la
+# Microsoft Store (existe en el PATH pero no ejecuta nada), y en Linux/macOS puede
+# faltar el módulo yaml. En ambos casos cada archivo se reportaba como error de sintaxis.
+YAML_PYTHON=""
+for py in python3 python; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c "import yaml" >/dev/null 2>&1; then
+    YAML_PYTHON="$py"
+    break
+  fi
+done
+
+if ! command -v yamllint >/dev/null 2>&1 && ! command -v ruby >/dev/null 2>&1 && [[ -z "$YAML_PYTHON" ]]; then
+  echo "   ⚠️  No se encontró un validador YAML (yamllint, ruby o python con PyYAML): se omite la validación de sintaxis local."
+  echo "      El workflow de CI la ejecuta igual al abrir el Pull Request."
+fi
+
 while IFS= read -r -d '' yml; do
   if command -v yamllint >/dev/null 2>&1; then
     if ! yamllint -d "{extends: relaxed, rules: {line-length: disable}}" "$yml" >/dev/null 2>&1; then
@@ -71,8 +89,8 @@ while IFS= read -r -d '' yml; do
       echo "   ❌ Error de sintaxis YAML: $yml"
       YAML_ERRORS=$((YAML_ERRORS + 1))
     fi
-  elif command -v python3 >/dev/null 2>&1; then
-    if ! python3 -c "import yaml, sys; list(yaml.safe_load_all(open(sys.argv[1])))" "$yml" >/dev/null 2>&1; then
+  elif [[ -n "$YAML_PYTHON" ]]; then
+    if ! "$YAML_PYTHON" -c "import yaml, sys; list(yaml.safe_load_all(open(sys.argv[1], encoding='utf-8')))" "$yml" >/dev/null 2>&1; then
       echo "   ❌ Error de sintaxis YAML: $yml"
       YAML_ERRORS=$((YAML_ERRORS + 1))
     fi
