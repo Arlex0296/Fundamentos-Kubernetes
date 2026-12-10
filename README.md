@@ -349,7 +349,7 @@
         <img src="https://github.com/Cuburi.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <b>Yorman Agudelo</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>320 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
@@ -855,11 +855,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Yorman Agudelo (@Cuburi) — 320 XP">
+      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Yorman Agudelo (@Cuburi) — 330 XP">
         <img src="https://github.com/Cuburi.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <sub><b>Yorman Agudelo</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>320 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
