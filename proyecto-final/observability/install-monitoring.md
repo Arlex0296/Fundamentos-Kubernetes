@@ -20,6 +20,10 @@ kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f 
 helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
   --namespace monitoring \
   --set alertmanager.enabled=false \
+  --set kubeControllerManager.enabled=false \
+  --set kubeEtcd.enabled=false \
+  --set kubeProxy.enabled=false \
+  --set kubeScheduler.enabled=false \
   --set prometheus.service.type=NodePort \
   --set prometheus.service.nodePort=30090 \
   --set prometheus.prometheusSpec.serviceMonitorSelectorNilUsesHelmValues=false \
@@ -32,8 +36,9 @@ kubectl wait --for=condition=Available deployment/monitoring-grafana -n monitori
 kubectl get pods,svc -n monitoring
 ```
 
-> 💡 **¿Por qué `serviceMonitorSelectorNilUsesHelmValues=false`?**  
-> Por defecto, Prometheus solo descubre `ServiceMonitor`s que tengan la etiqueta `release: monitoring`. Con este flag en `false`, descubre automáticamente el `kubecafe-caja-monitor` creado por tu chart `kubecafe`.
+> 💡 **¿Por qué esos flags?**  
+> - `serviceMonitorSelectorNilUsesHelmValues=false` permite descubrir automáticamente `kubecafe-caja-monitor` aunque no tenga la etiqueta `release: monitoring`.  
+> - Desactivar `kubeControllerManager`, `kubeEtcd`, `kubeProxy` y `kubeScheduler` evita falsos `DOWN` (`connection refused`) en **Status → Targets**, ya que en Kind / iximiuz Labs el Control Plane enlaza sus métricas solo en `127.0.0.1`.
 
 ---
 
