@@ -358,7 +358,7 @@
         <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>320 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
@@ -863,11 +863,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 320 XP">
+      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 330 XP">
         <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <sub><b>Juan José</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>320 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
