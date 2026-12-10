@@ -1,0 +1,16 @@
+# 💥 Reto 03: runAsNonRoot bloquea imagen que arranca como root
+# Objetivo: La política exige 'runAsNonRoot: true', pero nginx:alpine arranca como root (UID 0).
+# Pista: Cambia la imagen a 'nginxinc/nginx-unprivileged:alpine' (puerto 8080) o agrega 'runAsUser: 10001' con una imagen compatible como busybox/python.
+# Solución: Cambiar por una imagen que no exiga root como lo es alpine y otra solución es usar el runAsUser: 10001 para obligar a correr con un user no root
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-03-nonroot
+spec:
+  securityContext:
+    runAsNonRoot: true
+  containers:
+    - name: web
+      image: nginxinc/nginx-unprivileged:alpine
+      ports:
+        - containerPort: 80
