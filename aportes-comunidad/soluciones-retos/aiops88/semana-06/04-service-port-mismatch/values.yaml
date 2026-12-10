@@ -1,0 +1,8 @@
+replicaCount: 1
+image:
+  repository: nginx
+  tag: alpine
+service:
+  port: 80
+  #Cambio Airy: nginx escucha en 80 (containerPort); 8080 no tiene ningún proceso.
+  targetPort: 80

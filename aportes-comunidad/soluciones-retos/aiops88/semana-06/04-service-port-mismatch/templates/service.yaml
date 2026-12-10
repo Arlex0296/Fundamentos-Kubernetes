@@ -1,0 +1,13 @@
+# 💥 Reto 04: Service con selector y targetPort desalineados
+# Pista: El Deployment tiene label 'app: reto-04-web' y Nginx escucha en el puerto 80 (revisa values.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-reto-04-svc
+spec:
+  selector:
+    #Cambio Airy: el selector debe coincidir con la label de los Pods del Deployment (app: reto-04-web).
+    app: reto-04-web
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
