@@ -12,4 +12,4 @@ spec:
     - name: web
       image: nginxinc/nginx-unprivileged:alpine   # ✅ imagen sin root
       ports:
-         - containerPort: 8080                     # ✅ puerto 8080
+        - containerPort: 8080                     # ✅ puerto 8080
