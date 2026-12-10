@@ -2,11 +2,17 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-USER_GH="${1:-}"
-TARGET_DIR="${2:-$REPO_ROOT/aportes-comunidad/soluciones-retos/$USER_GH/proyecto-final}"
+MODO="entrega"
+ARGS=()
+for a in "$@"; do
+  if [[ "$a" == "--borrador" ]]; then MODO="borrador"; else ARGS+=("$a"); fi
+done
+USER_GH="${ARGS[0]:-}"
+TARGET_DIR="${ARGS[1]:-$REPO_ROOT/aportes-comunidad/soluciones-retos/$USER_GH/proyecto-final}"
 
 if [[ -z "$USER_GH" ]]; then
-  echo "Uso: $0 <TU-USUARIO-GITHUB> [directorio-a-validar-opcional]"
+  echo "Uso: $0 [--borrador] <TU-USUARIO-GITHUB> [directorio-a-validar-opcional]"
+  echo "  --borrador  mientras trabajas: lo pendiente se muestra como aviso y no falla (sin la bandera, modo entrega: lo pendiente es error)"
   exit 1
 fi
 
@@ -15,7 +21,7 @@ if [[ ! "$USER_GH" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$ ]]; then
   exit 1
 fi
 
-echo "🔍 Validando Proyecto Final de @$USER_GH en: $TARGET_DIR"
+echo "🔍 Validando Proyecto Final de @$USER_GH en: $TARGET_DIR (modo $MODO)"
 
 for f in mi-sucursal.yaml argocd-application.yaml README.md bitacora.md; do
   if [[ ! -f "$TARGET_DIR/$f" ]]; then
@@ -25,8 +31,8 @@ for f in mi-sucursal.yaml argocd-application.yaml README.md bitacora.md; do
   echo "✅ Encontrado: $f"
 done
 
-python3 - "$TARGET_DIR" "$USER_GH" <<'PYEOF'
-import json, pathlib, sys
+python3 - "$TARGET_DIR" "$USER_GH" "$MODO" <<'PYEOF'
+import json, pathlib, re, sys
 
 try:
     import yaml
@@ -36,6 +42,7 @@ except ImportError:
 
 target_dir = pathlib.Path(sys.argv[1])
 user_gh = sys.argv[2]
+modo = sys.argv[3]
 
 class UniqueKeyLoader(yaml.SafeLoader):
     def construct_mapping(self, node, deep=False):
@@ -59,8 +66,12 @@ assert isinstance(s_data, dict) and s_data.get("participant", {}).get("ownerGith
 
 a_data = load_strict_yaml(target_dir / "argocd-application.yaml")
 sources = a_data.get("spec", {}).get("sources", [])
-assert any(user_gh.lower() in str(src.get("repoURL", "")).lower() for src in sources), (
-    f"argocd-application.yaml debe apuntar al Fork de {user_gh}"
+def repo_owner(url):
+    m = re.match(r"^(?:https?://(?:www\.)?github\.com/|git@github\.com:|ssh://git@github\.com/)([^/]+)/", str(url).strip(), re.I)
+    return m.group(1).lower() if m else None
+
+assert any(repo_owner(src.get("repoURL", "")) == user_gh.lower() for src in sources if isinstance(src, dict)), (
+    f"argocd-application.yaml debe apuntar al Fork de {user_gh} (repoURL: https://github.com/{user_gh}/...)"
 )
 print("✅ YAML válido (sin claves duplicadas) y Argo CD apunta al Fork del participante")
 
@@ -85,24 +96,59 @@ if bonus_path.exists():
     assert isinstance(bonus, dict), "comunidad-bonus.json debe ser un objeto JSON"
     print("✅ comunidad-bonus.json válido")
 
+pendientes = []
+
 readme_txt = (target_dir / "README.md").read_text(encoding="utf-8")
-if "*Tu respuesta:* ..." in readme_txt:
-    print("⚠️  Aviso: aún quedan respuestas sin completar ('...') en README.md")
+lineas = readme_txt.splitlines()
+respuestas = []
+for i, linea in enumerate(lineas):
+    m = re.search(r"\*Tu respuesta:\*(.*)", linea)
+    if not m:
+        continue
+    resto = m.group(1).strip()
+    if not resto:
+        # la respuesta puede empezar en la línea siguiente
+        siguiente = next((x.strip() for x in lineas[i + 1:] if x.strip()), "")
+        if not re.match(r"^(#|\d+\.\s|[-*]\s+\*Tu respuesta:\*)", siguiente):
+            resto = siguiente
+    respuestas.append(resto)
+vacias = [r for r in respuestas if r in {"", "..."}]
+if len(respuestas) < 4 or vacias:
+    pendientes.append(f"README.md: {4 - min(len(respuestas), 4) + len(vacias)} de las 4 respuestas de arquitectura sin completar ('...')")
 
 bitacora_txt = (target_dir / "bitacora.md").read_text(encoding="utf-8")
-if "`...`" in bitacora_txt:
-    print("⚠️  Aviso: aún quedan campos sin completar ('`...`') en bitacora.md")
+if not bitacora_txt.strip():
+    pendientes.append("bitacora.md está vacía")
+else:
+    # un campo pendiente es una línea de lista que termina en el marcador `...` de la plantilla
+    campos = len(re.findall(r"^\s*(?:[-*]|\d+\.)\s.*`\.\.\.`\s*$", bitacora_txt, re.M))
+    if campos:
+        pendientes.append(f"bitacora.md: {campos} campo(s) sin completar ('`...`')")
 
 evidencias_dir = target_dir / "evidencias"
-imgs = [p for p in evidencias_dir.glob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}] if evidencias_dir.exists() else []
+exts = {".png", ".jpg", ".jpeg", ".webp"}
+imgs = [p for p in evidencias_dir.glob("*") if p.suffix.lower() in exts] if evidencias_dir.exists() else []
 if imgs:
     print(f"✅ Evidencias encontradas ({len(imgs)}): {', '.join(p.name for p in imgs)}")
-else:
-    print("⚠️  Aviso: aún no hay capturas (.png/.jpg) en evidencias/")
+stems = {p.stem for p in imgs}
+faltan = [n for n in ("sello-capitan-k8s", "argocd-synced") if n not in stems]
+if faltan:
+    pendientes.append(f"evidencias/: faltan las capturas obligatorias {', '.join(faltan)} (.png/.jpg)")
+
+if pendientes:
+    for p in pendientes:
+        print(f"{'⚠️  Aviso' if modo == 'borrador' else '❌ Falta'}: {p}")
+    if modo != "borrador":
+        print("Completa lo anterior antes de entregar (o usa --borrador mientras trabajas).")
+        sys.exit(1)
 PYEOF
 
 helm lint "$REPO_ROOT/proyecto-final/chart/kubecafe-express"
 helm template kubecafe "$REPO_ROOT/proyecto-final/chart/kubecafe-express" -f "$TARGET_DIR/mi-sucursal.yaml" >/dev/null
 echo "✅ Helm Chart válido con mi-sucursal.yaml"
 
-echo "🏆 ¡Validación completada! Listo para abrir tu PR en aportes-comunidad/."
+if [[ "$MODO" == "borrador" ]]; then
+  echo "✅ Borrador válido. Antes de entregar corre sin --borrador."
+else
+  echo "🏆 ¡Validación completada! Listo para abrir tu PR en aportes-comunidad/."
+fi
