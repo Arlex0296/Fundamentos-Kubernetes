@@ -34,6 +34,7 @@ pdb:
   minAvailable: 1
 
 # Bonus Producción (+100 XP) — Observabilidad con Prometheus + Grafana:
+# ⚠️ Descomenta SOLO después de instalar kube-prometheus-stack (requiere el CRD ServiceMonitor)
 # monitoring:
 #   serviceMonitor:
 #     enabled: true
