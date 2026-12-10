@@ -322,7 +322,7 @@
         <img src="https://github.com/criguex.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
         <b>Cristian Guerra</b>
       </a><br/>
-      <sub>⚓ Capitán K8s • 💎 <b>650 XP</b></sub><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>800 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/criguex/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
@@ -831,11 +831,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 <table>
   <tr>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 650 XP">
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 800 XP">
         <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
         <sub><b>🥇 Cristian Guerra</b></sub>
       </a><br/>
-      <sub>⚓ Capitán K8s • 💎 <b>650 XP</b></sub><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>800 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
