@@ -59,6 +59,14 @@
 - **Caza de bugs en el validador (`verificar-proyecto-final.sh`):** encontré 4 falsos positivos reales corriendo mutantes contra el script real (no solo lectura de código); detalle completo en el repo público de QA `kubecafe-qa` (`qa/validador/proyecto-final/mutantes.sh` y `docs/validador/informe-proyecto-final.md`). En resumen: el validador solo revisa que `bitacora.md` exista (no su contenido), solo *avisa* (no falla) si faltan las capturas o las 4 respuestas de arquitectura siguen en `...`, y el chequeo de que `argocd-application.yaml` apunte a tu Fork usa coincidencia de subcadena en vez de comparar el dueño exacto del repo (un `repoURL` de un tercero cuyo nombre contenga tu usuario como subcadena también pasaría).
 - **Validador (`./proyecto-final/scripts/verificar-proyecto-final.sh criguex`):** en verde, sin errores.
 
+### Bonus Producción y Contribución (ruta a 1.000 XP)
+- **HPA, ServiceMonitor y Gateway activados en `mi-sucursal.yaml`** (`hpa.enabled`, `monitoring.serviceMonitor.enabled`, `gateway.enabled`), desplegados por GitOps desde esta misma rama.
+- **HPA en vivo (`evidencias/hpa-escalando.txt`):** con carga real, la CPU del barista pasó de 8 % a 608 % frente a un objetivo de 50 %, y `kubecafe-barista-hpa` subió de 1 a 4 réplicas (el máximo) en unos 30 s. Para que Argo CD no pelee con el HPA, la `Application` ignora `/spec/replicas` del barista.
+- **ServiceMonitor (`evidencias/prometheus-target-up.txt`):** `kubecafe-caja-monitor` en `UP` en las 2 réplicas de la Caja, con `kubecafe_db_up = 1`.
+- **Gateway (`evidencias/gateway-curl.txt`):** `gateway-lab` (Cilium, `PROGRAMMED=True`) responde `HTTP/1.1 200 OK` por envoy. Lo creé a mano en el clúster junto con el pool de IPs de Cilium; todavía no está en git.
+- **Grafana (`evidencias/bonus-grafana-dashboard.png`):** dashboard propio con 5 paneles (base, baristas activos, pedidos por estado, réplicas del HPA y CPU del barista), desplegado por GitOps como `ConfigMap` en `observabilidad/`. Como cada réplica de la Caja reporta el total de la base, los paneles usan el máximo entre réplicas y no la suma. El hueco de 14:30 a 17:50 del 9-dic en las gráficas es real: WSL apagó el clúster.
+- **Contribución:** el arreglo de los 4 falsos positivos del validador se fusionó en el curso (issue #223, PR #224).
+
 ---
 
 ## 🧠 Reflexión Técnica Final
