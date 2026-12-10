@@ -392,21 +392,21 @@
     </td>
     <td align="center" width="165">
       <b>🎖️ #9</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md" title="Portafolio de Airy Nieves (@aiops88)">
+        <img src="https://github.com/aiops88.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
+        <b>Airy Nieves</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🎖️ #10</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Portafolio de Johan Andrés López Zuluaga (@parte193)">
         <img src="https://github.com/parte193.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
         <b>Johan Andrés</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/parte193/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
-    </td>
-    <td align="center" width="165">
-      <b>🎖️ #10</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md" title="Portafolio de Airy Nieves (@aiops88)">
-        <img src="https://github.com/aiops88.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
-        <b>Airy Nieves</b>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
 </table>
@@ -897,20 +897,20 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md" title="Airy Nieves (@aiops88) — 280 XP">
+        <img src="https://github.com/aiops88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
+        <sub><b>Airy Nieves</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 230 XP">
         <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
         <sub><b>Johan Andrés</b></sub>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/parte193/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md" title="Airy Nieves (@aiops88) — 230 XP">
-        <img src="https://github.com/aiops88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
-        <sub><b>Airy Nieves</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md" title="Carlos Andres Montoya Alzate (@calichem26) — 220 XP">

@@ -125,6 +125,16 @@
     "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
   },
   {
+    "github": "aiops88",
+    "nombre": "Airy Nieves",
+    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
+    "linkedin": "https://www.linkedin.com/in/airy-nc/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 280,
+    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
+  },
+  {
     "github": "parte193",
     "nombre": "Johan Andrés López Zuluaga",
     "rol": "Desarrollador Full-Stack",
@@ -133,16 +143,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 230,
     "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
-  },
-  {
-    "github": "aiops88",
-    "nombre": "Airy Nieves",
-    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
-    "linkedin": "https://www.linkedin.com/in/airy-nc/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 230,
-    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
   },
   {
     "github": "calichem26",
