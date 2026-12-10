@@ -135,6 +135,16 @@
     "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
   },
   {
+    "github": "aiops88",
+    "nombre": "Airy Nieves",
+    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
+    "linkedin": "https://www.linkedin.com/in/airy-nc/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 230,
+    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
+  },
+  {
     "github": "calichem26",
     "nombre": "Carlos Andres Montoya Alzate",
     "rol": "Devops",
@@ -153,16 +163,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 180,
     "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
-  },
-  {
-    "github": "aiops88",
-    "nombre": "Airy Nieves",
-    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
-    "linkedin": "https://www.linkedin.com/in/airy-nc/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 170,
-    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
   },
   {
     "github": "devdavco",
