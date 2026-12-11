@@ -1,0 +1,27 @@
+# Reto 02: el tag nginx:version-fantasma-prod-999 no existe y mantenía las réplicas en 0/3.
+# Se sustituyó por nginx:alpine, una imagen válida y funcional.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-02-imagen
+  labels:
+    reto: "2"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tienda-online
+  template:
+    metadata:
+      labels:
+        app: tienda-online
+    spec:
+      containers:
+        - name: app
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "30m"
+              memory: "32Mi"
