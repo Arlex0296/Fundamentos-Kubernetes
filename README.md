@@ -939,6 +939,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 130 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>130 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/devdavco/README.md" title="David Corrales (@devdavco) — 120 XP">
         <img src="https://github.com/devdavco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="devdavco"/><br/>
         <sub><b>David Corrales</b></sub>
@@ -953,14 +961,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>100 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 90 XP">
-        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <sub><b>Brayan Urbina</b></sub>
-      </a><br/>
-      <sub>⛵ Marinero • 💎 <b>90 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md" title="Juan Jose Jaramillo (@jujo23z) — 60 XP">
