@@ -931,11 +931,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
   </tr>
   <tr>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md" title="Didier Alexander Rendón Chaverra (@DrSiker) — 130 XP">
+      <a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md" title="Didier Alexander Rendón Chaverra (@DrSiker) — 140 XP">
         <img src="https://github.com/DrSiker.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="DrSiker"/><br/>
         <sub><b>Didier Alexander</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>130 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>140 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
