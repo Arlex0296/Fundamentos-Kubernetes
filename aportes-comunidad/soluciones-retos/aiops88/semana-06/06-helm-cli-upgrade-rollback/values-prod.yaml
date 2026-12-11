@@ -1,0 +1,6 @@
+# 💥 Reto 06: Cambia esta etiqueta rota por 'alpine' después de practicar el rollback
+replicaCount: 2
+image:
+  repository: nginx
+  #Cambio Airy: el tag no existe; después de practicar el rollback a la revisión 1, values-prod usa una imagen válida.
+  tag: alpine
