@@ -955,6 +955,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 70 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>70 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md" title="Juan Jose Jaramillo (@jujo23z) — 60 XP">
         <img src="https://github.com/jujo23z.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jujo23z"/><br/>
         <sub><b>Juan Jose</b></sub>
@@ -970,6 +978,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Camilogigom/README.md">🎓 Portafolio</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md" title="Erica Andrea Ruiz Tabarez (@Erica1912) — 60 XP">
         <img src="https://github.com/Erica1912.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Erica1912"/><br/>
@@ -978,8 +988,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md">🎓 Portafolio</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/cartapas/README.md" title="Carlos Tapasco (@cartapas) — 60 XP">
         <img src="https://github.com/cartapas.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="cartapas"/><br/>
@@ -1020,6 +1028,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⛵ Marinero • 💎 <b>40 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md">🎓 Portafolio</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md" title="Gloria Gaviria (@glgaviria64) — 30 XP">
         <img src="https://github.com/glgaviria64.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="glgaviria64"/><br/>
@@ -1027,16 +1037,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>⛵ Marinero • 💎 <b>30 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md">🎓 Portafolio</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 20 XP">
-        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <sub><b>Brayan Urbina</b></sub>
-      </a><br/>
-      <sub>⛵ Marinero • 💎 <b>20 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="https://www.linkedin.com/in/cristian-camilo-sanchez-bermudez" title="Cristian Sanchez (@ccsanchezb04) — 10 XP">

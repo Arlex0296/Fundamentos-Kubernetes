@@ -195,6 +195,16 @@
     "motivacion": "Aprender todo estos temas de performance y escalabilidad"
   },
   {
+    "github": "burbinagomez",
+    "nombre": "Brayan Urbina",
+    "rol": "Desarrollador fullstack",
+    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 70,
+    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
+  },
+  {
     "github": "jujo23z",
     "nombre": "Juan Jose Jaramillo",
     "rol": "Ingeniero de Sistemas",
@@ -283,16 +293,6 @@
     "rango": "⛵ Marinero",
     "puntos": 30,
     "motivacion": "Aprender de la comunidad de Cloud Native Medellín. 🏔️☕"
-  },
-  {
-    "github": "burbinagomez",
-    "nombre": "Brayan Urbina",
-    "rol": "Desarrollador fullstack",
-    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 20,
-    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
   },
   {
     "github": "ccsanchezb04",
