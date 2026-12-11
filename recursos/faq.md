@@ -51,3 +51,20 @@ En YAML la **indentación (espacios)** define la jerarquía y el API Server vali
 
 ### 6. ¿Cómo actualizo mi Fork cada semana sin perder mis soluciones?
 Sigue nuestra guía visual paso a paso: [**🔄 Cómo Sincronizar tu Fork sin Conflictos**](./como-sincronizar-tu-fork.md).
+
+---
+
+## ⚓ Semana 06 y Proyecto Final (`Helm`, `Harbor`, `Observabilidad` y Validadores)
+
+### 7. Al instalar el Proyecto Final con Helm me sale `no matches for kind "ServiceMonitor" in version "monitoring.coreos.com/v1"`, ¿por qué?
+Porque el Chart intenta crear un `ServiceMonitor` para Prometheus, pero ese **CRD** solo existe si instalaste antes `kube-prometheus-stack` (en el namespace `monitoring`).
+- **Si vas a usar observabilidad:** instala primero Prometheus y Grafana siguiendo [`proyecto-final/observability/install-monitoring.md`](../proyecto-final/observability/install-monitoring.md) y luego ejecuta `helm upgrade --install`.
+- **Si aún no instalas el stack de monitoreo:** desactiva temporalmente el `ServiceMonitor` con `--set monitoring.serviceMonitor.enabled=false`.
+
+### 8. Mis Pods fallan con `ErrImagePull: lookup harbor.local on 8.8.8.8:53`, ¿qué ocurrió?
+`harbor.local` funciona para acceder desde tu navegador o máquina pivote, pero **CoreDNS dentro del clúster** no resuelve `harbor.local`.
+- Dentro del clúster y en `values.yaml` / `mi-sucursal.yaml`, asegúrate de seguir la configuración de registro interno y confianza en `containerd` documentada en [`proyecto-final/registry/install-harbor.md`](../proyecto-final/registry/install-harbor.md).
+
+### 9. En Windows o macOS, `verificar-reto.sh` o `verificar-proyecto-final.sh` me reporta errores falsos de YAML o pide `PyYAML` (`pip3 install pyyaml`)
+Los validadores del repositorio ya detectan automáticamente si `python3`/`python` tiene `PyYAML` real (ignorando el alias de Microsoft Store en Windows) y usan `yamllint` o `ruby` como respaldo cuando falta `PyYAML`.
+- Si aún ves el error antiguo, sincroniza tu Fork con `upstream/main` siguiendo [`como-sincronizar-tu-fork.md`](./como-sincronizar-tu-fork.md).

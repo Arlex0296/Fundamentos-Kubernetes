@@ -185,6 +185,46 @@ try {
   fs.rmSync(testBase, { recursive: true, force: true });
 }
 
+// Regresión: preparar-mi-sucursal.sh y verificar-proyecto-final.sh sin PyYAML (fallback Ruby + rechazo de claves duplicadas)
+const os = require('os');
+const { execFileSync, spawnSync } = require('child_process');
+const hasRuby = spawnSync('ruby', ['-ryaml', '-rjson', '-e', 'puts 1'], { stdio: 'ignore' }).status === 0;
+const hasHelm = spawnSync('helm', ['version', '--short'], { stdio: 'ignore' }).status === 0;
+if (hasRuby && hasHelm) {
+  const tmpPf = fs.mkdtempSync(path.join(os.tmpdir(), 'k8s-pf-test-'));
+  try {
+    const pfOut = path.join(tmpPf, 'pf');
+    const fakePy = path.join(tmpPf, 'fake-py');
+    fs.mkdirSync(fakePy, { recursive: true });
+    fs.writeFileSync(path.join(fakePy, 'yaml.py'), 'raise ImportError("simulated missing PyYAML")\n', 'utf8');
+
+    execFileSync(path.join(ROOT, 'proyecto-final', 'scripts', 'preparar-mi-sucursal.sh'), ['criguex', pfOut], {
+      stdio: 'pipe'
+    });
+    fs.writeFileSync(path.join(pfOut, 'README.md'), '# Demo\n', 'utf8');
+    fs.writeFileSync(path.join(pfOut, 'bitacora.md'), '# Bitácora\n', 'utf8');
+
+    const envNoPyYaml = { ...process.env, PYTHONPATH: fakePy };
+    const okRes = spawnSync(
+      path.join(ROOT, 'proyecto-final', 'scripts', 'verificar-proyecto-final.sh'),
+      ['--borrador', 'criguex', pfOut],
+      { env: envNoPyYaml, encoding: 'utf8' }
+    );
+    assert.strictEqual(okRes.status, 0, `Fallback Ruby falló: ${okRes.stdout}\n${okRes.stderr}`);
+
+    fs.appendFileSync(path.join(pfOut, 'mi-sucursal.yaml'), 'participant:\n  ownerGithub: dup\n', 'utf8');
+    const dupRes = spawnSync(
+      path.join(ROOT, 'proyecto-final', 'scripts', 'verificar-proyecto-final.sh'),
+      ['--borrador', 'criguex', pfOut],
+      { env: envNoPyYaml, encoding: 'utf8' }
+    );
+    assert.notStrictEqual(dupRes.status, 0, 'Debe rechazar clave YAML duplicada incluso en fallback Ruby');
+    assert((dupRes.stdout + dupRes.stderr).includes('Clave YAML duplicada'), 'Debe reportar Clave YAML duplicada');
+  } finally {
+    fs.rmSync(tmpPf, { recursive: true, force: true });
+  }
+}
+
 console.log(
   `✅ Smoke test OK: ${Object.keys(CHALLENGE_VALIDATORS).length} semanas validadas, Proyecto Final/Almirante (1,000 XP) OK, archivos rotos rechazados correctamente.`
 );

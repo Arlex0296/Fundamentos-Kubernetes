@@ -124,3 +124,17 @@ kubectl get endpointslices              # Versión moderna de Endpoints
 kubectl get gateway,httproute           # Ver estado de Gateway API (Cilium)
 kubectl describe httproute <nombre>     # Ver condiciones Accepted y ResolvedRefs
 ```
+
+---
+
+## ⚓ 9. Helm (`Charts`, `Values`, `Releases` y `Tests`)
+```bash
+helm repo add <nombre> <url> && helm repo update        # Agregar y actualizar repositorio de Charts
+helm lint ./mi-chart                                    # Validar sintaxis del Chart antes de desplegar
+helm template <release> ./mi-chart -f values.yaml       # Renderizar los manifiestos YAML localmente
+helm upgrade --install <release> ./mi-chart -n <ns> --create-namespace -f values.yaml  # Instalar o actualizar
+helm list -n <ns>                                       # Listar releases desplegados
+helm history <release> -n <ns>                          # Ver historial de revisiones de un release
+helm rollback <release> <revision> -n <ns>              # Revertir a una revisión anterior
+helm test <release> -n <ns>                             # Ejecutar los Pods de prueba (Helm Hook test)
+```
