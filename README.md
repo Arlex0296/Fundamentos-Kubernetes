@@ -756,12 +756,12 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 ---
 
 <!-- INICIO_MOSAICO_TRIPULACION -->
-## 👥 Tripulación a Bordo y Ranking (58 Tripulantes)
+## 👥 Tripulación a Bordo y Ranking (59 Tripulantes)
 
 <div align="center">
 
 <p align="center">
-  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-tripulantes.svg" height="28" alt="Tripulantes a Bordo: 58" /></a>
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-tripulantes.svg" height="28" alt="Tripulantes a Bordo: 59" /></a>
   <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-registro.svg" height="28" alt="Registrarme en 30 seg" /></a>
   <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml"><img src="./recursos/insignias/botones/btn-bitacora.svg" height="28" alt="Registrar Bitácora Semanal" /></a>
 </p>
@@ -825,7 +825,7 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
 </details>
 
 <details>
-<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🏆 Ver Mosaico Completo de la Tripulación (58 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🏆 Ver Mosaico Completo de la Tripulación (59 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
 <br>
 
 <table>
@@ -1275,6 +1275,13 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <a href="https://www.linkedin.com/in/rodrigohurtadolopez/" title="Rodrigo Hurtado (@r00td3fault) — 10 XP">
         <img src="https://github.com/r00td3fault.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="r00td3fault"/><br/>
         <sub><b>Rodrigo Hurtado</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/burbina-developer/" title="Brayan Urbina (@burbinagomez) — 10 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
       </a><br/>
       <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
     </td>
