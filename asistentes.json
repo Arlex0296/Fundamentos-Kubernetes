@@ -175,6 +175,16 @@
     "motivacion": "El conocimiento es la clave para mi avance tanto profesional como laboral."
   },
   {
+    "github": "DrSiker",
+    "nombre": "Didier Alexander Rendón Chaverra",
+    "rol": "DevSecOps/Cloud Engineer",
+    "linkedin": "https://www.linkedin.com/in/didierendon",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 110,
+    "motivacion": "Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro"
+  },
+  {
     "github": "StivenMunera",
     "nombre": "Stiven Munera",
     "rol": "FullStack Developer Jr",
@@ -183,16 +193,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 100,
     "motivacion": "Aprender todo estos temas de performance y escalabilidad"
-  },
-  {
-    "github": "DrSiker",
-    "nombre": "Didier Alexander Rendón Chaverra",
-    "rol": "DevSecOps/Cloud Engineer",
-    "linkedin": "https://www.linkedin.com/in/didierendon",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 100,
-    "motivacion": "Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro"
   },
   {
     "github": "jujo23z",
