@@ -105,6 +105,16 @@
     "motivacion": "Aprovechar al maximo esta oportunidad de aprender"
   },
   {
+    "github": "karolrojas68",
+    "nombre": "Karol Rojas",
+    "rol": "Tripulante de la Comunidad",
+    "linkedin": "",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 330,
+    "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
+  },
+  {
     "github": "santiagoalex",
     "nombre": "Santiago Sanchez",
     "rol": "Full Stack developer",
@@ -123,16 +133,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 310,
     "motivacion": "Aporte en PR #109: Solución retos semana 00 - Arlex0296"
-  },
-  {
-    "github": "karolrojas68",
-    "nombre": "Karol Rojas",
-    "rol": "Tripulante de la Comunidad",
-    "linkedin": "",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 290,
-    "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
   },
   {
     "github": "parte193",
