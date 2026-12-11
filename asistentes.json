@@ -65,6 +65,16 @@
     "motivacion": "Un modelo que nunca sale del notebook es un experimento que todavía no llegó a ningún lado. Voy camino a Data Scientist y vine a aprender a llevar un proyecto de Python desde el código hasta un contenedor y un clúster."
   },
   {
+    "github": "aiops88",
+    "nombre": "Airy Nieves",
+    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
+    "linkedin": "https://www.linkedin.com/in/airy-nc/",
+    "redes": [],
+    "rango": "⚓ Capitán K8s",
+    "puntos": 400,
+    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
+  },
+  {
     "github": "juanjosegonzalezrosales",
     "nombre": "Juan José González Rosales",
     "rol": "Desarrollador Jr",
@@ -93,16 +103,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 330,
     "motivacion": "Aprovechar al maximo esta oportunidad de aprender"
-  },
-  {
-    "github": "aiops88",
-    "nombre": "Airy Nieves",
-    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
-    "linkedin": "https://www.linkedin.com/in/airy-nc/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 330,
-    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
   },
   {
     "github": "santiagoalex",
