@@ -1,0 +1,12 @@
+# Reto 04: el API Server rechazaba el YAML por apiVersion v2, el campo "imaeg" y el puerto como "port".
+# Se corrigieron a apiVersion v1, image y containerPort.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-04-sintaxis
+spec:
+  containers:
+    - name: mi-nginx
+      image: nginx:alpine
+      ports:
+        - containerPort: 80
