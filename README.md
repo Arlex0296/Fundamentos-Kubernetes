@@ -405,7 +405,7 @@
         <img src="https://github.com/burbinagomez.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
         <b>Brayan Urbina</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>290 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
@@ -905,11 +905,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 280 XP">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 290 XP">
         <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
         <sub><b>Brayan Urbina</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>280 XP</b></sub><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>290 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
