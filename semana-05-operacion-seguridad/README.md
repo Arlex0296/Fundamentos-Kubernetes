@@ -3,6 +3,7 @@
 > *"En KubeCafé no basta con servir café: necesitamos termómetros en cada máquina (`Probes`), topes de agua y electricidad para que una mesa no apague toda la sucursal (`Limits` y `ResourceQuotas`), baristas trabajando con guantes sin permisos de administrador (`SecurityContext` y `RBAC`), y puertas internas para que solo el personal autorizado entre a la bodega (`NetworkPolicies`)."*
 >
 > 🧪 **Laboratorio Online (sin instalación):** [**Playground del Workshop en iximiuz**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)  
+> 📊 **Presentación de la Semana 05 (PDF):** [**Descargar `5.KubeCafe-Operacion-Salud-y-Seguridad.pdf`**](../recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)  
 > 🇨🇴 **Comunidad Oficial CNCF:** [**Únete a Cloud Native Medellín en CNCF Community Groups**](https://ocgroups.dev/cncf/group/2majk4r)  
 > 📚 **Documentación Oficial:** [**Probes**](https://kubernetes.io/es/docs/concepts/workloads/pods/pod-lifecycle/#container-probes) • [**Resource Management**](https://kubernetes.io/es/docs/concepts/configuration/manage-resources-containers/) • [**ResourceQuotas**](https://kubernetes.io/es/docs/concepts/policy/resource-quotas/) • [**LimitRanges**](https://kubernetes.io/es/docs/concepts/policy/limit-range/) • [**Security Context**](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) • [**RBAC**](https://kubernetes.io/es/docs/reference/access-authn-authz/rbac/) • [**NetworkPolicies**](https://kubernetes.io/es/docs/concepts/services-networking/network-policies/)
 

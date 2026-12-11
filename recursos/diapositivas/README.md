@@ -14,6 +14,7 @@ En este directorio se almacenan las presentaciones visuales del workshop **Funda
 | **Semana 03** | [**📥 `3.KubeCafe-Services-y-Gateway-API.pdf`**](./3.KubeCafe-Services-y-Gateway-API.pdf) | **☕ KubeCafé: Services y Gateway API** — Conectividad en Kubernetes (`ClusterIP`, `NodePort`, `EndpointSlices`, `CoreDNS`, `Canary`, `Cilium Gateway API` y `AI Gateway`). |
 | **Semana 04** | [**📥 `4.KubeCafe-Configuracion-y-Almacenamiento.pdf`**](./4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | **☕ KubeCafé: Configuración y Almacenamiento** — Desacoplamiento y persistencia (`ConfigMaps`, `Secrets`, `emptyDir`, `hostPath`, `PV`, `PVC` y `StorageClass`). |
 | **Semana 05** | [**📥 `5.KubeCafe-Operacion-Salud-y-Seguridad.pdf`**](./5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) | **☕ KubeCafé: Operación, Salud y Seguridad** — Sondas (`Startup`/`Readiness`/`Liveness`), `OOMKilled`, `ResourceQuota`, `LimitRange`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. |
+| **Semana 06** | [**📥 `6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf`**](./6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf) | **☕ KubeCafé: Helm, Charts y Despliegues Parametrizados** — Empaquetado de aplicaciones (`Chart.yaml`, `values.yaml`, `templates/`, `helpers`), `helm lint`/`template`, ciclo de vida (`install`, `upgrade`, `rollback`) y pruebas automatizadas con `helm test`. |
 
 ---
 

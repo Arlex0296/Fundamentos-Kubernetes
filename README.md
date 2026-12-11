@@ -129,7 +129,7 @@
 > ### ☕ Hilo Conductor del Workshop — KubeCafé y Tu Primera Misión
 > - **⛵ ¿Primera vez aquí?** Regístrate en 30 seg en el [**Muro de Asistentes (`ASISTENTES.md`)**](./ASISTENTES.md) con el [**Formulario Visual de Registro**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
 > - **🎮 Aprende con la Analogía del Café:** todo el workshop conecta con una cafetería de especialidad (**KubeCafé**). Explora el [**Simulador Interactivo en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))* y lee [**Del Tinto a Kubernetes (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md).
-> - **📊 Diapositivas en PDF:** [Sem 00 · Docker](./recursos/diapositivas/0.Fundamentos-Docker.pdf) • [Sem 01 · Arquitectura & Pods](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) • [Sem 02 · Deployments](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) • [Sem 03 · Services & Gateway](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) • [Sem 04 · Config & Storage](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) • [Sem 05 · Salud & Seguridad](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
+> - **📊 Diapositivas en PDF:** [Sem 00 · Docker](./recursos/diapositivas/0.Fundamentos-Docker.pdf) • [Sem 01 · Arquitectura & Pods](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) • [Sem 02 · Deployments](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) • [Sem 03 · Services & Gateway](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) • [Sem 04 · Config & Storage](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) • [Sem 05 · Salud & Seguridad](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) • [Sem 06 · Helm](./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf)
 
 <br>
 
@@ -249,7 +249,7 @@
       </td>
       <td>
         <b>Helm Charts</b>, <code>values.yaml</code>, Go templates, <code>lint</code>/<code>template</code>, <code>upgrade</code>/<code>rollback</code> y <code>helm test</code>.<br/>
-        <sub><a href="./semana-06-helm/README.md">📖 Guía</a> • <a href="./semana-06-helm/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-06-helm/2.reto-roto">💥 Retos</a></sub>
+        <sub><a href="./semana-06-helm/README.md">📖 Guía</a> • <a href="./semana-06-helm/1.ejemplos">🧪 Ejemplos</a> • <a href="./semana-06-helm/2.reto-roto">💥 Retos</a> • <a href="./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf">📊 PDF</a></sub>
       </td>
     </tr>
     <tr>
@@ -618,7 +618,7 @@ flowchart LR
   5. Pruebas automatizadas con `helm test` (`templates/tests/test-connection.yaml`).
 * 💥 **Los 6 Retos Rotos ([`semana-06-helm/2.reto-roto`](./semana-06-helm/2.reto-roto)):**
   `01-chart-metadata-roto` • `02-template-values-roto` • `03-template-indentacion-nindent` • `04-service-port-mismatch` • `05-helm-hook-test-roto` *(interactivo `helm test`)* • `06-helm-cli-upgrade-rollback` *(interactivo CLI)*
-* 🚀 [**Entrar a la Semana 06**](./semana-06-helm) | 🧪 [**Ir a los Ejemplos**](./semana-06-helm/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+60 XP)**](./semana-06-helm/2.reto-roto) | 🎮 [**Simulador: Flujo 6 (Helm Rollback)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+* 🚀 [**Entrar a la Semana 06**](./semana-06-helm) | 🧪 [**Ir a los Ejemplos**](./semana-06-helm/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+60 XP)**](./semana-06-helm/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf) | 🎮 [**Simulador: Flujo 6 (Helm Rollback)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
 </details>
 
 <details open>

@@ -12,7 +12,7 @@ En esta carpeta encontrarás todas las guías complementarias, herramientas visu
 | [**🎮 Simulador Interactivo KubeCafé (`simulador-interactivo-kubernetes.html`)**](./simulador-interactivo-kubernetes.html) | Simulador visual en el navegador ([abrir en GitHub Pages](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)) para ver paso a paso cómo viaja el tráfico (`Gateway API`, `Service`, `Pods`) y cómo opera el *Self-Healing*. |
 | [**🖼️ Generador de Tarjeta PNG (`tarjeta-portafolio.html`)**](./tarjeta-portafolio.html) | Generador de tarjeta visual (`1200×630`) con rango, XP e insignias lista para descargar y compartir en LinkedIn y redes. |
 | [**☕ De un Tinto a Kubernetes (`de-un-tinto-a-kubernetes.md`)**](./de-un-tinto-a-kubernetes.md) | Guía visual completa con diagramas Mermaid y la analogía de la cafetería KubeCafé conectando todas las semanas. |
-| [**📊 Diapositivas en PDF (`diapositivas/`)**](./diapositivas/README.md) | Presentaciones oficiales del workshop listas para descargar (`0.Fundamentos-Docker.pdf` hasta `5.KubeCafe-Operacion-Salud-y-Seguridad.pdf`). |
+| [**📊 Diapositivas en PDF (`diapositivas/`)**](./diapositivas/README.md) | Presentaciones oficiales del workshop listas para descargar (`0.Fundamentos-Docker.pdf` hasta `6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf`). |
 | [**🎓 Proyecto Final (`proyecto-final/`)**](../proyecto-final/README.md) | Proyecto integrador E2E **KubeCafé Express** (`Docker + Harbor + StatefulSet + NetworkPolicy + Helm + Argo CD + Prometheus & Grafana`). |
 
 ---

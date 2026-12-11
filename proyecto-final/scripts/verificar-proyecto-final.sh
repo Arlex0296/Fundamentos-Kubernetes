@@ -84,15 +84,29 @@ def load_strict_yaml(path: pathlib.Path):
             return yaml.load(f, Loader=UniqueKeyLoader)
     ruby_bin = shutil.which("ruby")
     if ruby_bin:
+        ruby_script = (
+            'require "yaml"; require "json"; '
+            't = File.read(ARGV[0], encoding: "UTF-8"); '
+            'check = lambda { |n| '
+            '  if n.is_a?(Psych::Nodes::Mapping); '
+            '    seen = {}; '
+            '    n.children.each_slice(2) { |k, v| '
+            '      if k.is_a?(Psych::Nodes::Scalar); '
+            '        abort("Clave YAML duplicada \x27#{k.value}\x27 en línea #{k.start_line + 1} (revisa no haber repetido \x27#{k.value}:\x27 dos veces)") if seen[k.value]; '
+            '        seen[k.value] = true; '
+            '      end; '
+            '      check.call(v); '
+            '    }; '
+            '  elsif n.respond_to?(:children) && n.children; '
+            '    n.children.each { |c| check.call(c) }; '
+            '  end '
+            '}; '
+            'check.call(Psych.parse_stream(t)); '
+            'begin; d = YAML.safe_load(t, aliases: true); rescue ArgumentError; d = YAML.safe_load(t); end; '
+            'puts JSON.dump(d)'
+        )
         res = subprocess.run(
-            [
-                ruby_bin,
-                "-ryaml",
-                "-rjson",
-                "-e",
-                't = File.read(ARGV[0], encoding: "UTF-8"); begin; d = YAML.safe_load(t, aliases: true); rescue ArgumentError; d = YAML.safe_load(t); end; puts JSON.dump(d)',
-                str(path),
-            ],
+            [ruby_bin, "-e", ruby_script, str(path)],
             capture_output=True,
             text=True,
             encoding="utf-8",
