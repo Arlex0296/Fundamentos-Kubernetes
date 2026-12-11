@@ -401,12 +401,12 @@
     </td>
     <td align="center" width="165">
       <b>🎖️ #10</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Portafolio de Johan Andrés López Zuluaga (@parte193)">
-        <img src="https://github.com/parte193.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
-        <b>Johan Andrés</b>
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Portafolio de Brayan Urbina (@burbinagomez)">
+        <img src="https://github.com/burbinagomez.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <b>Brayan Urbina</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>230 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+      <sub>🧭 Timonel K8s • 💎 <b>270 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
 </table>
@@ -905,6 +905,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 270 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>270 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 230 XP">
         <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
         <sub><b>Johan Andrés</b></sub>
@@ -919,14 +927,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>220 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/calichem26/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 220 XP">
-        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <sub><b>Brayan Urbina</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>220 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
   </tr>
   <tr>
