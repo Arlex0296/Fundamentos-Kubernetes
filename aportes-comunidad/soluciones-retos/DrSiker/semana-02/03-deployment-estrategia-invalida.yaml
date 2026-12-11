@@ -1,0 +1,28 @@
+# Reto 03: type tenía un valor mal escrito y maxSurge/maxUnavailable estaban fuera de rollingUpdate.
+# Se corrigió a RollingUpdate y se anidaron ambos parámetros en rollingUpdate.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-03-estrategia
+  labels:
+    reto: "3"
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: catalogo
+  template:
+    metadata:
+      labels:
+        app: catalogo
+    spec:
+      containers:
+        - name: catalogo-svc
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
