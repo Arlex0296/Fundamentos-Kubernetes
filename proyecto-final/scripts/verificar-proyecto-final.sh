@@ -31,35 +31,77 @@ for f in mi-sucursal.yaml argocd-application.yaml README.md bitacora.md; do
   echo "✅ Encontrado: $f"
 done
 
-python3 - "$TARGET_DIR" "$USER_GH" "$MODO" <<'PYEOF'
-import json, pathlib, re, sys
+PYTHON_BIN=""
+for py in python3 python; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c "import yaml" >/dev/null 2>&1; then
+    PYTHON_BIN="$py"
+    break
+  fi
+done
+if [[ -z "$PYTHON_BIN" ]]; then
+  for py in python3 python; do
+    if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys" >/dev/null 2>&1; then
+      PYTHON_BIN="$py"
+      break
+    fi
+  done
+fi
+if [[ -z "$PYTHON_BIN" ]]; then
+  echo "❌ Se requiere Python 3 (python3 o python) para ejecutar la validación."
+  exit 1
+fi
+
+"$PYTHON_BIN" - "$TARGET_DIR" "$USER_GH" "$MODO" <<'PYEOF'
+import json, pathlib, re, shutil, subprocess, sys
 
 try:
     import yaml
+    HAS_PYYAML = True
 except ImportError:
-    print("❌ Falta PyYAML (instala con: pip3 install pyyaml)")
-    sys.exit(1)
+    HAS_PYYAML = False
 
 target_dir = pathlib.Path(sys.argv[1])
 user_gh = sys.argv[2]
 modo = sys.argv[3]
 
-class UniqueKeyLoader(yaml.SafeLoader):
-    def construct_mapping(self, node, deep=False):
-        mapping = set()
-        for key_node, _ in node.value:
-            key = self.construct_object(key_node, deep=deep)
-            if key in mapping:
-                raise ValueError(
-                    f"Clave YAML duplicada '{key}' en línea {key_node.start_mark.line + 1} "
-                    f"(revisa no haber repetido '{key}:' dos veces)"
-                )
-            mapping.add(key)
-        return super().construct_mapping(node, deep)
+if HAS_PYYAML:
+    class UniqueKeyLoader(yaml.SafeLoader):
+        def construct_mapping(self, node, deep=False):
+            mapping = set()
+            for key_node, _ in node.value:
+                key = self.construct_object(key_node, deep=deep)
+                if key in mapping:
+                    raise ValueError(
+                        f"Clave YAML duplicada '{key}' en línea {key_node.start_mark.line + 1} "
+                        f"(revisa no haber repetido '{key}:' dos veces)"
+                    )
+                mapping.add(key)
+            return super().construct_mapping(node, deep)
 
 def load_strict_yaml(path: pathlib.Path):
-    with open(path, "r", encoding="utf-8") as f:
-        return yaml.load(f, Loader=UniqueKeyLoader)
+    if HAS_PYYAML:
+        with open(path, "r", encoding="utf-8") as f:
+            return yaml.load(f, Loader=UniqueKeyLoader)
+    ruby_bin = shutil.which("ruby")
+    if ruby_bin:
+        res = subprocess.run(
+            [
+                ruby_bin,
+                "-ryaml",
+                "-rjson",
+                "-e",
+                't = File.read(ARGV[0], encoding: "UTF-8"); begin; d = YAML.safe_load(t, aliases: true); rescue ArgumentError; d = YAML.safe_load(t); end; puts JSON.dump(d)',
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        if res.returncode != 0:
+            raise ValueError(f"Error de sintaxis YAML en {path.name}: {res.stderr.strip()}")
+        return json.loads(res.stdout)
+    print("❌ Falta PyYAML (instala con: pip3 install pyyaml) o Ruby para validar YAML localmente.")
+    sys.exit(1)
 
 s_data = load_strict_yaml(target_dir / "mi-sucursal.yaml")
 assert isinstance(s_data, dict) and s_data.get("participant", {}).get("ownerGithub"), "Falta participant.ownerGithub"
