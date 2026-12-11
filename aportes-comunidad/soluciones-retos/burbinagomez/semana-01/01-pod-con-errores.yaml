@@ -13,4 +13,4 @@ spec:
     - name: servidor-web
       image: nginx:alpine 
       ports:
-        - containerPort: 8080
+        - containerPort: 80
