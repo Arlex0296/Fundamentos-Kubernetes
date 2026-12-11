@@ -115,6 +115,16 @@
     "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
   },
   {
+    "github": "burbinagomez",
+    "nombre": "Brayan Urbina",
+    "rol": "Desarrollador fullstack",
+    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 330,
+    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
+  },
+  {
     "github": "santiagoalex",
     "nombre": "Santiago Sanchez",
     "rol": "Full Stack developer",
@@ -133,16 +143,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 310,
     "motivacion": "Aporte en PR #109: Solución retos semana 00 - Arlex0296"
-  },
-  {
-    "github": "burbinagomez",
-    "nombre": "Brayan Urbina",
-    "rol": "Desarrollador fullstack",
-    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 290,
-    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
   },
   {
     "github": "parte193",

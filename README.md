@@ -383,6 +383,15 @@
     </td>
     <td align="center" width="165">
       <b>🎖️ #8</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Portafolio de Brayan Urbina (@burbinagomez)">
+        <img src="https://github.com/burbinagomez.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <b>Brayan Urbina</b>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🎖️ #9</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Portafolio de Santiago Sanchez (@santiagoalex)">
         <img src="https://github.com/santiagoalex.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <b>Santiago Sanchez</b>
@@ -391,22 +400,13 @@
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
-      <b>🎖️ #9</b><br/>
+      <b>🎖️ #10</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Portafolio de Arlex0296 (@Arlex0296)">
         <img src="https://github.com/Arlex0296.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
         <b>Arlex0296</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
-    </td>
-    <td align="center" width="165">
-      <b>🎖️ #10</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Portafolio de Brayan Urbina (@burbinagomez)">
-        <img src="https://github.com/burbinagomez.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <b>Brayan Urbina</b>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>290 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
 </table>
@@ -889,6 +889,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 330 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Santiago Sanchez (@santiagoalex) — 310 XP">
         <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <sub><b>Santiago Sanchez</b></sub>
@@ -903,14 +911,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 290 XP">
-        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <sub><b>Brayan Urbina</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>290 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 230 XP">
