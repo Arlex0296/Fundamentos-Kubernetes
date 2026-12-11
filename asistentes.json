@@ -165,6 +165,16 @@
     "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
   },
   {
+    "github": "DrSiker",
+    "nombre": "Didier Alexander Rendón Chaverra",
+    "rol": "DevSecOps/Cloud Engineer",
+    "linkedin": "https://www.linkedin.com/in/didierendon",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 130,
+    "motivacion": "Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro"
+  },
+  {
     "github": "devdavco",
     "nombre": "David Corrales",
     "rol": "Desarrollador Fullstack Java",
@@ -173,16 +183,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 120,
     "motivacion": "El conocimiento es la clave para mi avance tanto profesional como laboral."
-  },
-  {
-    "github": "DrSiker",
-    "nombre": "Didier Alexander Rendón Chaverra",
-    "rol": "DevSecOps/Cloud Engineer",
-    "linkedin": "https://www.linkedin.com/in/didierendon",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 110,
-    "motivacion": "Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro"
   },
   {
     "github": "StivenMunera",
