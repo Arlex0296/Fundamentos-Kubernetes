@@ -1,0 +1,14 @@
+# Reto 01: la imagen nginx:version-fantasma-999 no existe y producía ErrImagePull/ImagePullBackOff.
+# Se corrigió el tag a nginx:alpine y containerPort al puerto válido 80.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-01-imagen
+  labels:
+    reto: "1"
+spec:
+  containers:
+    - name: servidor-web
+      image: nginx:alpine
+      ports:
+        - containerPort: 80

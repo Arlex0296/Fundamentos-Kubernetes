@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="32" role="img" aria-label="TRIPULANTES: 59 A BORDO">
+  <defs><clipPath id="r"><rect width="202" height="32" rx="6" fill="#fff"/></clipPath></defs>
+  <g clip-path="url(#r)"><rect width="112" height="32" fill="#0F172A"/><rect x="112" width="90" height="32" fill="#0D9488"/></g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700"><text x="56.0" y="20">TRIPULANTES</text><text x="157.0" y="20">59 A BORDO</text></g>
+</svg>

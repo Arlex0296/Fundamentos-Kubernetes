@@ -30,7 +30,7 @@ body:
     id: semana
     attributes:
       label: "2️⃣ 🗓️ ¿Qué semana estás documentando en tu bitácora?"
-      description: "Selecciona el módulo del workshop sobre el que quieres registrar tu reflexión técnica."
+      description: "Selecciona el módulo del workshop (+10 XP). Para el Proyecto Final (+50 XP), documenta tu archivo proyecto-final/bitacora.md en tu entrega."
       options:
         - "semana-00 — 🐳 Fundamentos de Docker (De Código a Contenedor)"
         - "semana-01 — 🌱 Arquitectura de Kubernetes y Pods"
@@ -38,7 +38,7 @@ body:
         - "semana-03 — 🌐 Redes en K8s: Services y Gateway API"
         - "semana-04 — 💾 Configuración y Datos Persistentes (ConfigMaps, Secrets, PV)"
         - "semana-05 — 🛡️ Salud, Límites y Seguridad (Probes, Quotas, RBAC)"
-        - "semana-06 — 🎓 Empaquetado con Helm y Proyecto Final KubeCafé"
+        - "semana-06 — ⚓ Empaquetado con Helm (Charts y Templates)"
     validations:
       required: true
 
@@ -66,7 +66,7 @@ body:
     id: comandos
     attributes:
       label: "5️⃣ 💻 Comandos o herramientas que practicaste (Opcional)"
-      description: "Pega aquí los comandos de Docker, kubectl, Kind o herramientas de terminal que más te sirvieron esta semana."
+      description: "Pega aquí los comandos de Docker, kubectl, Kind o terminal que más te sirvieron esta semana. También puedes arrastrar capturas de pantalla o usar bloques Markdown."
       placeholder: |
         kubectl get pods -o wide
         kubectl describe pod reto-01-imagen
@@ -77,9 +77,18 @@ body:
   - type: textarea
     id: aplicacion
     attributes:
-      label: "6️⃣ 🚀 ¿Cómo aplicarías esto en tu trabajo/estudios o qué duda te quedó? (Opcional)"
+      label: "6️⃣ 🚀 ¿Cómo aplicarías esto en tu trabajo o estudios? (Opcional)"
       description: "Reflexión final para tu portafolio: ¿dónde ves útil este tema en la vida real o qué quieres seguir explorando?"
       placeholder: "Quiero aplicar multi-stage builds y usuarios no-root en las APIs de mi portafolio y profundizar en sondas livenessProbe."
+    validations:
+      required: false
+
+  - type: textarea
+    id: dudas
+    attributes:
+      label: "7️⃣ ❓ ¿Te quedó alguna duda o tema para revisar en clase? (Opcional)"
+      description: "Si algo no quedó 100% claro, escríbelo aquí. Etiquetaremos el ticket automáticamente como `duda-bitacora` para responderte y alimentar el FAQ de la comunidad."
+      placeholder: "Ej: ¿Cómo se reparte el tráfico entre réplicas cuando uso port-forward vs un Service?"
     validations:
       required: false
 

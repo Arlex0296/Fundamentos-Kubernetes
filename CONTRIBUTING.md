@@ -2,10 +2,10 @@
 
 <div align="center">
 
-[![Registrarme en 30 seg](https://img.shields.io/badge/⛵_Registrarme_en_ASISTENTES-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Llenar Bitácora (+10 XP)](https://img.shields.io/badge/📔_Bitácora_y_Portafolio_(+10_XP)-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Sincronizar Fork](https://img.shields.io/badge/🔄_Cómo_Sincronizar_tu_Fork-00C7B7?style=for-the-badge&logo=git&logoColor=white)](./recursos/como-sincronizar-tu-fork.md)
-[![Ver Ranking](https://img.shields.io/badge/🏆_Ranking_y_Portafolios-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](./ASISTENTES.md)
+[![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Llenar Bitácora (+10 XP)](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Sincronizar Fork](./recursos/insignias/botones/doc-sync-fork.svg)](./recursos/como-sincronizar-tu-fork.md)
+[![Ver Ranking](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
 
 </div>
 
@@ -30,10 +30,13 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 
 > [!TIP]
 > **🤖 Gamificación Automática (+XP y Rangos):** ¡No te preocupes por cambiar tu rango a mano! Nuestro bot de GitHub Actions valida tus soluciones y bitácoras, suma tus XP y actualiza tu medalla en [`ASISTENTES.md`](./ASISTENTES.md):
-> * **+10 XP** por registro inicial • **+10 XP** por cada reto roto validado • **+10 XP Bonus** por cada bitácora semanal.
+> * **+10 XP** registro inicial • **+10 XP** por reto roto • **+10 XP** por bitácora semanal • **+250 XP** por Proyecto Final (`proyecto-final/`) • hasta **+350 XP** en bonus de producción y comunidad (`1,000 XP` máximo).
 > * ⛵ **Marinero (Bronce):** Registro inicial (`10 XP` base).
 > * 🧭 **Timonel K8s (Plata):** **2+ Semanas** completadas al 100%.
-> * ⚓ **Capitán K8s (Oro):** **6 Semanas** completadas al 100% + proyecto final.
+> * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100%.
+> * 🏆 **Almirante K8s (💎 Élite):** **7 Semanas + `1,000 XP`** (Proyecto Final + Bonus Producción/Comunidad).
+>
+> 💡 *Si vas a entregar el Proyecto Final, valida tu carpeta antes de abrir PR con `./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario>`.*
 
 ---
 
@@ -99,9 +102,15 @@ cp semana-01-arquitectura/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/
 
 ---
 
-### Paso 4: Guarda tus cambios (`git add` y `git commit`)
+### Paso 4: Valida y guarda tus cambios (`verificar-reto.sh`, `git add` y `git commit`)
 
 Cuando edites los archivos **dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-XX/`** en VS Code y los guardes (`Cmd + S` o `Ctrl + S`), los cambios están en tu disco, pero Git todavía no los ha registrado en su historia oficial.
+
+#### 0. Valida tus retos localmente antes de subirlos (recomendado):
+```bash
+./scripts/verificar-reto.sh TU-USUARIO
+```
+* **¿Qué hace?** Verifica sintaxis YAML, comprueba que no hayas tocado archivos protegidos fuera de tu carpeta y te muestra localmente el resultado (`✅ OK` / `❌ FAIL`) antes de abrir el Pull Request.
 
 Para guardarlos en Git, ejecutas dos comandos:
 
@@ -110,6 +119,11 @@ Para guardarlos en Git, ejecutas dos comandos:
 git add aportes-comunidad/soluciones-retos/TU-USUARIO/
 ```
 * **¿Qué hace?** Agrega únicamente tus soluciones en `aportes-comunidad/soluciones-retos/TU-USUARIO/` y evita subir por accidente cambios en los archivos originales de `2.reto-roto/`. Verifica con `git status` que no hayas modificado nada fuera de tu carpeta.
+
+> [!WARNING]
+> **🤖 Validación Automática en tu Pull Request:**  
+> Al abrir tu PR, nuestro bot evaluará cada reto automáticamente y publicará una tabla con el estado (`✅ OK` / `❌ FAIL`).  
+> Si modificas por error archivos protegidos como `ASISTENTES.md`, `README.md` o `asistentes.json`, el check fallará para evitar conflictos de merge (el bot los actualiza solo después del merge).
 
 #### 2. Sella y titula tu paquete:
 ```bash
@@ -162,7 +176,7 @@ git push origin TU-USUARIO/semana-01
 ## ❓ Preguntas Frecuentes de la Comunidad
 
 <details>
-<summary><b>1. ¿Tengo que hacer Fork y Clone cada semana?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>1. ¿Tengo que hacer Fork y Clone cada semana?</b></summary>
 <br>
 
 **¡No!** El *Fork* y el *Clone* (Pasos 1 y 2) se hacen **una sola vez** al inicio del workshop.  
@@ -174,7 +188,7 @@ En las semanas siguientes (Semana 2, 3, 4, etc.) solo tienes que:
 </details>
 
 <details>
-<summary><b>2. ¿Cómo descargo los nuevos ejercicios que el profesor suba al repositorio original?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>2. ¿Cómo descargo los nuevos ejercicios que el profesor suba al repositorio original?</b></summary>
 <br>
 
 A medida que avancen las semanas, el repositorio principal tendrá nuevos ejemplos y retos. Para traerlos a tu copia:
@@ -190,7 +204,7 @@ A medida que avancen las semanas, el repositorio principal tendrá nuevos ejempl
 </details>
 
 <details>
-<summary><b>3. ¿Qué pasa si me equivoco en un archivo o cometo un error?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>3. ¿Qué pasa si me equivoco en un archivo o cometo un error?</b></summary>
 <br>
 
 ¡Absolutamente nada malo! **Este repositorio está hecho para romper cosas sin miedo y aprender.**  

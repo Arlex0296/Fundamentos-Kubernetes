@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubecafe-mostrador
+  labels:
+    app: kubecafe-mostrador
+    release: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.mostrador.replicaCount }}
+  selector:
+    matchLabels:
+      app: kubecafe-mostrador
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: kubecafe-mostrador
+        release: {{ .Release.Name }}
+    spec:
+      serviceAccountName: kubecafe-app-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: mostrador
+          image: "{{ .Values.mostrador.image.repository }}:{{ .Values.mostrador.image.tag }}"
+          imagePullPolicy: {{ .Values.mostrador.image.pullPolicy }}
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-secret
+                  key: API_KEY
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.mostrador.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

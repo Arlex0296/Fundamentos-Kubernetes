@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="28" role="img" aria-label="ARGO CD: GITOPS">
+  <defs>
+    <clipPath id="r"><rect width="122" height="28" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="65" height="28" fill="#0F172A"/>
+    <rect x="65" width="57" height="28" fill="#EA580C"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.8" font-weight="700">
+    <text x="32.5" y="17.9">ARGO CD</text>
+    <text x="93.5" y="17.9">GITOPS</text>
+  </g>
+</svg>

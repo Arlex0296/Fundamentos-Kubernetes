@@ -216,5 +216,9 @@ tags
 ### macOS ###
 *.code-workspace
 .DS_Store
+*.cast
+
+### GitHub Codespaces / Dev Containers ###
+.devcontainer/devcontainer-lock.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python,vim,visualstudiocode

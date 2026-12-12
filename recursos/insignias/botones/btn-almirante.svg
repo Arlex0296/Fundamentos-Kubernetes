@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="145" height="28" role="img" aria-label="ALMIRANTE: 1,000 XP">
+  <defs>
+    <clipPath id="r"><rect width="145" height="28" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="80" height="28" fill="#0F172A"/>
+    <rect x="80" width="65" height="28" fill="#7C3AED"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.8" font-weight="700">
+    <text x="40.0" y="17.9">ALMIRANTE</text>
+    <text x="112.5" y="17.9">1,000 XP</text>
+  </g>
+</svg>

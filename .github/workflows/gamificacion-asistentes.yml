@@ -18,7 +18,10 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: write
+
+concurrency:
+  group: write-main
+  cancel-in-progress: false
 
 jobs:
   actualizar-rango:
@@ -27,22 +30,24 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: 🎖️ Evaluar ejercicios completados y actualizar ranking
         id: calcular
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           INPUT_PR_NUMBER: ${{ inputs.pr_number }}
         with:
           script: |
             const fs = require('fs');
             const {
+              CHALLENGE_VALIDATORS,
               INSTRUCTORS,
               cleanLinkedin,
+              sanitizeText,
               discoverOfficialChallenges,
               evaluateUserProgress,
               syncAllFiles
@@ -122,14 +127,15 @@ jobs:
                 if (parts.length >= 6) {
                   const nameMatch = (parts[1] + ' ' + parts[2]).match(/\*\*(.+?)\*\*/);
                   const linkedinMatch = line.match(/linkedin\.com\/[^\s)"]+/i);
+                  const safeTitle = sanitizeText(pr.title.replace(/\|/g, ''));
                   manualEntry = {
                     github: user,
-                    nombre: nameMatch ? nameMatch[1].trim() : user,
-                    rol: parts[2] || 'Tripulante de la Comunidad',
+                    nombre: sanitizeText(nameMatch ? nameMatch[1].trim() : user) || user,
+                    rol: sanitizeText(parts[2] || 'Tripulante de la Comunidad') || 'Tripulante de la Comunidad',
                     linkedin: linkedinMatch ? cleanLinkedin('https://' + linkedinMatch[0]) : '',
                     redes: [],
                     rango: '⛵ Marinero',
-                    motivacion: parts[parts.length - 2] || `Aporte en PR #${pr.number}: ${pr.title.replace(/\|/g, '')}`
+                    motivacion: sanitizeText(parts[parts.length - 2] || '') || `Aporte en PR #${pr.number}: ${safeTitle}`
                   };
                 }
               }
@@ -140,12 +146,12 @@ jobs:
               data.push(
                 manualEntry || {
                   github: user,
-                  nombre: pr.user.name || user,
+                  nombre: sanitizeText(pr.user.name || user) || user,
                   rol: 'Tripulante de la Comunidad',
                   linkedin: '',
                   redes: [],
                   rango: '⛵ Marinero',
-                  motivacion: `Aporte en PR #${pr.number}: ${pr.title.replace(/\|/g, '')}`
+                  motivacion: `Aporte en PR #${pr.number}: ${sanitizeText(pr.title.replace(/\|/g, ''))}`
                 }
               );
             }
@@ -163,11 +169,17 @@ jobs:
               .map(r => {
                 const earnedXp = r.solvedCount * 10;
                 const bitacoraNote = r.hasBitacora ? ' • 📔 *Bitácora incluida*' : '';
+                const validators = CHALLENGE_VALIDATORS[r.weekKey];
+                const exerciseDetails = validators
+                  ? validators
+                      .map(v => `  - ${(r.solvedNums || []).includes(v.id) ? '✅' : '❌'} \`${v.name}\``)
+                      .join('\n')
+                  : '';
                 if (r.isComplete) {
-                  return `- ✅ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(¡Semana 100% completada! +${earnedXp} XP${bitacoraNote})*`;
+                  return `- ✅ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(¡Semana 100% completada! +${earnedXp} XP${bitacoraNote})*${exerciseDetails ? `\n${exerciseDetails}` : ''}`;
                 }
                 if (r.solvedCount > 0) {
-                  return `- ⏳ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(+${earnedXp} XP${bitacoraNote} — Faltan por resolver/corregir: ${r.missingNums.join(', ')})*`;
+                  return `- ⏳ **${r.weekKey}:** \`${r.solvedCount}/${r.totalExpected} retos validados\` *(+${earnedXp} XP${bitacoraNote} — Faltan por resolver/corregir: ${r.missingNums.join(', ')})*${exerciseDetails ? `\n${exerciseDetails}` : ''}`;
                 }
                 return `- 📔 **${r.weekKey}:** *Bitácora semanal registrada en tu Portafolio*`;
               });
@@ -202,7 +214,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md
+          git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md recursos/insignias/
           if ! git diff --staged --quiet; then
             git commit -m "chore(gamificacion): actualizar puntaje y portafolio de @${GH_USER} (${POINTS:-10} XP - ${NEW_RANK}) [skip ci]"
             git pull --rebase origin "${DEFAULT_BRANCH}"
@@ -211,7 +223,7 @@ jobs:
 
       - name: 📣 Publicar reporte de evaluación y puntaje en el Pull Request
         if: steps.calcular.outputs.pr_number != '' && steps.calcular.outputs.points != ''
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           GH_USER: ${{ steps.calcular.outputs.user }}
           PR_NUMBER: ${{ steps.calcular.outputs.pr_number }}

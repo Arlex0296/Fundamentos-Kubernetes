@@ -45,84 +45,14 @@
     "motivacion": "Apoyar y acompañar a la comunidad Cloud Native Medellín en su travesía por Kubernetes. 🏔️☕"
   },
   {
-    "github": "juanjosegonzalezrosales",
-    "nombre": "Juan José González Rosales",
-    "rol": "Desarrollador Jr",
-    "linkedin": "https://www.linkedin.com/in/juan-josé-gonzález-rosales-40a4a8203?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "github": "criguex",
+    "nombre": "Cristian Guerra",
+    "rol": "Senior SDET / QA Automation Engineer",
+    "linkedin": "https://www.linkedin.com/in/criguex/",
     "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 170,
-    "motivacion": "Aprender sobre contenedores y kubernetes con el ánimo de crecer profesionalmente."
-  },
-  {
-    "github": "karolrojas68",
-    "nombre": "Karol Rojas",
-    "rol": "Tripulante de la Comunidad",
-    "linkedin": "",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 120,
-    "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
-  },
-  {
-    "github": "RAVILA28",
-    "nombre": "Fernando Avila",
-    "rol": "DevOps",
-    "linkedin": "https://www.linkedin.com/in/raymundo-avila-r-04775932",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 110,
-    "motivacion": "Reforzar conocimiento y aportar a la comunidad."
-  },
-  {
-    "github": "StivenMunera",
-    "nombre": "Stiven Munera",
-    "rol": "FullStack Developer Jr",
-    "linkedin": "https://www.linkedin.com/in/stiven-munera-quintero-80151721a/",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 100,
-    "motivacion": "Aprender todo estos temas de performance y escalabilidad"
-  },
-  {
-    "github": "calichem26",
-    "nombre": "Carlos Andres Montoya Alzate",
-    "rol": "Devops",
-    "linkedin": "https://www.linkedin.com/in/carlos-andres-montoya-alzate-044ba433",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 100,
-    "motivacion": "Reforzar mis conocimientos y aportar en lo que mas se pueda"
-  },
-  {
-    "github": "Cuburi",
-    "nombre": "Yorman Agudelo",
-    "rol": "Fullstack Developer",
-    "linkedin": "https://www.linkedin.com/in/yorman-agudelo/",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 100,
-    "motivacion": "Aprovechar al maximo esta oportunidad de aprender"
-  },
-  {
-    "github": "parte193",
-    "nombre": "Johan Andrés López Zuluaga",
-    "rol": "Desarrollador Full-Stack",
-    "linkedin": "https://www.linkedin.com/in/johan-andres-lopez-zuluaga",
-    "redes": [],
-    "rango": "🧭 Timonel",
-    "puntos": 100,
-    "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
-  },
-  {
-    "github": "marnathali",
-    "nombre": "Nathali Anzola",
-    "rol": "Software Engineer",
-    "linkedin": "https://linkedin.com/in/maria-nathali-anzola",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 90,
-    "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
+    "rango": "⚓ Capitán K8s",
+    "puntos": 800,
+    "motivacion": "Llevar mi experiencia en QA y automatización a Kubernetes: diagnosticar fallas reales en clústeres y validar despliegues cloud native, aprendiendo con la comunidad."
   },
   {
     "github": "eandreaja",
@@ -130,9 +60,129 @@
     "rol": "Python Developer · Data Science en formación",
     "linkedin": "https://www.linkedin.com/in/eandreaja/",
     "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 70,
+    "rango": "⚓ Capitán K8s",
+    "puntos": 400,
     "motivacion": "Un modelo que nunca sale del notebook es un experimento que todavía no llegó a ningún lado. Voy camino a Data Scientist y vine a aprender a llevar un proyecto de Python desde el código hasta un contenedor y un clúster."
+  },
+  {
+    "github": "aiops88",
+    "nombre": "Airy Nieves",
+    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
+    "linkedin": "https://www.linkedin.com/in/airy-nc/",
+    "redes": [],
+    "rango": "⚓ Capitán K8s",
+    "puntos": 400,
+    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
+  },
+  {
+    "github": "burbinagomez",
+    "nombre": "Brayan Urbina",
+    "rol": "Desarrollador fullstack",
+    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
+    "redes": [],
+    "rango": "⚓ Capitán K8s",
+    "puntos": 400,
+    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
+  },
+  {
+    "github": "juanjosegonzalezrosales",
+    "nombre": "Juan José González Rosales",
+    "rol": "Desarrollador Jr",
+    "linkedin": "https://www.linkedin.com/in/juan-jos%C3%A9-gonz%C3%A1lez-rosales-40a4a8203?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "redes": [],
+    "rango": "⚓ Capitán K8s",
+    "puntos": 390,
+    "motivacion": "Aprender sobre contenedores y kubernetes con el ánimo de crecer profesionalmente."
+  },
+  {
+    "github": "RAVILA28",
+    "nombre": "Fernando Avila",
+    "rol": "DevOps",
+    "linkedin": "https://www.linkedin.com/in/raymundo-avila-r-04775932",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 330,
+    "motivacion": "Reforzar conocimiento y aportar a la comunidad."
+  },
+  {
+    "github": "Cuburi",
+    "nombre": "Yorman Agudelo",
+    "rol": "Fullstack Developer",
+    "linkedin": "https://www.linkedin.com/in/yorman-agudelo/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 330,
+    "motivacion": "Aprovechar al maximo esta oportunidad de aprender"
+  },
+  {
+    "github": "karolrojas68",
+    "nombre": "Karol Rojas",
+    "rol": "Tripulante de la Comunidad",
+    "linkedin": "",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 330,
+    "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
+  },
+  {
+    "github": "santiagoalex",
+    "nombre": "Santiago Sanchez",
+    "rol": "Full Stack developer",
+    "linkedin": "https://linkedin.com/in/santiagoasz/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 310,
+    "motivacion": "Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos"
+  },
+  {
+    "github": "Arlex0296",
+    "nombre": "Arlex0296",
+    "rol": "Tripulante de la Comunidad",
+    "linkedin": "",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 310,
+    "motivacion": "Aporte en PR #109: Solución retos semana 00 - Arlex0296"
+  },
+  {
+    "github": "parte193",
+    "nombre": "Johan Andrés López Zuluaga",
+    "rol": "Desarrollador Full-Stack",
+    "linkedin": "https://www.linkedin.com/in/johan-andres-lopez-zuluaga",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 230,
+    "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
+  },
+  {
+    "github": "calichem26",
+    "nombre": "Carlos Andres Montoya Alzate",
+    "rol": "Devops",
+    "linkedin": "https://www.linkedin.com/in/carlos-andres-montoya-alzate-044ba433",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 220,
+    "motivacion": "Reforzar mis conocimientos y aportar en lo que mas se pueda"
+  },
+  {
+    "github": "marnathali",
+    "nombre": "Nathali Anzola",
+    "rol": "Software Engineer",
+    "linkedin": "https://linkedin.com/in/maria-nathali-anzola",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 180,
+    "motivacion": "Aprender a contenizar y desplegar mis aplicaciones con Docker y Kubernetes"
+  },
+  {
+    "github": "DrSiker",
+    "nombre": "Didier Alexander Rendón Chaverra",
+    "rol": "DevSecOps/Cloud Engineer",
+    "linkedin": "https://www.linkedin.com/in/didierendon",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 140,
+    "motivacion": "Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro"
   },
   {
     "github": "devdavco",
@@ -140,9 +190,19 @@
     "rol": "Desarrollador Fullstack Java",
     "linkedin": "https://www.linkedin.com/in/juandavidcorrales/",
     "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 60,
+    "rango": "🧭 Timonel K8s",
+    "puntos": 120,
     "motivacion": "El conocimiento es la clave para mi avance tanto profesional como laboral."
+  },
+  {
+    "github": "StivenMunera",
+    "nombre": "Stiven Munera",
+    "rol": "FullStack Developer Jr",
+    "linkedin": "https://www.linkedin.com/in/stiven-munera-quintero-80151721a/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 100,
+    "motivacion": "Aprender todo estos temas de performance y escalabilidad"
   },
   {
     "github": "jujo23z",
@@ -155,16 +215,6 @@
     "motivacion": "Quiero aprender todo lo posible de la comunidad y si es posible aportar."
   },
   {
-    "github": "DrSiker",
-    "nombre": "Didier Alexander Rendón Chaverra",
-    "rol": "DevSecOps/Cloud Engineer",
-    "linkedin": "https://www.linkedin.com/in/didierendon",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 60,
-    "motivacion": "Reforzar mis fundamentos sobre Kubernetes y Docker, y lograr certificarme y lograr la kubestronaut en un futuro"
-  },
-  {
     "github": "Camilogigom",
     "nombre": "Camilo Giraldo",
     "rol": "Estudiante",
@@ -175,14 +225,64 @@
     "motivacion": "Aprender sobre Docker y Kubernete. Aprovechadno al maximo estos cursos"
   },
   {
+    "github": "Erica1912",
+    "nombre": "Erica Andrea Ruiz Tabarez",
+    "rol": "DevOps Engineer",
+    "linkedin": "https://www.linkedin.com/in/erica-andrea-ruiz/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 60,
+    "motivacion": "Me motiva profundizar mis conocimientos en Kubernetes y fortalecer mis habilidades en arquitectura, orquestación y despliegue de aplicaciones en contenedores. Tengo experiencia trabajando con AWS, Docker, Terraform y CI/CD, y quiero complementar estos conocimientos aprendiendo a administrar clústeres, gestionar deployments, services, networking y escalabilidad.   Espero llevar mis conocimientos al siguiente nivel, aplicar lo aprendido en proyectos reales y seguir creciendo profesionalmente como Senior DevOps Engineer."
+  },
+  {
+    "github": "cartapas",
+    "nombre": "Carlos Tapasco",
+    "rol": "SRE",
+    "linkedin": "https://www.linkedin.com/in/carlos-tapasco/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 60,
+    "motivacion": "Fortalecer conceptos básicos de Kubernetes y mejorar habilidades a través de ejercicios prácticos."
+  },
+  {
+    "github": "sergiogarciaj01",
+    "nombre": "Sergio Andres Garcia Jaramillo",
+    "rol": "Middleware Architect",
+    "linkedin": "https://www.linkedin.com/in/sergio-andres-garcia-jaramillo",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 60,
+    "motivacion": "Mi objetivo es fortalecer mis competencias técnicas en Docker, Kubernetes, OpenShift y servicios de nube como AWS EKS, para poder participar en proyectos de modernización tecnológica, automatización, alta disponibilidad y administración de plataformas empresariales."
+  },
+  {
+    "github": "jsanch89",
+    "nombre": "Julian Andres Sanchez Alzate",
+    "rol": "Backend developer",
+    "linkedin": "",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 50,
+    "motivacion": "Profundizar conceptos de Kubernetes."
+  },
+  {
     "github": "sanjavier88",
     "nombre": "Jorge Alberto Monsalve Ruiz",
     "rol": "Estudiante",
     "linkedin": "",
     "redes": [],
     "rango": "⛵ Marinero",
-    "puntos": 50,
+    "puntos": 40,
     "motivacion": "No tengo conocimiento de la nube, así que con el curso espero poder aprender a utilizarla."
+  },
+  {
+    "github": "ing-ehbc",
+    "nombre": "Harley Cuervo",
+    "rol": "Cloud Engineer",
+    "linkedin": "",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 40,
+    "motivacion": "Mejorar mis habilidades en conocimientos de kubernetes"
   },
   {
     "github": "glgaviria64",
@@ -265,16 +365,6 @@
     "motivacion": "Mejora de mi perfil profesional y mis conocimientos en tecnologias Cloud"
   },
   {
-    "github": "aiops88",
-    "nombre": "Airy Nieves",
-    "rol": "👩‍💻 Ingeniera<br>Infraestructura",
-    "linkedin": "https://www.linkedin.com/in/airy-nc/",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 10,
-    "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
-  },
-  {
     "github": "DavidUpegui",
     "nombre": "David Upegui",
     "rol": "Desarrollador Fullstack",
@@ -353,16 +443,6 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "Aprender sobre kubernetes mediante los laboratorios y ejercios practicos"
-  },
-  {
-    "github": "santiagoalex",
-    "nombre": "Santiago Sanchez",
-    "rol": "Full Stack developer",
-    "linkedin": "https://linkedin.com/in/santiagoasz/",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 10,
-    "motivacion": "Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos"
   },
   {
     "github": "maocorrea1015",
@@ -477,16 +557,6 @@
     "motivacion": "Desarrollar nuevas habilidades y ampliar conocimientos"
   },
   {
-    "github": "sergiogarciaj01",
-    "nombre": "Sergio Andres Garcia Jaramillo",
-    "rol": "Middleware Architect",
-    "linkedin": "https://www.linkedin.com/in/sergio-andres-garcia-jaramillo",
-    "redes": [],
-    "rango": "⛵ Marinero",
-    "puntos": 10,
-    "motivacion": "Mi objetivo es fortalecer mis competencias técnicas en Docker, Kubernetes, OpenShift y servicios de nube como AWS EKS, para poder participar en proyectos de modernización tecnológica, automatización, alta disponibilidad y administración de plataformas empresariales."
-  },
-  {
     "github": "yepesd86",
     "nombre": "Juan D Yepes",
     "rol": "Lider Plataformas Cloud",
@@ -525,5 +595,47 @@
     "rango": "⛵ Marinero",
     "puntos": 10,
     "motivacion": "Aprender de kubernetes, docker"
+  },
+  {
+    "github": "wesgdev1",
+    "nombre": "wesgdev1",
+    "rol": "<img src=\"https://avatars.githubusercontent.com/u/126529767?v=4\" width=\"42\" height=\"42\" alt=\"Welinton Suarez\"/>",
+    "linkedin": "https://linkedin.com/in/welinton-suarez/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Aprender y mejorar todos los conocimientos en Cloud y Kubernetes"
+  },
+  {
+    "github": "valencastrillon",
+    "nombre": "Valen Castrillon",
+    "rol": "Entusiasta Cloud",
+    "linkedin": "https://www.linkedin.com/in/valentinacastrillonaguilar/",
+    "redes": [
+      "https://portafoliovca.lovable.app/"
+    ],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Quiero aprender Kubernetes para orquestar contenedores y garantizar despliegues escalables y estables en producción."
+  },
+  {
+    "github": "BrayanLanda",
+    "nombre": "Brayan Landa",
+    "rol": "Desarrollador Software",
+    "linkedin": "https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "crecer en devops, me gusta k8s y docker y quiero aprender y profundizar en estas tecnologias"
+  },
+  {
+    "github": "r00td3fault",
+    "nombre": "Rodrigo Hurtado",
+    "rol": "Developer",
+    "linkedin": "https://www.linkedin.com/in/rodrigohurtadolopez/",
+    "redes": [],
+    "rango": "⛵ Marinero",
+    "puntos": 10,
+    "motivacion": "Aprender y aportar a la comunidad"
   }
 ]

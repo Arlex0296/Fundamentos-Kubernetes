@@ -1,0 +1,115 @@
+participant:
+  ownerGithub: "edwinbermudez91"
+  ownerName: "Edwin Bermúdez"
+  ownerRole: "Senior DevOps & SRE"
+  ownerRank: "⚓ Capitán K8s"
+  ownerXp: 300
+  ownerMotivation: "Compartir conocimiento y fortalecer la comunidad Cloud Native en Medellín."
+  completedWeeks: "semana-00,semana-01,semana-02,semana-03,semana-04,semana-05,semana-06"
+  cafeName: "KubeCafé Express"
+  city: "Medellín"
+  signatureDrink: "Tinto Especial"
+
+secrets:
+  apiKey: "kubecafe-dev-key"
+  internalApiKey: "kubecafe-internal-dev-key"
+  postgresUser: "kubecafe"
+  postgresPassword: "kubecafe-db-pass"
+  postgresDb: "kubecafe"
+
+database:
+  image: "postgres:16-alpine"
+  port: 5432
+  storageSize: "1Gi"
+  # Déjalo vacío ("") para usar el StorageClass dinámico por defecto del clúster (Kind: standard, k3s: local-path)
+  storageClassName: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+caja:
+  replicaCount: 2
+  image:
+    repository: kubecafe-caja
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  servicePort: 8000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+barista:
+  replicaCount: 1
+  prepSeconds: "3"
+  image:
+    repository: kubecafe-barista
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 150m
+      memory: 96Mi
+
+mostrador:
+  replicaCount: 2
+  image:
+    repository: kubecafe-mostrador
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  serviceType: NodePort
+  servicePort: 80
+  nodePort: 30080
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+
+networkPolicy:
+  enabled: true
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+# Gobernanza del namespace: ResourceQuota + LimitRange activos por defecto
+# Previene el agotamiento de CPU, memoria y Pods en clústeres compartidos.
+governance:
+  enabled: true
+  quota:
+    # Tope máximo para todo el stack (db + caja + mostrador + barista escalado + helm test)
+    pods: "12"
+    requestsCpu: "1"
+    requestsMemory: "1Gi"
+    limitsCpu: "3"
+    limitsMemory: "2Gi"
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+
+monitoring:
+  serviceMonitor:
+    enabled: false
+    interval: "30s"
+
+gateway:
+  enabled: false
+  gatewayName: "gateway-lab"
+  gatewayNamespace: "envoy-gateway-system"
+  pathPrefix: "/"

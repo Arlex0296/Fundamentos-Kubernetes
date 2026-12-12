@@ -1,0 +1,39 @@
+# 🚨 RETO 4 (Nivel Ninja): El Manifiesto con Indentación Rota y apiVersion Incompatible 🚨
+# Síntoma: Al hacer 'kubectl apply', la terminal muestra:
+#          "error: error parsing 04-deployment-yaml-identacion.yaml: error converting YAML to JSON"
+#          o indica que el recurso no es reconocido en ese apiVersion.
+#
+# Pista: Revisa con lupa dos cosas:
+#        1. Para un Deployment, el apiVersion estándar en Kubernetes es 'apps/v1' (no 'v1').
+#        2. La sangría (indentación con espacios) de YAML es estricta: 'template:' debe estar dentro
+#           de 'spec:', y 'containers:' debe estar dentro de 'template.spec:'.
+# Misión: Arregla la estructura y la indentación de espacios para que el Deployment se aplique limpiamente.
+
+# Fallo 1: apiVersion: v1 no existe para kind: Deployment (el grupo correcto es apps/v1).
+# Descubierto con 'kubectl apply -f 04-deployment-yaml-identacion.yaml' sobre el original ->
+# "no matches for kind \"Deployment\" in version \"v1\"". Arreglo: apiVersion: apps/v1.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-04-estructura
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pagos
+  # Fallo 2: 'template:' estaba al mismo nivel que 'metadata:'/'spec:' (fuera de spec), y
+  # 'containers:' estaba al mismo nivel que 'spec:' del Pod (fuera de template.spec). YAML es
+  # válido sintácticamente pero la jerarquía es la incorrecta para un Deployment, así que ni
+  # siquiera llega a reconocerse 'template' como parte de spec.
+  # Arreglo: 'template' indentado dentro de 'spec', y 'containers' indentado dentro de
+  # 'template.spec'.
+  template:
+    metadata:
+      labels:
+        app: pagos
+    spec:
+      containers:
+        - name: servicio-pagos
+          image: nginx:alpine
+          ports:
+            - containerPort: 80

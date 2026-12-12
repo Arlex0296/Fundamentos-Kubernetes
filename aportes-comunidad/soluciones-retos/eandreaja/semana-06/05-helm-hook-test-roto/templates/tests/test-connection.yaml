@@ -1,0 +1,18 @@
+# Reto 05 (Interactivo con helm test): El hook de prueba apunta al puerto equivocado
+# Solución: la prueba llamaba al Service en un puerto que el Service no expone y terminaba en
+# 'Connection timed out' con Phase: Failed. Ahora usa el mismo valor de service.port que usa el
+# Service, así que si el puerto cambia en values.yaml, la prueba lo sigue sola.
+# Ojo: Helm procesa las llaves dobles aunque estén en un comentario, por eso no las escribo aquí.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ .Release.Name }}-test-connection"
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: wget
+      image: busybox:1.36
+      command: ["wget"]
+      args: ["-qO-", "http://{{ .Release.Name }}-reto-05-svc:{{ .Values.service.port }}"]

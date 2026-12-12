@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="26" role="img" aria-label="DOCS GITHUB: SINCRONIZAR UN FORK">
+  <defs>
+    <clipPath id="r"><rect width="230" height="26" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="89" height="26" fill="#0F172A"/>
+    <rect x="89" width="141" height="26" fill="#334155"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="44.5" y="16.6">DOCS GITHUB</text>
+    <text x="159.5" y="16.6">SINCRONIZAR UN FORK</text>
+  </g>
+</svg>

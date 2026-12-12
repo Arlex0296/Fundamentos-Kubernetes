@@ -1,0 +1,8 @@
+replicaCount: 1
+image:
+  repository: nginx
+  tag: alpine
+service:
+  port: 80
+  # Nombre del puerto del contenedor (definido en el Deployment), no un número.
+  targetPort: http

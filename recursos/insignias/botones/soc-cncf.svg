@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="26" role="img" aria-label="CNCF: MEDELLÍN">
+  <defs>
+    <clipPath id="r"><rect width="112" height="26" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="43" height="26" fill="#0F172A"/>
+    <rect x="43" width="69" height="26" fill="#0D9488"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="21.5" y="16.6">CNCF</text>
+    <text x="77.5" y="16.6">MEDELLÍN</text>
+  </g>
+</svg>

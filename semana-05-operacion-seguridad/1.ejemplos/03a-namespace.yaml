@@ -1,0 +1,5 @@
+# 🏢 Lab 3 (Paso 1): Namespace de la sucursal
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubecafe-sucursal

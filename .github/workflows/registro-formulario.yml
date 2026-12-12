@@ -2,32 +2,39 @@ name: 📝 Registro y Actualización Automática desde Formulario (Issue Form)
 
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
 
 permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: write-main
+  cancel-in-progress: false
+
 jobs:
   procesar-registro:
     name: Procesar Formulario y Actualizar Ranking
-    if: contains(github.event.issue.labels.*.name, 'registro-asistente') || startsWith(github.event.issue.title, '⛵ Registro')
+    if: contains(github.event.issue.labels.*.name, 'registro-asistente')
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
 
       - name: 🛠️ Extraer datos del formulario y actualizar asistentes.json + ASISTENTES.md + README.md
         id: registro
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const fs = require('fs');
             const {
+              INSTRUCTORS,
               cleanGithubUser,
+              isValidGithubUsername,
+              sanitizeText,
               cleanLinkedin,
               parseExtraSocialLinks,
               syncAllFiles
@@ -36,6 +43,7 @@ jobs:
             const issue = context.payload.issue;
             const authorUser = issue.user.login;
             const body = issue.body || '';
+            const isInstructor = INSTRUCTORS.map(u => u.toLowerCase()).includes(authorUser.toLowerCase());
 
             function extractField(labelFragment, preserveNewlines = false) {
               const regex = new RegExp(`###\\s+.*${labelFragment}.*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s+|$)`, 'i');
@@ -49,12 +57,17 @@ jobs:
             }
 
             const githubInput = extractField('Usuario de GitHub');
-            const user = cleanGithubUser(githubInput, authorUser);
-            const nombre = extractField('Nombre y Apellido') || user;
-            const rol = extractField('Rol, Especialidad o Carrera') || 'Tripulante de la Comunidad';
+            const requestedUser = cleanGithubUser(githubInput, authorUser);
+            const user = isInstructor ? requestedUser : authorUser;
+            if (!isValidGithubUsername(user)) {
+              core.setFailed(`Usuario de GitHub inválido: ${user}`);
+              return;
+            }
+            const nombre = sanitizeText(extractField('Nombre y Apellido')) || user;
+            const rol = sanitizeText(extractField('Rol, Especialidad o Carrera')) || 'Tripulante de la Comunidad';
             const linkedinRaw = extractField('LinkedIn');
             const otrasRedesRaw = extractField('Otras Redes Sociales', true);
-            const motivacion = extractField('motivó a unirte') || 'Aprender y compartir en la comunidad Cloud Native Medellín.';
+            const motivacion = sanitizeText(extractField('motivó a unirte')) || 'Aprender y compartir en la comunidad Cloud Native Medellín.';
 
             const linkedin = cleanLinkedin(linkedinRaw);
             const extraRedes = parseExtraSocialLinks(otrasRedesRaw);
@@ -98,18 +111,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md
+          git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md recursos/insignias/
           if ! git diff --staged --quiet; then
             git commit -m "chore(asistentes): ${ACTION_TYPE} tripulante @${GH_USER} desde formulario [skip ci]"
-            git pull --rebase origin ${{ github.event.repository.default_branch }}
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            git pull --rebase origin "${DEFAULT_BRANCH}"
+            git push origin "HEAD:${DEFAULT_BRANCH}"
           fi
         env:
           GH_USER: ${{ steps.registro.outputs.user }}
           ACTION_TYPE: ${{ steps.registro.outputs.action_type }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: 🎉 Confirmar registro y cerrar el Issue
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           GH_USER: ${{ steps.registro.outputs.user }}
           NOMBRE: ${{ steps.registro.outputs.nombre }}

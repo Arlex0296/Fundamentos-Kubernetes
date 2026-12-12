@@ -1,0 +1,13 @@
+# Reto 02: el comando contenía "echho", que busybox no reconoce y provocaba CrashLoopBackOff.
+# Se corrigió a "echo" y se mantiene sleep 3600 para conservar el contenedor activo.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-02-crash
+  labels:
+    reto: "2"
+spec:
+  containers:
+    - name: trabajador-confundido
+      image: busybox:latest
+      command: ["sh", "-c", "echo '¡Hola Cloud Native Medellín!' && sleep 3600"]

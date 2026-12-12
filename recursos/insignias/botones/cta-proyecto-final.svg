@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="28" role="img" aria-label="PROYECTO: +250 XP">
+  <defs>
+    <clipPath id="r"><rect width="139" height="28" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="75" height="28" fill="#0F172A"/>
+    <rect x="75" width="64" height="28" fill="#D97706"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.0" font-weight="700">
+    <text x="37.5" y="17.9">PROYECTO</text>
+    <text x="107.0" y="17.9">+250 XP</text>
+  </g>
+</svg>

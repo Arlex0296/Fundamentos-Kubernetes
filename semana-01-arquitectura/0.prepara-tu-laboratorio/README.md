@@ -13,17 +13,74 @@
 
 ## 📑 Índice Rápido
 
-0. [🧱 Paso 0 (Prerrequisito): Instalar Docker y Verificar Recursos](#-paso-0-prerrequisito-instalar-docker-y-verificar-recursos)
-1. [☸️ Paso 1: Instalar `kubectl`, Alias `k` y Autocompletado](#-paso-1-instalar-kubectl-alias-k-y-autocompletado)
-2. [🐳 Paso 2: ¿Qué es Kind y cómo crear tu Clúster Local?](#-paso-2-qué-es-kind-y-cómo-crear-tu-clúster-local)
-3. [🛠️ Paso 3: Personalizando tu Clúster de Kind con YAML (Multi-Nodo, Cilium y Gateway API)](#️-paso-3-personalizando-tu-clúster-de-kind-con-yaml)
-4. [🧰 Paso 4: Kit de Supervivencia CLI (`kubectx`, `kubens`, `k9s` y `stern`)](#-paso-4-kit-de-supervivencia-cli-kubectx-kubens-k9s-y-stern)
-   - [🔀 `kubectx` y `kubens`: Cambia de clúster y namespace en 1 segundo](#-1-kubectx-y-kubens--el-control-remoto-de-clústeres-y-namespaces)
-   - [🐶 `k9s`: Panel de control interactivo en tu terminal](#-2-k9s--el-panel-de-control-interactivo-en-tu-terminal)
-   - [📢 `stern`: Logs de múltiples Pods en tiempo real y a color](#-3-stern--el-megáfono-de-logs-multi-pod-en-tiempo-real)
-5. [🖥️ Paso 5: Consola Visual Open Source — Headlamp](#️-paso-5-consola-visual-open-source--headlamp)
+* [🚀 Opción 1 (Recomendada): Setup Automático en 1 Comando (`setup-lab.sh`)](#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh)
+* [🛠️ Opción 2: Instalación Manual Paso a Paso](#-opción-2-instalación-manual-paso-a-paso)
+  0. [🧱 Paso 0 (Prerrequisito): Instalar Docker y Verificar Recursos](#-paso-0-prerrequisito-instalar-docker-y-verificar-recursos)
+  1. [☸️ Paso 1: Instalar `kubectl`, Alias `k` y Autocompletado](#-paso-1-instalar-kubectl-alias-k-y-autocompletado)
+  2. [🐳 Paso 2: ¿Qué es Kind y cómo crear tu Clúster Local?](#-paso-2-qué-es-kind-y-cómo-crear-tu-clúster-local)
+  3. [🛠️ Paso 3: Personalizando tu Clúster de Kind con YAML (Multi-Nodo, Cilium y Gateway API)](#️-paso-3-personalizando-tu-clúster-de-kind-con-yaml)
+  4. [🧰 Paso 4: Kit de Supervivencia CLI (`kubectx`, `kubens`, `k9s` y `stern`)](#-paso-4-kit-de-supervivencia-cli-kubectx-kubens-k9s-y-stern)
+  5. [🖥️ Paso 5: Consola Visual Open Source — Headlamp](#️-paso-5-consola-visual-open-source--headlamp)
 
 ---
+
+## 🚀 Opción 1 (Recomendada): Setup Automático en 1 Comando (`setup-lab.sh`)
+
+¿Quieres tener todo el laboratorio listo en minutos sin crear archivos YAML ni correr comando por comando? El asistente interactivo [`setup-lab.sh`](./setup-lab.sh) crea tu clúster Kind, instala Cilium, Gateway API, LoadBalancer, `metrics-server` y Headlamp automáticamente.
+
+### 📦 ¿Qué necesitas tener instalado antes de ejecutar el script?
+Asegúrate de contar con estas **4 herramientas** (si te falta alguna, instálala primero en la [Opción 2 Manual](#-opción-2-instalación-manual-paso-a-paso) de abajo):
+
+| Herramienta | ¿Para qué la usa el script? | Verifica que esté lista |
+| :--- | :--- | :--- |
+| **Docker** (corriendo) | Motor donde corren los nodos de Kind (mín. 4 GB RAM, 2 vCPUs). | `docker info >/dev/null && echo "OK"` |
+| **Kind** | Crea, lista, recrea o elimina el clúster Kubernetes local. | `kind version` |
+| **kubectl** | Instala CRDs, parcha `metrics-server`, crea el Secret y consulta nodos/servicios. | `kubectl version --client` |
+| **Helm** | Despliega **Cilium CNI** y la consola visual **Headlamp**. | `helm version` |
+
+### ▶️ Cómo ejecutar el script
+
+**Opción A — Enlace directo (sin clonar el repositorio):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh -o /tmp/setup-lab.sh && bash /tmp/setup-lab.sh
+```
+*(Se descarga a `/tmp/setup-lab.sh` y se ejecuta con `bash` para que las preguntas interactivas funcionen correctamente).*
+
+**Opción B — Desde el repositorio clonado:**
+```bash
+git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
+cd Fundamentos-Kubernetes
+bash semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh
+```
+
+### 🤔 ¿Qué te va a preguntar el asistente?
+Puedes presionar **Enter** en cualquier pregunta para aceptar el valor recomendado por defecto:
+
+| Pregunta Interactiva | Valor por Defecto | ¿Qué configura en tu clúster? |
+| :--- | :---: | :--- |
+| **Acción si ya existen clústeres** | `1` (Crear nuevo) | Si detecta clústeres Kind previos, permite **1)** crear uno nuevo, **2)** eliminar uno o **`todos`** los existentes (`kind delete`), o **3)** recrear uno desde cero. |
+| **Nombre del clúster Kind** | `kubecafe` | Nombre de tu clúster y contexto en `kubectl`. |
+| **Número de nodos Worker** | `2` | El clúster siempre incluye **`1 control-plane`** (el cerebro de Kubernetes) más los nodos **`worker`** que elijas:<br>• **`0`**: Clúster de **1 solo nodo** (solo `control-plane`, ideal para PCs con **4 GB de RAM**).<br>• **`1`**: `1 control-plane + 1 worker` (2 nodos totales, mínimo para separar gestión de cargas).<br>• **`2` (Recomendado)**: `1 control-plane + 2 workers` (3 nodos totales, ideal para probar balanceo entre nodos, réplicas y DaemonSets de Cilium).<br>• **`3+`**: Clúster amplio (requiere **8+ GB de RAM** libres en Docker). |
+| **¿Instalar Cilium CNI + Gateway API?** | `S` (Sí) | Deshabilita `kindnet`, instala los **7 CRDs de Gateway API v1.6.3** y despliega **Cilium** con `kubeProxyReplacement=true` y `gatewayAPI.enabled=true`. |
+| **¿Configurar LoadBalancer (`IPPool` + `L2`)?** | `S` (Sí) | Inspecciona la subred de Docker (`docker network inspect kind`), te propone un rango automático (ej. `172.18.255.200–172.18.255.240`) o te deja escribir el tuyo, y aplica `CiliumLoadBalancerIPPool` + `CiliumL2AnnouncementPolicy`. |
+| **¿Instalar `metrics-server`?** | `S` (Sí) | Despliega `metrics-server` parchado con `--kubelet-insecure-tls` para que funcione `kubectl top nodes/pods` en Kind. |
+| **¿Instalar consola visual Headlamp?** | `S` (Sí) | Instala **Headlamp** via Helm expuesto como **`LoadBalancer`** (sin `NodePort` extra si Cilium LB está activo) o `NodePort`, crea el `Secret` `headlamp-admin` e imprime la URL y el **token JWT de conexión** al final. |
+
+> 💡 **Resultado esperado al finalizar:** Verás `🎉 ¡Clúster 'kubecafe' listo para KubeCafé!`, la tabla de nodos en estado **`Ready`**, el servicio `headlamp` en `kube-system` y tu **token JWT** listo para copiar.
+
+> [!TIP]
+> **🍏 Si usas macOS con Docker Desktop y quieres abrir la IP del LoadBalancer (`http://172.18.x.x`) directo en tu navegador:**  
+> En Linux funciona de forma nativa, pero en macOS Docker corre dentro de una VM. Instala y reinicia **`docker-mac-net-connect`** (o usa **OrbStack**, o `kubectl -n kube-system port-forward svc/headlamp 8080:80`):
+> ```bash
+> brew install chipmk/tap/docker-mac-net-connect
+> sudo brew services restart chipmk/tap/docker-mac-net-connect
+> ```
+
+---
+---
+
+## 🛠️ Opción 2: Instalación Manual Paso a Paso
+*(Usa esta sección únicamente si necesitas instalar `docker`, `kubectl`, `kind` o `helm` desde cero, o si prefieres crear y configurar cada componente manualmente).*
 
 ## 🧱 Paso 0 (Prerrequisito): Instalar Docker y Verificar Recursos
 
@@ -39,7 +96,7 @@ Como usaremos **Kind** (*Kubernetes in Docker*), cada nodo de nuestro clúster c
 ### 📦 Cómo instalar Docker según tu Sistema Operativo
 
 <details open>
-<summary><b>🍏 macOS (Docker Desktop, OrbStack o Colima)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🍏 macOS (Docker Desktop, OrbStack o Colima)</b></summary>
 <br>
 
 * **Opción A — Docker Desktop (Oficial):**
@@ -55,7 +112,7 @@ Como usaremos **Kind** (*Kubernetes in Docker*), cada nodo de nuestro clúster c
 </details>
 
 <details>
-<summary><b>🪟 Windows (Docker Desktop + WSL 2)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🪟 Windows (Docker Desktop + WSL 2)</b></summary>
 <br>
 
 1. Asegúrate de tener activado **WSL 2** abriendo PowerShell como Administrador:
@@ -71,7 +128,7 @@ Como usaremos **Kind** (*Kubernetes in Docker*), cada nodo de nuestro clúster c
 </details>
 
 <details>
-<summary><b>🐧 Linux (Docker Engine Oficial — Ubuntu / Debian / Fedora)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐧 Linux (Docker Engine Oficial — Ubuntu / Debian / Fedora)</b></summary>
 <br>
 
 1. Instala **Docker Engine** usando el script oficial de conveniencia o desde los repositorios oficiales ([docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)):
@@ -111,7 +168,7 @@ docker ps
 ### 💻 Cómo instalar `kubectl` según tu Sistema Operativo
 
 <details open>
-<summary><b>🍏 macOS (Homebrew o Binario Oficial)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🍏 macOS (Homebrew o Binario Oficial)</b></summary>
 <br>
 
 **Opción A — Con Homebrew (Recomendada):**
@@ -128,7 +185,7 @@ sudo mv ./kubectl /usr/local/bin/kubectl
 </details>
 
 <details>
-<summary><b>🐧 Linux (Ubuntu / Debian / Fedora / Binario Oficial)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐧 Linux (Ubuntu / Debian / Fedora / Binario Oficial)</b></summary>
 <br>
 
 **Opción A — Descarga directa del binario oficial (x86_64 / AMD64):**
@@ -151,7 +208,7 @@ sudo apt-get install -y kubectl
 </details>
 
 <details>
-<summary><b>🪟 Windows (Winget, Chocolatey o PowerShell)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🪟 Windows (Winget, Chocolatey o PowerShell)</b></summary>
 <br>
 
 Abre **PowerShell como Administrador** y ejecuta una de las siguientes opciones:
@@ -182,7 +239,7 @@ kubectl version --client
 Selecciona tu terminal y ejecuta el bloque correspondiente para dejar **el autocompletado de `kubectl` + el alias `k` con autocompletado** configurados de forma permanente:
 
 <details open>
-<summary><b>🐚 Zsh (Por defecto en macOS y muy común en Linux)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐚 Zsh (Por defecto en macOS y muy común en Linux)</b></summary>
 <br>
 
 ```zsh
@@ -201,7 +258,7 @@ source ~/.zshrc
 </details>
 
 <details>
-<summary><b>🐚 Bash (Por defecto en Linux Ubuntu / Debian / WSL / Git Bash)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐚 Bash (Por defecto en Linux Ubuntu / Debian / WSL / Git Bash)</b></summary>
 <br>
 
 1. Asegúrate de tener instalado el paquete `bash-completion` (en Linux):
@@ -224,7 +281,7 @@ source ~/.bashrc
 </details>
 
 <details>
-<summary><b>🪟 PowerShell (Windows)</b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🪟 PowerShell (Windows)</b></summary>
 <br>
 
 Ejecuta en PowerShell para agregar el alias `k` y el autocompletado a tu perfil (`$PROFILE`):
@@ -287,7 +344,7 @@ kind delete cluster --name cnm-lab
 Por defecto, Kind crea un solo servidor que hace de jefe (*Control Plane*) y obrero (*Worker*) al mismo tiempo. En esta carpeta tienes plantillas YAML para crear clústeres como en el mundo real:
 
 <details>
-<summary><b>📄 1. Clúster Multi-Nodo Estándar (1 Cerebro + 2 Obreros) — <code>kind-multinode.yaml</code></b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📄 1. Clúster Multi-Nodo Estándar (1 Cerebro + 2 Obreros) — <code>kind-multinode.yaml</code></b></summary>
 <br>
 
 Ideal para ver cómo Kubernetes reparte tus Pods en distintos servidores usando el CNI estándar de Kind (`kindnet`). Funciona directamente de la caja sin pasos adicionales:
@@ -311,7 +368,7 @@ kind create cluster --name cnm-multinodo --config semana-01-arquitectura/0.prepa
 </details>
 
 <details>
-<summary><b>🐝 2. Clúster Multi-Nodo con Cilium CNI (1 Cerebro + 2 Obreros) — <code>kind-cilium.yaml</code></b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐝 2. Clúster Multi-Nodo con Cilium CNI (1 Cerebro + 2 Obreros) — <code>kind-cilium.yaml</code></b></summary>
 <br>
 
 **Cilium** es un plugin de red (CNI) de última generación impulsado por **eBPF** (tecnología que inyecta programas seguros directamente en el kernel de Linux sin tocar el código fuente). Proporciona conectividad de red de altísimo rendimiento, seguridad avanzada y observabilidad profunda para tus Pods.
@@ -392,7 +449,7 @@ kubectl get nodes
 </details>
 
 <details>
-<summary><b>🌐 3. Clúster listo para Gateway API / Ingress (Puertos 80 y 443 abiertos) — <code>kind-gateway.yaml</code></b></summary>
+<summary><img src="../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🌐 3. Clúster listo para Gateway API / Ingress (Puertos 80 y 443 abiertos) — <code>kind-gateway.yaml</code></b></summary>
 <br>
 
 Ideal para la **Semana 3 (Redes con Gateway API)**. Conecta los puertos `80` y `443` de tu computador directamente con el clúster para exponer tus `Gateway` y `HTTPRoute` en el navegador sin usar `port-forward`:

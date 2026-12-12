@@ -1,0 +1,21 @@
+# Reto 04: apiVersion era v1 y template/containers estaban fuera de su jerarquía.
+# Se corrigió a apps/v1 y se anidaron template y containers correctamente dentro de spec.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-04-estructura
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pagos
+  template:
+    metadata:
+      labels:
+        app: pagos
+    spec:
+      containers:
+        - name: servicio-pagos
+          image: nginx:alpine
+          ports:
+            - containerPort: 80

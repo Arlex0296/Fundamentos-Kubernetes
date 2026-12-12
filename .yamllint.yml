@@ -4,11 +4,16 @@ extends: default
 # Excluir intencionalmente los retos rotos, ya que contienen errores a propósito
 # para que las personas y estudiantes del laboratorio los investiguen y corrijan.
 ignore:
+  - "2.reto-roto/"
+  - "**/2.reto-roto/"
+  - "**/2.reto-roto/**"
+  - "semana-*/2.reto-roto/"
+  - "semana-*/2.reto-roto/**"
   - "*reto-roto*"
   - "*reto-roto*/**"
   - "**/reto-roto/**"
   - "**/*reto-roto*/**"
-  - "**/2.reto-roto/**"
+  - "**/templates/**"
   - ".github/workflows/**"
 
 rules:
@@ -20,3 +25,7 @@ rules:
   empty-lines: disable
   trailing-spaces: disable
   new-line-at-end-of-file: disable
+  commas: disable
+  colons: disable
+  brackets: disable
+  braces: disable

@@ -1,0 +1,33 @@
+# Reto 04: RBAC con permisos insuficientes
+# Solución: el Role daba permiso para crear configmaps, que el auditor no necesita, y no le
+# dejaba leer pods. Ahora el Role da solo get y list sobre pods (mínimo privilegio).
+# El ServiceAccount y el RoleBinding ya estaban bien enlazados y no los cambié.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: auditor-reto-04
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: auditor-pods-role
+  namespace: default
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: auditor-pods-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: auditor-reto-04
+    namespace: default
+roleRef:
+  kind: Role
+  name: auditor-pods-role
+  apiGroup: rbac.authorization.k8s.io

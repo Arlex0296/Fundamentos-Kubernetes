@@ -1,0 +1,55 @@
+name: "🏆 Registrar Bonus de Comunidad (+250 XP ➔ 1,000 XP)"
+description: "Envía tu Video Demo, Post en LinkedIn/Redes, Peer Review o PR de mejora para sumar XP hacia Almirante K8s."
+title: "[Bonus Comunidad]: "
+labels: ["bonus-comunidad"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🏆 ¡Suma hasta `+250 XP` hacia el rango `🏆 Almirante K8s (1,000 XP)`!
+        Pega los enlaces de tus aportes de comunidad. Nuestro bot validará los dominios, actualizará tu archivo `comunidad-bonus.json` y recalculará tu puntaje automáticamente en **`ASISTENTES.md`**.
+
+  - type: input
+    id: github_user
+    attributes:
+      label: "1️⃣ 👤 Tu usuario de GitHub (opcional si eres el autor del Issue)"
+      description: "Se usará tu usuario de GitHub con el que abres este Issue (o indícalo aquí sin @)."
+      placeholder: "Ej: edwinbermudez91"
+    validations:
+      required: false
+
+  - type: input
+    id: video_demo_url
+    attributes:
+      label: "2️⃣ 🎬 URL de Video Demo Completo (+100 XP)"
+      description: "Enlace público en YouTube, LinkedIn, Loom o Vimeo mostrando tu KubeCafé Express funcionando (Kind + Helm + Argo CD)."
+      placeholder: "https://www.youtube.com/watch?v=..."
+    validations:
+      required: false
+
+  - type: input
+    id: social_post_url
+    attributes:
+      label: "3️⃣ 📣 URL de Publicación en LinkedIn / X / Instagram (+50 XP)"
+      description: "Enlace a tu post compartiendo tu logro o aprendizaje del workshop con #CloudNativeMedellin."
+      placeholder: "https://www.linkedin.com/posts/..."
+    validations:
+      required: false
+
+  - type: input
+    id: peer_review_url
+    attributes:
+      label: "4️⃣ 🤝 URL de Peer Review o Ayuda en Issue/PR (+50 XP)"
+      description: "Enlace a un Issue o Pull Request en Fundamentos-Kubernetes donde ayudaste o revisaste a un compañero."
+      placeholder: "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/pull/..."
+    validations:
+      required: false
+
+  - type: input
+    id: contribucion_pr_url
+    attributes:
+      label: "5️⃣ 🛠️ URL de Pull Request de Mejora al Workshop (+50 XP)"
+      description: "Enlace a tu PR en Fundamentos-Kubernetes aportando una mejora de guía, fix, test o laboratorio."
+      placeholder: "https://github.com/edwinbermudez91/Fundamentos-Kubernetes/pull/..."
+    validations:
+      required: false

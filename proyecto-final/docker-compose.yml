@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kubecafe
+      POSTGRES_USER: kubecafe
+      POSTGRES_PASSWORD: kubecafe-db-pass
+    volumes:
+      - kubecafe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kubecafe -d kubecafe"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kubecafe-caja:
+    build: ./app/caja
+    image: kubecafe-caja:1.0.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: kubecafe
+      DB_USER: kubecafe
+      DB_PASSWORD: kubecafe-db-pass
+      API_KEY: kubecafe-dev-key
+      INTERNAL_API_KEY: kubecafe-internal-dev-key
+      CAFE_NAME: "${CAFE_NAME:-KubeCafé Express (Docker Compose)}"
+      CITY: "${CITY:-Medellín}"
+      OWNER_GITHUB: "${OWNER_GITHUB:-edwinbermudez91}"
+      OWNER_NAME: "${OWNER_NAME:-Participante KubeCafé}"
+      OWNER_ROLE: "${OWNER_ROLE:-Tripulante Cloud Native}"
+      OWNER_RANK: "${OWNER_RANK:-⚓ Aspirante a Capitán K8s}"
+      OWNER_XP: "${OWNER_XP:-10}"
+      OWNER_MOTIVATION: "${OWNER_MOTIVATION:-Dominar Docker, Kubernetes y GitOps con proyectos reales.}"
+      COMPLETED_WEEKS: "${COMPLETED_WEEKS:-}"
+      SIGNATURE_DRINK: "${SIGNATURE_DRINK:-Tinto Especial}"
+    ports:
+      - "8000:8000"
+
+  kubecafe-barista:
+    build: ./app/barista
+    image: kubecafe-barista:1.0.0
+    depends_on:
+      - kubecafe-caja
+    environment:
+      CAJA_URL: "http://kubecafe-caja:8000"
+      INTERNAL_API_KEY: kubecafe-internal-dev-key
+      PREP_SECONDS: "3"
+
+  kubecafe-mostrador:
+    build: ./app/mostrador
+    image: kubecafe-mostrador:1.0.0
+    depends_on:
+      - kubecafe-caja
+    environment:
+      API_KEY: kubecafe-dev-key
+    ports:
+      - "8080:8080"
+
+volumes:
+  kubecafe_pgdata:

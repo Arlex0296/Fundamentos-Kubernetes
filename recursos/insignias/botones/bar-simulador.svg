@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="243" height="28" role="img" aria-label="PROBAR EN VIVO: SIMULADOR KUBECAFÉ">
+  <defs>
+    <clipPath id="r"><rect width="243" height="28" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="106" height="28" fill="#0F172A"/>
+    <rect x="106" width="137" height="28" fill="#2563EB"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="53.0" y="17.9">PROBAR EN VIVO</text>
+    <text x="174.5" y="17.9">SIMULADOR KUBECAFÉ</text>
+  </g>
+</svg>

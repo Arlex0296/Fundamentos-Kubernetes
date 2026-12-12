@@ -1,0 +1,161 @@
+name: 🏆 Procesar Bonus de Comunidad (Formulario Visual)
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: bonus-comunidad-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  procesar-bonus:
+    name: Validar URLs y Actualizar comunidad-bonus.json
+    if: contains(github.event.issue.labels.*.name, 'bonus-comunidad')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: 🛠️ Validar enlaces, actualizar comunidad-bonus.json y sincronizar ranking
+        id: bonus
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const {
+              cleanGithubUser,
+              discoverOfficialChallenges,
+              evaluateUserProgress,
+              sanitizeUrlForMarkdown
+            } = require('./scripts/generar-asistentes.js');
+
+            const issue = context.payload.issue;
+            const authorUser = cleanGithubUser(issue.user.login);
+            const body = issue.body || '';
+
+            function extractField(labelFragment) {
+              const regex = new RegExp(`###[^\\n]*${labelFragment}[^\\n]*\\n+([\\s\\S]*?)(?=\\n###|$)`, 'i');
+              const match = body.match(regex);
+              if (!match) return '';
+              const val = match[1].trim();
+              return val === '_No response_' ? '' : val;
+            }
+
+            const rawInputUser = extractField('Tu usuario de GitHub');
+            const cleanInputUser = cleanGithubUser(rawInputUser);
+            const user = cleanInputUser && cleanInputUser.toLowerCase() === authorUser.toLowerCase()
+              ? cleanInputUser
+              : authorUser;
+
+            if (!user || !/^[A-Za-z0-9-]+$/.test(user)) {
+              core.setFailed(`Usuario de GitHub inválido: ${user}`);
+              return;
+            }
+
+            const rawVideo = extractField('Video Demo');
+            const rawSocial = extractField('Publicación en LinkedIn');
+            const rawPeer = extractField('Peer Review');
+            const rawPr = extractField('Pull Request de Mejora');
+
+            const videoUrl = sanitizeUrlForMarkdown(rawVideo, ['youtube.com', 'youtu.be', 'linkedin.com', 'loom.com', 'vimeo.com']);
+            const socialUrl = sanitizeUrlForMarkdown(rawSocial, ['linkedin.com', 'x.com', 'twitter.com', 'instagram.com']);
+            const peerUrl = sanitizeUrlForMarkdown(rawPeer, ['github.com']);
+            const prUrl = sanitizeUrlForMarkdown(rawPr, ['github.com']);
+
+            if (!videoUrl && !socialUrl && !peerUrl && !prUrl) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `⚠️ Hola @${authorUser}, no se encontró ninguna URL válida en el formulario. Revisa que los enlaces pertenezcan a los dominios permitidos (YouTube, LinkedIn, Loom, Vimeo, X, Instagram o GitHub).`
+              });
+              core.setFailed('Sin URLs válidas de bonus.');
+              return;
+            }
+
+            const solBaseDir = path.join('aportes-comunidad', 'soluciones-retos');
+            fs.mkdirSync(solBaseDir, { recursive: true });
+            const existingDirs = fs.readdirSync(solBaseDir, { withFileTypes: true });
+            const foundUserDir = existingDirs.find(d => d.isDirectory() && d.name.toLowerCase() === user.toLowerCase());
+            const userFolderName = foundUserDir ? foundUserDir.name : user;
+            const userDirPath = path.join(solBaseDir, userFolderName);
+            const pfDirPath = path.join(userDirPath, 'proyecto-final');
+            const targetDir = fs.existsSync(pfDirPath) ? pfDirPath : userDirPath;
+            fs.mkdirSync(targetDir, { recursive: true });
+
+            const bonusPath = path.join(targetDir, 'comunidad-bonus.json');
+            let bonusData = {
+              video_demo_url: '',
+              social_post_url: '',
+              peer_review_url: '',
+              contribucion_pr_url: ''
+            };
+            if (fs.existsSync(bonusPath)) {
+              try {
+                const prev = JSON.parse(fs.readFileSync(bonusPath, 'utf8'));
+                if (prev && typeof prev === 'object') bonusData = { ...bonusData, ...prev };
+              } catch {}
+            }
+
+            if (videoUrl) bonusData.video_demo_url = videoUrl;
+            if (socialUrl) bonusData.social_post_url = socialUrl;
+            if (peerUrl) bonusData.peer_review_url = peerUrl;
+            if (prUrl) bonusData.contribucion_pr_url = prUrl;
+
+            fs.writeFileSync(bonusPath, JSON.stringify(bonusData, null, 2) + '\n', 'utf8');
+
+            const official = discoverOfficialChallenges();
+            const evalRes = evaluateUserProgress(user, official);
+            core.setOutput('user', user);
+            core.setOutput('xp', String(evalRes.points || 10));
+            core.setOutput('rango', evalRes.rango || '⛵ Marinero');
+
+      - name: 🔄 Regenerar ASISTENTES.md, README.md y Portafolios
+        run: node scripts/generar-asistentes.js
+
+      - name: 💾 Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add aportes-comunidad/soluciones-retos/ ASISTENTES.md README.md recursos/insignias/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(bonus): actualizar comunidad-bonus.json y XP de @${GH_USER} [skip ci]"
+            git pull --rebase origin "${DEFAULT_BRANCH}"
+            git push origin "HEAD:${DEFAULT_BRANCH}"
+          fi
+        env:
+          GH_USER: ${{ steps.bonus.outputs.user }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+      - name: 🎉 Confirmar XP actualizado y cerrar Issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          GH_USER: ${{ steps.bonus.outputs.user }}
+          XP: ${{ steps.bonus.outputs.xp }}
+          RANGO: ${{ steps.bonus.outputs.rango }}
+        with:
+          script: |
+            const user = process.env.GH_USER;
+            const xp = process.env.XP;
+            const rango = process.env.RANGO;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: `🏆 **¡Bonus de comunidad registrado para @${user}!**\n\n- **Rango actual:** ${rango}\n- **Puntaje actualizado:** 💎 **${xp} XP**\n\n👉 [Ver Tabla de Posiciones en ASISTENTES.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/ASISTENTES.md)`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              state: 'closed'
+            });

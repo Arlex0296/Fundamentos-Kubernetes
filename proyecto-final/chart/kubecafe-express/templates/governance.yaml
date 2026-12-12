@@ -1,0 +1,31 @@
+{{- if .Values.governance.enabled }}
+# ResourceQuota: limita el consumo total agregado de Pods, CPU y memoria en el namespace
+# para evitar que un despliegue o escalado descontrolado agote los recursos del clúster.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: {{ .Release.Name }}-quota
+spec:
+  hard:
+    pods: {{ .Values.governance.quota.pods | quote }}
+    requests.cpu: {{ .Values.governance.quota.requestsCpu | quote }}
+    requests.memory: {{ .Values.governance.quota.requestsMemory | quote }}
+    limits.cpu: {{ .Values.governance.quota.limitsCpu | quote }}
+    limits.memory: {{ .Values.governance.quota.limitsMemory | quote }}
+---
+# LimitRange: asigna requests y limits por defecto a contenedores que no los declaren
+# (ej. Pods de prueba como helm test o kubectl run), evitando que ResourceQuota los rechace.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: {{ .Release.Name }}-limitrange
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 25m
+        memory: 32Mi
+      default:
+        cpu: 200m
+        memory: 128Mi
+{{- end }}

@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ .Release.Name }}-test-connection"
+  labels:
+    app: kubecafe-test
+    release: {{ .Release.Name }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  serviceAccountName: kubecafe-app-sa
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: wget
+      image: busybox:1.36
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      command:
+        - sh
+        - -c
+        - |
+          wget -qO- http://kubecafe-caja:{{ .Values.caja.servicePort }}/ready && \
+          wget -qO- http://kubecafe-caja:{{ .Values.caja.servicePort }}/metrics | grep -q kubecafe_db_up && \
+          wget -qO- http://kubecafe-mostrador:{{ .Values.mostrador.servicePort }}/api/inspection | grep -q non_root
+  restartPolicy: Never
