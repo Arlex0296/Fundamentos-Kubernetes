@@ -75,6 +75,16 @@
     "motivacion": "Aprender de la comunidad de Cloud Native Medellín."
   },
   {
+    "github": "burbinagomez",
+    "nombre": "Brayan Urbina",
+    "rol": "Desarrollador fullstack",
+    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
+    "redes": [],
+    "rango": "⚓ Capitán K8s",
+    "puntos": 400,
+    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
+  },
+  {
     "github": "juanjosegonzalezrosales",
     "nombre": "Juan José González Rosales",
     "rol": "Desarrollador Jr",
@@ -83,16 +93,6 @@
     "rango": "⚓ Capitán K8s",
     "puntos": 390,
     "motivacion": "Aprender sobre contenedores y kubernetes con el ánimo de crecer profesionalmente."
-  },
-  {
-    "github": "burbinagomez",
-    "nombre": "Brayan Urbina",
-    "rol": "Desarrollador fullstack",
-    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 340,
-    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
   },
   {
     "github": "RAVILA28",

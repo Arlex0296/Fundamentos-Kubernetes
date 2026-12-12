@@ -345,21 +345,21 @@
     </td>
     <td align="center" width="165">
       <b>🏅 #4</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Portafolio de Brayan Urbina (@burbinagomez)">
+        <img src="https://github.com/burbinagomez.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <b>Brayan Urbina</b>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+    <td align="center" width="165">
+      <b>🏅 #5</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Portafolio de Juan José González Rosales (@juanjosegonzalezrosales)">
         <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
       </a><br/>
       <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
-    </td>
-    <td align="center" width="165">
-      <b>🏅 #5</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Portafolio de Brayan Urbina (@burbinagomez)">
-        <img src="https://github.com/burbinagomez.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <b>Brayan Urbina</b>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>340 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
   <tr>
@@ -855,20 +855,20 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 400 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 390 XP">
         <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <sub><b>Juan José</b></sub>
       </a><br/>
       <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 340 XP">
-        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
-        <sub><b>Brayan Urbina</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>340 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 330 XP">
