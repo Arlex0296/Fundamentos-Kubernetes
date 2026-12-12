@@ -85,6 +85,16 @@
     "motivacion": "Aprender sobre contenedores y kubernetes con el ánimo de crecer profesionalmente."
   },
   {
+    "github": "burbinagomez",
+    "nombre": "Brayan Urbina",
+    "rol": "Desarrollador fullstack",
+    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
+    "redes": [],
+    "rango": "🧭 Timonel K8s",
+    "puntos": 340,
+    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
+  },
+  {
     "github": "RAVILA28",
     "nombre": "Fernando Avila",
     "rol": "DevOps",
@@ -113,16 +123,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 330,
     "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
-  },
-  {
-    "github": "burbinagomez",
-    "nombre": "Brayan Urbina",
-    "rol": "Desarrollador fullstack",
-    "linkedin": "https://www.linkedin.com/in/burbina-developer/",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 330,
-    "motivacion": "Quiero poder entender mas como funciona kubernetes, y no solo administrarlo si no tambien poder configurarlo desde 0 hasta produccion y poder lanzar mi propio idp en k8s."
   },
   {
     "github": "santiagoalex",
