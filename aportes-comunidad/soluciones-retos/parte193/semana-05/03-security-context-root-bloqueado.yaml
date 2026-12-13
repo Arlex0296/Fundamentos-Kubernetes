@@ -1,0 +1,17 @@
+# ✅ Reto 03 RESUELTO: runAsNonRoot bloquea imagen que arranca como root
+# Error: el securityContext exige runAsNonRoot, pero la imagen nginx estándar arranca
+# como root (UID 0), así que Kubernetes no la dejaba iniciar (CreateContainerConfigError).
+# Solución: usar 'nginxinc/nginx-unprivileged', que corre como UID 101 y escucha en el 8080.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-03-nonroot
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 101
+  containers:
+    - name: web
+      image: nginxinc/nginx-unprivileged:alpine
+      ports:
+        - containerPort: 8080

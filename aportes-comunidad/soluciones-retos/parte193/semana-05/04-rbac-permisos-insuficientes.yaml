@@ -1,0 +1,34 @@
+# ✅ Reto 04 RESUELTO: RBAC con permisos insuficientes
+# Error: el Role daba permiso sobre otro recurso y con un verbo distinto al que necesita
+# el auditor, así que 'auditor-reto-04' recibía Forbidden al listar Pods.
+# Solución: el Role ahora permite 'get' y 'list' sobre 'pods' (solo lectura).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: auditor-reto-04
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: auditor-pods-role
+  namespace: default
+rules:
+
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: auditor-pods-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: auditor-reto-04
+    namespace: default
+roleRef:
+  kind: Role
+  name: auditor-pods-role
+  apiGroup: rbac.authorization.k8s.io
