@@ -221,4 +221,7 @@ tags
 ### GitHub Codespaces / Dev Containers ###
 .devcontainer/devcontainer-lock.json
 
+### Agentes y skills locales ###
+.agents/
+
 # End of https://www.toptal.com/developers/gitignore/api/python,vim,visualstudiocode
