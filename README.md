@@ -79,7 +79,7 @@
     <td valign="top">
       • <a href="#mapa-de-ruta"><b>Mapa de Ruta del Curso</b></a><br>
       • <a href="#directorio-visual">Explorador Visual del Repo</a><br>
-      • <a href="#grabaciones-youtube"><b>Grabaciones en YouTube (12 Sesiones)</b></a><br>
+      • <a href="#grabaciones-youtube"><b>Grabaciones en YouTube (13 Sesiones)</b></a><br>
       • <a href="./recursos/como-sincronizar-tu-fork.md">Cómo Sincronizar tu Fork</a><br>
       • <a href="./recursos/faq.md">Preguntas Frecuentes (FAQ)</a><br>
       • <a href="https://ocgroups.dev/cncf/group/2majk4r">Únete al Capítulo CNCF Medellín</a>
@@ -93,7 +93,7 @@
 > ### 🧭 Recursos Principales del Workshop
 > | 🇨🇴 Comunidad Oficial CNCF | 📺 Grabaciones en Vivo | 🧪 Laboratorios en Navegador | ☕ Simulador KubeCafé |
 > | :--- | :--- | :--- | :--- |
-> | [![Comunidad CNCF](./recursos/insignias/botones/soc-cncf.svg)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](./recursos/insignias/botones/btn-yt-12sesiones.svg)](#grabaciones-youtube)<br>[**Ver las 12 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](./recursos/insignias/botones/cta-iximiuz.svg)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](./recursos/insignias/botones/cta-simulador.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
+> | [![Comunidad CNCF](./recursos/insignias/botones/soc-cncf.svg)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](./recursos/insignias/botones/btn-yt-13sesiones.svg)](#grabaciones-youtube)<br>[**Ver las 13 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](./recursos/insignias/botones/cta-iximiuz.svg)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](./recursos/insignias/botones/cta-simulador.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
 
 > [!TIP]
 > ### ⚡ ¿Practicas en Local? Crea tu Clúster Kind + Cilium + Headlamp en 1 Comando
@@ -507,7 +507,7 @@ flowchart LR
   4. Puente hacia Kubernetes: cargar tu imagen local dentro de un clúster **Kind**.
 * 💥 **Los 5 Retos Rotos ([`semana-00-fundamentos-docker/2.reto-roto`](./semana-00-fundamentos-docker/2.reto-roto)):**
   `01-dockerfile-roto` • `02-variable-entorno-faltante` • `03-contenedor-como-root` • `04-dockerignore-y-archivos-secretos` • `05-puerto-y-host-desalineado`
-* 🚀 [**Entrar a la Semana 00**](./semana-00-fundamentos-docker) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | 📺 [**Sesión 1**](https://www.youtube.com/watch?v=cHJLdvLTKGo) · [**Sesión 2**](https://www.youtube.com/watch?v=z2V8XDht4bI)
+* 🚀 [**Entrar a la Semana 00**](./semana-00-fundamentos-docker) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | 📺 [**Sesión 1**](https://www.youtube.com/watch?v=cHJLdvLTKGo) · [**Sesión 2**](https://www.youtube.com/watch?v=fATTA7wIA7Q&t=3294s)
 </details>
 
 <details>
@@ -618,7 +618,7 @@ flowchart LR
   5. Pruebas automatizadas con `helm test` (`templates/tests/test-connection.yaml`).
 * 💥 **Los 6 Retos Rotos ([`semana-06-helm/2.reto-roto`](./semana-06-helm/2.reto-roto)):**
   `01-chart-metadata-roto` • `02-template-values-roto` • `03-template-indentacion-nindent` • `04-service-port-mismatch` • `05-helm-hook-test-roto` *(interactivo `helm test`)* • `06-helm-cli-upgrade-rollback` *(interactivo CLI)*
-* 🚀 [**Entrar a la Semana 06**](./semana-06-helm) | 🧪 [**Ir a los Ejemplos**](./semana-06-helm/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+60 XP)**](./semana-06-helm/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf) | 🎮 [**Simulador: Flujo 6 (Helm Rollback)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+* 🚀 [**Entrar a la Semana 06**](./semana-06-helm) | 🧪 [**Ir a los Ejemplos**](./semana-06-helm/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+60 XP)**](./semana-06-helm/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf) | 🎮 [**Simulador: Flujo 6 (Helm Rollback)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) | 📺 [**Sesión 13**](https://www.youtube.com/watch?v=1aWNE55lKvY)
 </details>
 
 <details open>
@@ -647,7 +647,7 @@ flowchart LR
 | **Guía GitHub** | ¿Cómo hacer un Pull Request en GitHub? | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=F3Mn3HN5GVk) | `2026-10-29` |
 | **Guía Retos** | ¿Cómo subir los retos del repositorio? | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=EFtqCSYzgLI) | `2026-11-18` |
 | **Semana 00** | Sesión 1 · Docker sin Rodeos: Empaqueta, Ejecuta y Despliega | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=cHJLdvLTKGo) | `2026-10-28` |
-| **Semana 00** | Sesión 2 · Taller práctico de Docker: Contenedores sin rodeos | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=z2V8XDht4bI) | `2026-11-04` |
+| **Semana 00** | Sesión 2 · Taller práctico de Docker: Contenedores sin rodeos | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=fATTA7wIA7Q&t=3294s) | `2026-11-04` |
 | **Semana 01** | Sesión 3 · El Cerebro y los Músculos: Arquitectura de Kubernetes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=3lkGAh3rKUw) | `2026-11-04` |
 | **Semana 01** | Sesión 4 · Laboratorio de Pods: Despliega, Rompe y Aprende a Reparar | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=2kYy6mSASio) | `2026-11-06` |
 | **Semana 02** | Sesión 5 · La Cafetería Inmortal: Deployments, Réplicas y Auto-Curación | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=TZwMY8Ywbxo) | `2026-11-12` |
@@ -658,6 +658,7 @@ flowchart LR
 | **Semana 04** | Sesión 10 · Bodega con Memoria, Control de Calidad y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=8zVfXdADOSo) | `2026-11-27` |
 | **Semana 05** | Sesión 11 · Control de Calidad y Seguridad: Probes, Resources y RBAC | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=EthMG36cRjI) | `2026-12-02` |
 | **Semana 05** | Sesión 12 · Laboratorio Práctico: Probes, LimitRange, RBAC y NetworkPolicy | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=2JwMDekDTnw) | `2026-12-04` |
+| **Semana 06** | Sesión 13 · Empaquetado y Despliegues con Helm | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=1aWNE55lKvY) | `Dic 2026` |
 
 </details>
 
