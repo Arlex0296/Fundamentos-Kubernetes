@@ -118,10 +118,19 @@ function isValidGithubUsername(username) {
   return /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/.test(username);
 }
 
+function stripHtmlTags(str) {
+  let prev;
+  let curr = str;
+  do {
+    prev = curr;
+    curr = curr.replace(/<[^>]*>?/g, '');
+  } while (curr !== prev);
+  return curr.replace(/[<>]/g, '');
+}
+
 function sanitizeText(str) {
   if (!str || typeof str !== 'string') return '';
-  return str
-    .replace(/<[^>]*>?/g, '')
+  return stripHtmlTags(str)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
@@ -209,36 +218,44 @@ function parseExtraSocialLinks(input) {
     .filter(Boolean);
 }
 
+function hasUrlHost(rawUrl, domains) {
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    return domains.some(d => host === d || host.endsWith(`.${d}`));
+  } catch {
+    return false;
+  }
+}
+
 function buildSocialBadge(url) {
-  const lower = url.toLowerCase();
-  if (lower.includes('x.com/') || lower.includes('twitter.com/')) {
+  if (hasUrlHost(url, ['x.com', 'twitter.com'])) {
     return `[![X](https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white)](${url})`;
   }
-  if (lower.includes('instagram.com/')) {
+  if (hasUrlHost(url, ['instagram.com'])) {
     return `[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](${url})`;
   }
-  if (lower.includes('youtube.com/') || lower.includes('youtu.be/')) {
+  if (hasUrlHost(url, ['youtube.com', 'youtu.be'])) {
     return `[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](${url})`;
   }
-  if (lower.includes('dev.to/')) {
+  if (hasUrlHost(url, ['dev.to'])) {
     return `[![Dev.to](https://img.shields.io/badge/dev.to-0A0A0A?style=flat-square&logo=devdotto&logoColor=white)](${url})`;
   }
-  if (lower.includes('medium.com/')) {
+  if (hasUrlHost(url, ['medium.com'])) {
     return `[![Medium](https://img.shields.io/badge/Medium-12100E?style=flat-square&logo=medium&logoColor=white)](${url})`;
   }
-  if (lower.includes('gitlab.com/')) {
+  if (hasUrlHost(url, ['gitlab.com'])) {
     return `[![GitLab](https://img.shields.io/badge/GitLab-FC6D26?style=flat-square&logo=gitlab&logoColor=white)](${url})`;
   }
-  if (lower.includes('twitch.tv/')) {
+  if (hasUrlHost(url, ['twitch.tv'])) {
     return `[![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=flat-square&logo=twitch&logoColor=white)](${url})`;
   }
-  if (lower.includes('facebook.com/')) {
+  if (hasUrlHost(url, ['facebook.com'])) {
     return `[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white)](${url})`;
   }
-  if (lower.includes('tiktok.com/')) {
+  if (hasUrlHost(url, ['tiktok.com'])) {
     return `[![TikTok](https://img.shields.io/badge/TikTok-000000?style=flat-square&logo=tiktok&logoColor=white)](${url})`;
   }
-  if (lower.includes('bsky.app/')) {
+  if (hasUrlHost(url, ['bsky.app'])) {
     return `[![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?style=flat-square&logo=bluesky&logoColor=white)](${url})`;
   }
   return `[![Web](https://img.shields.io/badge/Web-4285F4?style=flat-square&logo=google-chrome&logoColor=white)](${url})`;
@@ -1769,14 +1786,13 @@ ${share.shareMessage}
 }
 
 function formatExtraSocialLink(url) {
-  const lower = url.toLowerCase();
-  if (lower.includes('x.com') || lower.includes('twitter.com')) {
+  if (hasUrlHost(url, ['x.com', 'twitter.com'])) {
     return `<a href="${url}"><img src="./recursos/insignias/botones/icon-x.svg" width="15" height="15" alt="X"/> X</a>`;
   }
-  if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
+  if (hasUrlHost(url, ['youtube.com', 'youtu.be'])) {
     return `<a href="${url}"><img src="./recursos/insignias/botones/icon-youtube.svg" width="15" height="15" alt="YouTube"/> YouTube</a>`;
   }
-  if (lower.includes('instagram.com')) {
+  if (hasUrlHost(url, ['instagram.com'])) {
     return `<a href="${url}"><img src="./recursos/insignias/botones/icon-instagram.svg" width="15" height="15" alt="Instagram"/> Instagram</a>`;
   }
   return `<a href="${url}">🌐 Web</a>`;
@@ -1894,7 +1910,7 @@ function buildReadmeMosaicSection(students, instructorsList = []) {
   if (instructorsList && instructorsList.length > 0) {
     const instCells = instructorsList.map(inst => {
       const user = cleanGithubUser(inst.github);
-      const fullName = (inst.nombre || user).replace(/<[^>]*>/g, '').trim();
+      const fullName = stripHtmlTags(inst.nombre || user).trim();
       const parts = fullName.split(/\s+/);
       const shortName = parts.length > 2 ? `${parts[0]} ${parts[1]}` : fullName;
       const isCaptain = user.toLowerCase() === 'edwinbermudez91';

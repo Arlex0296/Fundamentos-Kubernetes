@@ -236,12 +236,18 @@
       return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
     }
     function getSocialType(url) {
-      const l = url.toLowerCase();
-      if (l.includes('linkedin.com')) return 'linkedin';
-      if (l.includes('github.com')) return 'github';
-      if (l.includes('x.com') || l.includes('twitter.com')) return 'x';
-      if (l.includes('instagram.com')) return 'instagram';
-      if (l.includes('youtube.com')) return 'youtube';
+      let host = '';
+      try {
+        host = new URL(url).hostname.toLowerCase();
+      } catch {
+        return 'web';
+      }
+      const matches = (...domains) => domains.some(d => host === d || host.endsWith(`.${d}`));
+      if (matches('linkedin.com')) return 'linkedin';
+      if (matches('github.com')) return 'github';
+      if (matches('x.com', 'twitter.com')) return 'x';
+      if (matches('instagram.com')) return 'instagram';
+      if (matches('youtube.com', 'youtu.be')) return 'youtube';
       return 'web';
     }
     const personalSocials = [
