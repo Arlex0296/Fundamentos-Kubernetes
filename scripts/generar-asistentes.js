@@ -179,13 +179,7 @@ function cleanLinkedin(url) {
     return '';
   }
   if (!/^https?:\/\//i.test(trimmed)) {
-    if (trimmed.startsWith('www.linkedin.com') || trimmed.startsWith('linkedin.com')) {
-      trimmed = 'https://' + trimmed;
-    } else if (!trimmed.includes('/')) {
-      trimmed = `https://www.linkedin.com/in/${trimmed}`;
-    } else {
-      trimmed = 'https://' + trimmed;
-    }
+    trimmed = trimmed.includes('/') ? `https://${trimmed}` : `https://www.linkedin.com/in/${trimmed}`;
   }
   return sanitizeUrlForMarkdown(trimmed, ['linkedin.com']);
 }
