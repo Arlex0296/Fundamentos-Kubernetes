@@ -507,7 +507,7 @@ flowchart LR
   4. Puente hacia Kubernetes: cargar tu imagen local dentro de un clúster **Kind**.
 * 💥 **Los 5 Retos Rotos ([`semana-00-fundamentos-docker/2.reto-roto`](./semana-00-fundamentos-docker/2.reto-roto)):**
   `01-dockerfile-roto` • `02-variable-entorno-faltante` • `03-contenedor-como-root` • `04-dockerignore-y-archivos-secretos` • `05-puerto-y-host-desalineado`
-* 🚀 [**Entrar a la Semana 00**](./semana-00-fundamentos-docker) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | 📺 [**Sesión 1**](https://www.youtube.com/watch?v=cHJLdvLTKGo) · [**Sesión 2**](https://www.youtube.com/watch?v=fATTA7wIA7Q&t=3294s)
+* 🚀 [**Entrar a la Semana 00**](./semana-00-fundamentos-docker) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/0.Fundamentos-Docker.pdf) | 📺 [**Sesión 1**](https://www.youtube.com/watch?v=kcOfQfzBeLI) · [**Sesión 2**](https://www.youtube.com/watch?v=fATTA7wIA7Q&t=3294s)
 </details>
 
 <details>
@@ -526,7 +526,7 @@ flowchart LR
   7. [`07-pod-observabilidad-metricas-logs.yaml`](./semana-01-arquitectura/1.ejemplos/07-pod-observabilidad-metricas-logs.yaml) — Métricas Prometheus y Logs JSON (`pod-observabilidad-kubecafe`).
 * 💥 **Los 4 Retos Rotos ([`semana-01-arquitectura/2.reto-roto`](./semana-01-arquitectura/2.reto-roto)):**
   `01-pod-con-errores.yaml` (`ImagePullBackOff`) • `02-pod-crashloop.yaml` (`CrashLoopBackOff`) • `03-pod-pendiente-infinito.yaml` (`Pending`) • `04-pod-yaml-molesto.yaml`
-* 🚀 [**Entrar a la Semana 01**](./semana-01-arquitectura) | 🖥️ [**Guía Visual Headlamp**](./semana-01-arquitectura/headlamp.md) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | 📺 [**Sesión 3**](https://www.youtube.com/watch?v=3lkGAh3rKUw) · [**Sesión 4**](https://www.youtube.com/watch?v=2kYy6mSASio)
+* 🚀 [**Entrar a la Semana 01**](./semana-01-arquitectura) | 🖥️ [**Guía Visual Headlamp**](./semana-01-arquitectura/headlamp.md) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) | 📺 [**Sesión 3**](https://www.youtube.com/watch?v=wGE0L44AUaw) · [**Sesión 4**](https://www.youtube.com/watch?v=k-BKF5hXW3s)
 </details>
 
 <details>
@@ -543,7 +543,7 @@ flowchart LR
   5. [`05-deployment-ia-inferencia.yaml`](./semana-02-deployments/1.ejemplos/05-deployment-ia-inferencia.yaml) — Clúster escalable del **Barista IA** recomendador de café.
 * 💥 **Los 4 Retos Rotos ([`semana-02-deployments/2.reto-roto`](./semana-02-deployments/2.reto-roto)):**
   `01-deployment-selector-roto.yaml` • `02-deployment-imagen-caida-rollback.yaml` • `03-deployment-estrategia-invalida.yaml` • `04-deployment-yaml-identacion.yaml`
-* 🚀 [**Entrar a la Semana 02**](./semana-02-deployments) | 🧪 [**Ir a los Ejemplos**](./semana-02-deployments/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-02-deployments/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | 📺 [**Sesión 5**](https://www.youtube.com/watch?v=TZwMY8Ywbxo) · [**Sesión 6**](https://www.youtube.com/watch?v=ggm5fUzUMds)
+* 🚀 [**Entrar a la Semana 02**](./semana-02-deployments) | 🧪 [**Ir a los Ejemplos**](./semana-02-deployments/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-02-deployments/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) | 📺 [**Sesión 5**](https://www.youtube.com/watch?v=n3wK2hJsmEM) · [**Sesión 6**](https://www.youtube.com/watch?v=dyfOd5MhiP8)
 </details>
 
 <details>
@@ -646,12 +646,12 @@ flowchart LR
 | :--- | :--- | :--- | :---: |
 | **Guía GitHub** | ¿Cómo hacer un Pull Request en GitHub? | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=F3Mn3HN5GVk) | `2026-10-29` |
 | **Guía Retos** | ¿Cómo subir los retos del repositorio? | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=EFtqCSYzgLI) | `2026-11-18` |
-| **Semana 00** | Sesión 1 · Docker sin Rodeos: Empaqueta, Ejecuta y Despliega | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=cHJLdvLTKGo) | `2026-10-28` |
+| **Semana 00** | Sesión 1 · Docker sin Rodeos: Empaqueta, Ejecuta y Despliega | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=kcOfQfzBeLI) | `2026-10-28` |
 | **Semana 00** | Sesión 2 · Taller práctico de Docker: Contenedores sin rodeos | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=fATTA7wIA7Q&t=3294s) | `2026-11-04` |
-| **Semana 01** | Sesión 3 · El Cerebro y los Músculos: Arquitectura de Kubernetes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=3lkGAh3rKUw) | `2026-11-04` |
-| **Semana 01** | Sesión 4 · Laboratorio de Pods: Despliega, Rompe y Aprende a Reparar | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=2kYy6mSASio) | `2026-11-06` |
-| **Semana 02** | Sesión 5 · La Cafetería Inmortal: Deployments, Réplicas y Auto-Curación | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=TZwMY8Ywbxo) | `2026-11-12` |
-| **Semana 02** | Sesión 6 · Manos a la Barra: Laboratorio Práctico de Deployments | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=ggm5fUzUMds) | `2026-11-13` |
+| **Semana 01** | Sesión 3 · El Cerebro y los Músculos: Arquitectura de Kubernetes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=wGE0L44AUaw) | `2026-11-04` |
+| **Semana 01** | Sesión 4 · Laboratorio de Pods: Despliega, Rompe y Aprende a Reparar | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=k-BKF5hXW3s) | `2026-11-06` |
+| **Semana 02** | Sesión 5 · La Cafetería Inmortal: Deployments, Réplicas y Auto-Curación | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=n3wK2hJsmEM) | `2026-11-12` |
+| **Semana 02** | Sesión 6 · Manos a la Barra: Laboratorio Práctico de Deployments | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=dyfOd5MhiP8) | `2026-11-13` |
 | **Semana 03** | Sesión 7 · ¡Abrimos las puertas de KubeCafé al público! (Services) | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=HiN30NBcqaE) | `2026-11-18` |
 | **Semana 03** | Sesión 8 · Gateway API, Canary y redes en Cloud Native Medellín | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=8r0UBkKjS5A) | `2026-11-20` |
 | **Semana 04** | Sesión 9 · Recetas Secretas y Bodega: ConfigMaps, Secrets y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=zVPJ5xNQJP8) | `2026-11-25` |
