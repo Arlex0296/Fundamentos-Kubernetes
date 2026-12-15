@@ -1,0 +1,8 @@
+# Configuración de GitHub Pages / Jekyll
+# Desactiva el procesamiento Liquid en Markdown para evitar conflictos con
+# plantillas de Helm ({{ .Values.* }}) y Go templates de Docker ({{.Config.User}}).
+defaults:
+  - scope:
+      path: ""
+    values:
+      render_with_liquid: false
