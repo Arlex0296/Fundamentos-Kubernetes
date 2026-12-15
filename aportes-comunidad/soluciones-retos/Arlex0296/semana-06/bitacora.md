@@ -14,7 +14,7 @@ Aprendí que Helm permite parametrizar y versionar despliegues de Kubernetes, y 
 
 ## 2️⃣ 🧩 ¿Qué fue lo más retador y cómo lo resolví?
 
-Lo más retador fue el reto 03: el `{{-` borraba el salto de línea y `toYaml` generaba el YAML sin sangría, así que `resources:` quedaba pegado a `limits:` y el manifiesto era inválido. Lo resolví con `| nindent 12`, contando que `resources:` estaba a 10 espacios y sus hijos debían ir a 12.
+Lo más retador fue el reto 03: el `&#123;&#123;-` borraba el salto de línea y `toYaml` generaba el YAML sin sangría, así que `resources:` quedaba pegado a `limits:` y el manifiesto era inválido. Lo resolví con `| nindent 12`, contando que `resources:` estaba a 10 espacios y sus hijos debían ir a 12.
 
 ---
 
