@@ -23,6 +23,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
+          token: ${{ secrets.GH_BOT_PAT || github.token }}
 
       - name: 🛠️ Validar enlaces, actualizar comunidad-bonus.json y sincronizar ranking
         id: bonus

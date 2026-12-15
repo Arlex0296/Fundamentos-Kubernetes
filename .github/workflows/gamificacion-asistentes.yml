@@ -34,6 +34,7 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
+          token: ${{ secrets.GH_BOT_PAT || github.token }}
 
       - name: 🎖️ Evaluar ejercicios completados y actualizar ranking
         id: calcular
