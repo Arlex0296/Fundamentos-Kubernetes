@@ -135,6 +135,16 @@
     "motivacion": "Aprender de la comunidad y fortalecer mis conocimientos en Kubernetes"
   },
   {
+    "github": "parte193",
+    "nombre": "Johan Andrés López Zuluaga",
+    "rol": "Desarrollador Full-Stack",
+    "linkedin": "https://www.linkedin.com/in/johan-andres-lopez-zuluaga",
+    "redes": [],
+    "rango": "⚓ Capitán K8s",
+    "puntos": 330,
+    "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
+  },
+  {
     "github": "santiagoalex",
     "nombre": "Santiago Sanchez",
     "rol": "Full Stack developer",
@@ -143,16 +153,6 @@
     "rango": "🧭 Timonel K8s",
     "puntos": 310,
     "motivacion": "Tengo el desaeo de aprender orquestaciones en ambientes más complejos que me permita avanzar en las propuestas de soluciones para flujos agenticos y Arquitecturas realistas con los mismos"
-  },
-  {
-    "github": "parte193",
-    "nombre": "Johan Andrés López Zuluaga",
-    "rol": "Desarrollador Full-Stack",
-    "linkedin": "https://www.linkedin.com/in/johan-andres-lopez-zuluaga",
-    "redes": [],
-    "rango": "🧭 Timonel K8s",
-    "puntos": 270,
-    "motivacion": "Entender de verdad cómo funcionan los contenedores y poder llevar mis propias apps de mi computador a producción sin miedo"
   },
   {
     "github": "calichem26",
