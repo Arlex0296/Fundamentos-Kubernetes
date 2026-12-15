@@ -354,6 +354,17 @@
     </td>
     <td align="center" width="165">
       <b>🏅 #5</b><br/>
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Portafolio de Arlex0296 (@Arlex0296)">
+        <img src="https://github.com/Arlex0296.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
+        <b>Arlex0296</b>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="165">
+      <b>🎖️ #6</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Portafolio de Juan José González Rosales (@juanjosegonzalezrosales)">
         <img src="https://github.com/juanjosegonzalezrosales.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <b>Juan José</b>
@@ -361,10 +372,8 @@
       <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="165">
-      <b>🎖️ #6</b><br/>
+      <b>🎖️ #7</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Portafolio de Fernando Avila (@RAVILA28)">
         <img src="https://github.com/RAVILA28.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <b>Fernando Avila</b>
@@ -373,7 +382,7 @@
       <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
-      <b>🎖️ #7</b><br/>
+      <b>🎖️ #8</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Portafolio de Yorman Agudelo (@Cuburi)">
         <img src="https://github.com/Cuburi.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
         <b>Yorman Agudelo</b>
@@ -382,7 +391,7 @@
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
-      <b>🎖️ #8</b><br/>
+      <b>🎖️ #9</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md" title="Portafolio de Karol Rojas (@karolrojas68)">
         <img src="https://github.com/karolrojas68.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
         <b>Karol Rojas</b>
@@ -391,22 +400,13 @@
       <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
-      <b>🎖️ #9</b><br/>
+      <b>🎖️ #10</b><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Portafolio de Santiago Sanchez (@santiagoalex)">
         <img src="https://github.com/santiagoalex.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
         <b>Santiago Sanchez</b>
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
-    </td>
-    <td align="center" width="165">
-      <b>🎖️ #10</b><br/>
-      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Portafolio de Arlex0296 (@Arlex0296)">
-        <img src="https://github.com/Arlex0296.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
-        <b>Arlex0296</b>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
-      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
   </tr>
 </table>
@@ -864,6 +864,14 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Arlex0296 (@Arlex0296) — 400 XP">
+        <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
+        <sub><b>Arlex0296</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 390 XP">
         <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
         <sub><b>Juan José</b></sub>
@@ -871,6 +879,8 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 330 XP">
         <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
@@ -879,8 +889,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Yorman Agudelo (@Cuburi) — 330 XP">
         <img src="https://github.com/Cuburi.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
@@ -904,14 +912,6 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
       </a><br/>
       <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
-    </td>
-    <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Arlex0296 (@Arlex0296) — 310 XP">
-        <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
-        <sub><b>Arlex0296</b></sub>
-      </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
-      <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
       <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 270 XP">
