@@ -1,0 +1,24 @@
+# ✅ Reto 03 RESUELTO: falta nindent al inyectar resources con toYaml
+# Error: toYaml imprimía el bloque de resources sin sangría y el YAML generado quedaba roto.
+# Solución: '| nindent 12' agrega un salto de línea y 12 espacios, la sangría bajo 'resources:'.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-reto-03
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: reto-03
+  template:
+    metadata:
+      labels:
+        app: reto-03
+    spec:
+      containers:
+        - name: web
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 80
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

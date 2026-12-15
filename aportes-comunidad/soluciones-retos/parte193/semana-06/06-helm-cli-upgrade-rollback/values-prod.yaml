@@ -1,0 +1,7 @@
+# ✅ Reto 06 RESUELTO: la etiqueta de producción apuntaba a una imagen que no existe.
+# Practiqué el upgrade fallido, lo audité con helm history y lo revertí con helm rollback.
+# Solución definitiva: etiqueta válida 'alpine'.
+replicaCount: 2
+image:
+  repository: nginx
+  tag: alpine

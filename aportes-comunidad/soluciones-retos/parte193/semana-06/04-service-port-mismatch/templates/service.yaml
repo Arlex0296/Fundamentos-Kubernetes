@@ -1,0 +1,14 @@
+# ✅ Reto 04 RESUELTO: Service con selector y targetPort desalineados
+# Error 1: el selector no coincidía con la label de los Pods; el Service quedaba sin Endpoints.
+# Error 2: el targetPort no era el puerto donde escucha nginx.
+# Solución: selector app: reto-04-web y targetPort 80 (en values.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-reto-04-svc
+spec:
+  selector:
+    app: reto-04-web
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
