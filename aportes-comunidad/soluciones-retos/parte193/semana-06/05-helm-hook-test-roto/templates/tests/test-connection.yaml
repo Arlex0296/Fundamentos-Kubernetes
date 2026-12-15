@@ -1,0 +1,17 @@
+# ✅ Reto 05 RESUELTO: el hook de prueba apuntaba al puerto equivocado
+# Error: el Pod de 'helm test' consultaba el Service en un puerto que no expone,
+# así que wget recibía Connection refused y el test fallaba.
+# Solución: tomar el puerto desde values.yaml (service.port), el mismo que publica el Service.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ .Release.Name }}-test-connection"
+  annotations:
+    "helm.sh/hook": test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: wget
+      image: busybox:1.36
+      command: ["wget"]
+      args: ["-qO-", "http://{{ .Release.Name }}-reto-05-svc:{{ .Values.service.port }}"]
