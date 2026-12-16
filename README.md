@@ -563,7 +563,7 @@ flowchart LR
   8. [`10a-cilium-ippool-l2.yaml`](./semana-03-services-gateway/1.ejemplos/10a-cilium-ippool-l2.yaml) & [`10b-service-loadbalancer-app.yaml`](./semana-03-services-gateway/1.ejemplos/10b-service-loadbalancer-app.yaml) — `Service LoadBalancer` con Cilium IPPool + L2 Announcements (sin `NodePort`).
 * 💥 **Los 4 Retos Rotos ([`semana-03-services-gateway/2.reto-roto`](./semana-03-services-gateway/2.reto-roto)):**
   `01-service-selector-roto.yaml` • `02-service-targetport-incorrecto.yaml` • `03-nodeport-fuera-de-rango.yaml` • `04-httproute-parentref-roto.yaml`
-* 🚀 [**Entrar a la Semana 03**](./semana-03-services-gateway) | 🧪 [**Ir a los Ejemplos**](./semana-03-services-gateway/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-03-services-gateway/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | 🐝 [**Ejercicios Cilium (Isovalent Labs)**](https://labs.isovalent.com/#/overview) | 🎯 [**Mock Exams CKNE**](https://labs.isovalent.com/#/ckne) | 📺 [**Sesión 7**](https://www.youtube.com/watch?v=HiN30NBcqaE) · [**Sesión 8**](https://www.youtube.com/watch?v=8r0UBkKjS5A)
+* 🚀 [**Entrar a la Semana 03**](./semana-03-services-gateway) | 🧪 [**Ir a los Ejemplos**](./semana-03-services-gateway/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-03-services-gateway/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) | 🐝 [**Ejercicios Cilium (Isovalent Labs)**](https://labs.isovalent.com/#/overview) | 🎯 [**Mock Exams CKNE**](https://labs.isovalent.com/#/ckne) | 📺 [**Sesión 7**](https://www.youtube.com/watch?v=9YwzQ3tPyeg) · [**Sesión 8**](https://www.youtube.com/watch?v=9M5sjqylqMw)
 </details>
 
 <details>
@@ -583,7 +583,7 @@ flowchart LR
   8. [`08-statefulset-mysql-headless-app.yaml`](./semana-04-configuracion-almacenamiento/1.ejemplos/08-statefulset-mysql-headless-app.yaml) — `StatefulSet` (MySQL) + `Headless Service` + Backend + Frontend.
 * 💥 **Los 5 Retos Rotos ([`semana-04-configuracion-almacenamiento/2.reto-roto`](./semana-04-configuracion-almacenamiento/2.reto-roto)):**
   `01-configmap-clave-inexistente.yaml` • `02-secret-base64-roto.yaml` • `03-pvc-pendiente-storageclass.yaml` • `04-volumen-mountpath-roto.yaml` • `05-configmap-volumen-roto.yaml`
-* 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) | 📺 [**Sesión 9**](https://www.youtube.com/watch?v=zVPJ5xNQJP8) · [**Sesión 10**](https://www.youtube.com/watch?v=8zVfXdADOSo)
+* 🚀 [**Entrar a la Semana 04**](./semana-04-configuracion-almacenamiento) | 🧪 [**Ir a los Ejemplos**](./semana-04-configuracion-almacenamiento/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+50 XP)**](./semana-04-configuracion-almacenamiento/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) | 🎮 [**Simulador: Flujo 5 (StatefulSet + PVC)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) | 📺 [**Sesión 9**](https://www.youtube.com/watch?v=S1ufWJc2VR4) · [**Sesión 10**](https://www.youtube.com/watch?v=9TgZ5Xd8EA0)
 </details>
 
 <details>
@@ -601,7 +601,7 @@ flowchart LR
   6. [`06a`](./semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml)–[`06d`](./semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-politica.yaml) — Aislamiento con `NetworkPolicy` (3 ejercicios: Pod-a-Pod, *Default Deny* y entre Namespaces).
 * 💥 **Los 4 Retos Rotos ([`semana-05-operacion-seguridad/2.reto-roto`](./semana-05-operacion-seguridad/2.reto-roto)):**
   `01-liveness-probe-ruta-rota.yaml` • `02-pod-oomkilled-limite-bajo.yaml` • `03-security-context-root-bloqueado.yaml` • `04-rbac-permisos-insuficientes.yaml`
-* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) | 📺 [**Sesión 11**](https://www.youtube.com/watch?v=EthMG36cRjI) · [**Sesión 12**](https://www.youtube.com/watch?v=2JwMDekDTnw)
+* 🚀 [**Entrar a la Semana 05**](./semana-05-operacion-seguridad) | 🧪 [**Ir a los Ejemplos**](./semana-05-operacion-seguridad/1.ejemplos) | 💥 [**Resolver los Retos Rotos (+40 XP)**](./semana-05-operacion-seguridad/2.reto-roto) | 📊 [**Ver Diapositivas PDF**](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) | 📺 [**Sesión 11**](https://www.youtube.com/watch?v=VeWxXpMb_GU) · [**Sesión 12**](https://www.youtube.com/watch?v=ukfP3ru8oZI)
 </details>
 
 <details>
@@ -652,12 +652,12 @@ flowchart LR
 | **Semana 01** | Sesión 4 · Laboratorio de Pods: Despliega, Rompe y Aprende a Reparar | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=k-BKF5hXW3s) | `2026-11-06` |
 | **Semana 02** | Sesión 5 · La Cafetería Inmortal: Deployments, Réplicas y Auto-Curación | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=n3wK2hJsmEM) | `2026-11-12` |
 | **Semana 02** | Sesión 6 · Manos a la Barra: Laboratorio Práctico de Deployments | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=dyfOd5MhiP8) | `2026-11-13` |
-| **Semana 03** | Sesión 7 · ¡Abrimos las puertas de KubeCafé al público! (Services) | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=HiN30NBcqaE) | `2026-11-18` |
-| **Semana 03** | Sesión 8 · Gateway API, Canary y redes en Cloud Native Medellín | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=8r0UBkKjS5A) | `2026-11-20` |
-| **Semana 04** | Sesión 9 · Recetas Secretas y Bodega: ConfigMaps, Secrets y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=zVPJ5xNQJP8) | `2026-11-25` |
-| **Semana 04** | Sesión 10 · Bodega con Memoria, Control de Calidad y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=8zVfXdADOSo) | `2026-11-27` |
-| **Semana 05** | Sesión 11 · Control de Calidad y Seguridad: Probes, Resources y RBAC | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=EthMG36cRjI) | `2026-12-02` |
-| **Semana 05** | Sesión 12 · Laboratorio Práctico: Probes, LimitRange, RBAC y NetworkPolicy | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=2JwMDekDTnw) | `2026-12-04` |
+| **Semana 03** | Sesión 7 · ¡Abrimos las puertas de KubeCafé al público! (Services) | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=9YwzQ3tPyeg) | `2026-11-18` |
+| **Semana 03** | Sesión 8 · Gateway API, Canary y redes en Cloud Native Medellín | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=9M5sjqylqMw) | `2026-11-20` |
+| **Semana 04** | Sesión 9 · Recetas Secretas y Bodega: ConfigMaps, Secrets y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=S1ufWJc2VR4) | `2026-11-25` |
+| **Semana 04** | Sesión 10 · Bodega con Memoria, Control de Calidad y Volúmenes | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=9TgZ5Xd8EA0) | `2026-11-27` |
+| **Semana 05** | Sesión 11 · Control de Calidad y Seguridad: Probes, Resources y RBAC | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=VeWxXpMb_GU) | `2026-12-02` |
+| **Semana 05** | Sesión 12 · Laboratorio Práctico: Probes, LimitRange, RBAC y NetworkPolicy | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=ukfP3ru8oZI) | `2026-12-04` |
 | **Semana 06** | Sesión 13 · Empaquetado y Despliegues con Helm | [▶️ Ver en YouTube](https://www.youtube.com/watch?v=1aWNE55lKvY) | `Dic 2026` |
 
 </details>
