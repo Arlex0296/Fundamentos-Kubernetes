@@ -378,7 +378,7 @@
         <img src="https://github.com/RAVILA28.png?size=120" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <b>Fernando Avila</b>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
       <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md"><sub><b>🎓 Ver Portafolio</b></sub></a>
     </td>
     <td align="center" width="165">
@@ -882,11 +882,11 @@ Si no puedes instalar Docker Desktop o tu máquina no tiene suficiente memoria R
   </tr>
   <tr>
     <td align="center" width="140">
-      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 330 XP">
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 390 XP">
         <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
         <sub><b>Fernando Avila</b></sub>
       </a><br/>
-      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
       <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
     </td>
     <td align="center" width="140">
