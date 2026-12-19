@@ -25,10 +25,23 @@
 </p>
 
 <p align="center">
-  <b>Un repositorio vivo construido por y para la comunidad.</b><br>
-  Aprende haciendo, rompe cosas sin miedo en tu entorno local o en el navegador y haz tu primer aporte al Open Source.<br>
+  <b>Aprende Docker y Kubernetes desde cero con laboratorios prácticos en español, retos rotos con validación automática y un proyecto final listo para producción.</b><br>
+  Pensado para quienes quieren dominar Kubernetes haciendo — en su propio clúster Kind o directo en el navegador — sin perderse en teoría dispersa.<br>
   <sub>⭐ <b>¿Te está sirviendo este workshop? ¡Regálanos una estrella arriba a la derecha!</b> Cada ⭐ ayuda a que más personas descubran este material gratuito en español.</sub>
 </p>
+
+> **Qué incluye este repositorio:**
+> - **7 módulos progresivos** (`Docker` → `Pods` → `Deployments` → `Services & Gateway API` → `Config & Storage` → `Seguridad & RBAC` → `Helm`).
+> - **32 retos rotos reales** con validación automática en GitHub Actions y **13 sesiones en video** paso a paso.
+> - **Sin instalar nada (opcional):** playgrounds online en [iximiuz Labs](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/) y [Simulador Interactivo KubeCafé](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html).
+> - **Proyecto Final E2E (`KubeCafé Express`):** Harbor, PostgreSQL StatefulSet, NetworkPolicy Zero-Trust, Helm, Argo CD y Prometheus/Grafana.
+>
+> **⚡ Inicio rápido en 3 comandos (local con Kind):**
+> ```bash
+> git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git && cd Fundamentos-Kubernetes
+> bash semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh
+> kubectl apply -f semana-01-arquitectura/1.ejemplos/01-mi-primer-pod.yaml && kubectl get pods
+> ```
 
 <!-- Barra Principal de Acciones (5 CTAs en 1 sola fila) -->
 <p align="center">
