@@ -11,7 +11,7 @@
 
 *«Quiero aprender todo lo posible de la comunidad y si es posible aportar.»*
 
-[![GitHub](https://img.shields.io/badge/GitHub-@jujo23z-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jujo23z) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Conectar-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/juan-jose-jaramillo-a8966123a/)
+<a href="https://github.com/jujo23z"><img src="../../../recursos/insignias/botones/icon-github.svg" width="16" height="16" alt="GitHub"/> <b>GitHub (<code>@jujo23z</code>)</b></a> • <a href="https://www.linkedin.com/in/juan-jose-jaramillo-a8966123a/"><img src="../../../recursos/insignias/botones/icon-linkedin.svg" width="16" height="16" alt="LinkedIn"/> <b>LinkedIn</b></a>
 
 ---
 
@@ -26,7 +26,7 @@
     </td>
     <td align="center" width="140">
       <sub>⚡ <b>PUNTAJE TOTAL</b></sub><br/>
-      <h3><code>60 XP</code></h3>
+      <h3><code>💎 60 XP</code></h3>
       <sub>Verificado • Cloud Native Medellín</sub>
     </td>
     <td align="center" width="140">
@@ -61,7 +61,7 @@
 <a href="#-evidencias-técnicas-y-laboratorios-resueltos-en--kubecafé" title="🌐 Semana 03: Redes en Kubernetes (Services y Gateway API)"><img src="../../../recursos/insignias/semana-03-bloqueado.svg" width="175" alt="🌐 Semana 03: Redes en Kubernetes (Services y Gateway API)"/></a>
 <a href="#-evidencias-técnicas-y-laboratorios-resueltos-en--kubecafé" title="💾 Semana 04: Configuración y Datos Persistentes"><img src="../../../recursos/insignias/semana-04-bloqueado.svg" width="175" alt="💾 Semana 04: Configuración y Datos Persistentes"/></a>
 <a href="#-evidencias-técnicas-y-laboratorios-resueltos-en--kubecafé" title="🛡️ Semana 05: Salud, Límites y Seguridad (RBAC)"><img src="../../../recursos/insignias/semana-05-bloqueado.svg" width="175" alt="🛡️ Semana 05: Salud, Límites y Seguridad (RBAC)"/></a>
-<a href="#-evidencias-técnicas-y-laboratorios-resueltos-en--kubecafé" title="🎓 Semana 06: Empaquetado con Helm y Proyecto Final KubeCafé"><img src="../../../recursos/insignias/semana-06-bloqueado.svg" width="175" alt="🎓 Semana 06: Empaquetado con Helm y Proyecto Final KubeCafé"/></a>
+<a href="#-evidencias-técnicas-y-laboratorios-resueltos-en--kubecafé" title="⚓ Semana 06: Empaquetado y Despliegues con Helm"><img src="../../../recursos/insignias/semana-06-bloqueado.svg" width="175" alt="⚓ Semana 06: Empaquetado y Despliegues con Helm"/></a>
 
 </div>
 
@@ -79,7 +79,8 @@ Cada entrega en este portafolio es validada automáticamente por el motor de int
 | **🌐 Semana 03: Redes en Kubernetes (Services y Gateway API)**<br/><sub>ClusterIP, NodePort, CoreDNS y enrutamiento HTTP moderno con Gateway API (Gateway y HTTPRoute)</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=jujo23z&semana=semana-03+%E2%80%94+%F0%9F%8C%90+Redes+en+K8s%3A+Services+y+Gateway+API) |
 | **💾 Semana 04: Configuración y Datos Persistentes**<br/><sub>ConfigMaps, Secrets, PersistentVolumes (PV) y PersistentVolumeClaims (PVC)</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=jujo23z&semana=semana-04+%E2%80%94+%F0%9F%92%BE+Configuraci%C3%B3n+y+Datos+Persistentes+%28ConfigMaps%2C+Secrets%2C+PV%29) |
 | **🛡️ Semana 05: Salud, Límites y Seguridad (RBAC)**<br/><sub>Liveness/Readiness Probes, Resource Requests/Limits y control de acceso RBAC</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=jujo23z&semana=semana-05+%E2%80%94+%F0%9F%9B%A1%EF%B8%8F+Salud%2C+L%C3%ADmites+y+Seguridad+%28Probes%2C+Quotas%2C+RBAC%29) |
-| **🎓 Semana 06: Empaquetado con Helm y Proyecto Final KubeCafé**<br/><sub>Helm Charts, plantillas parametrizadas y despliegue multicapa de alta disponibilidad</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=jujo23z&semana=semana-06+%E2%80%94+%F0%9F%8E%93+Empaquetado+con+Helm+y+Proyecto+Final+KubeCaf%C3%A9) |
+| **⚓ Semana 06: Empaquetado y Despliegues con Helm**<br/><sub>Helm Charts, Go templates, values.yaml, helm lint/test y rollbacks</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente</sub> | — | [➕ Crear](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml&github_user=jujo23z&semana=semana-06+%E2%80%94+%F0%9F%8E%93+Empaquetado+con+Helm+y+Proyecto+Final+KubeCaf%C3%A9) |
+| **🎓 Proyecto Final: KubeCafé Express**<br/><sub>Docker + StatefulSet + NetworkPolicy + Helm + Argo CD GitOps</sub> | ⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente (+250 XP)</sub> | [🚀 Iniciar](../../../proyecto-final/README.md) | [📝 Plantilla](../../../proyecto-final/bitacora.md) |
 
 ---
 
@@ -93,7 +94,7 @@ Cada entrega en este portafolio es validada automáticamente por el motor de int
 
 <div align="center">
 
-[![Agregar Bitácora Semanal](https://img.shields.io/badge/📔_Registrar_o_Actualizar_Bitácora_Semanal_(Formulario_1_min)-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Agregar Bitácora Semanal](../../../recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
 
 </div>
 
@@ -142,8 +143,8 @@ Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por e
 
 <div align="center">
 
-[![Descargar Tarjeta PNG](https://img.shields.io/badge/1._Descargar_Tarjeta_PNG-(1200x630)-10B981?style=for-the-badge&logo=kubernetes&logoColor=white)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=jujo23z&nombre=Juan%20Jose%20Jaramillo&rol=Ingeniero%20de%20Sistemas&rango=%E2%9B%B5%20Marinero&xp=60&retos=5&bitacoras=0&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI&badges=semana-00%3Acompletado%2Csemana-01%3Abloqueado%2Csemana-02%3Abloqueado%2Csemana-03%3Abloqueado%2Csemana-04%3Abloqueado%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjuan-jose-jaramillo-a8966123a%2F&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z)
-[![Publicar en LinkedIn](https://img.shields.io/badge/2._Abrir_y_Crear_Post_en-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/feed/?shareActive=true)
+[![Descargar Tarjeta PNG](../../../recursos/insignias/botones/btn-tarjeta-png.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=jujo23z&nombre=Juan%20Jose%20Jaramillo&rol=Ingeniero%20de%20Sistemas&rango=%E2%9B%B5%20Marinero&xp=60&retos=5&bitacoras=0&pf=0&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI&badges=semana-00%3Acompletado%2Csemana-01%3Abloqueado%2Csemana-02%3Abloqueado%2Csemana-03%3Abloqueado%2Csemana-04%3Abloqueado%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjuan-jose-jaramillo-a8966123a%2F&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z)
+[![Publicar en LinkedIn](../../../recursos/insignias/botones/btn-linkedin.svg)](https://www.linkedin.com/feed/?shareActive=true)
 
 </div>
 
@@ -155,9 +156,9 @@ Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por e
 
 <div align="center">
 
-[![Tarjeta PNG](https://img.shields.io/badge/🖼️_Tarjeta_PNG-Para_Redes-10B981?style=for-the-badge)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=jujo23z&nombre=Juan%20Jose%20Jaramillo&rol=Ingeniero%20de%20Sistemas&rango=%E2%9B%B5%20Marinero&xp=60&retos=5&bitacoras=0&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI&badges=semana-00%3Acompletado%2Csemana-01%3Abloqueado%2Csemana-02%3Abloqueado%2Csemana-03%3Abloqueado%2Csemana-04%3Abloqueado%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjuan-jose-jaramillo-a8966123a%2F&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z)
-[![Compartir en WhatsApp](https://img.shields.io/badge/Compartir_en-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://api.whatsapp.com/send?text=%E2%98%B8%EF%B8%8F%20%C2%A1Sigo%20construyendo%20mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20el%20workshop%20%22De%20Cero%20a%20Capit%C3%A1n%20en%20Kubernetes%22%20con%20la%20comunidad%20Cloud%20Native%20Medell%C3%ADn%20(CNCF)!%20%F0%9F%8F%94%EF%B8%8F%E2%98%95%0A%E2%A0%80%0A%F0%9F%8E%96%EF%B8%8F%20Rango%20actual%3A%20%E2%9B%B5%20Marinero%20(60%20XP)%0A%E2%A0%80%0A%F0%9F%93%82%20Mi%20Portafolio%20de%20Laboratorios%20y%20Bit%C3%A1cora%20verificada%3A%0Ahttps%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z%0A%E2%A0%80%0AAgradecimientos%20a%20%40Cloud%20Native%20Colombia%20(Armenia%2C%20Bogota%2C%20Cali%2C%20Medellin)%20por%20este%20espacio%20de%20formaci%C3%B3n%20abierta%3A%0A%E2%A0%80%0A%F0%9F%8F%A2%20LinkedIn%3A%20https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fcloud-native-colombia%2F%0A%E2%A0%80%0A%F0%9F%93%B8%20Instagram%3A%20https%3A%2F%2Fwww.instagram.com%2Fcolombiacloudnative%2F%0A%E2%A0%80%0A%E2%96%B6%EF%B8%8F%20YouTube%3A%20https%3A%2F%2Fwww.youtube.com%2F%40CloudNativeColombia%0A%E2%A0%80%0A%F0%9F%94%97%20Cap%C3%ADtulo%20oficial%20CNCF%3A%20https%3A%2F%2Focgroups.dev%2Fcncf%2Fgroup%2F2majk4r%0A%E2%A0%80%0A%23Kubernetes%20%23Docker%20%23CloudNative%20%23DevOps%20%23KubeCafe%20%23CNCFMedellin%20%23OpenSource)
-[![Compartir en Telegram](https://img.shields.io/badge/Compartir_en-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z&text=%E2%98%B8%EF%B8%8F%20Mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20Cloud%20Native%20Medell%C3%ADn%20(%E2%9B%B5%20Marinero%20%E2%80%A2%2060%20XP)%20%F0%9F%8F%94%EF%B8%8F%E2%98%95)
+[![Tarjeta PNG](../../../recursos/insignias/botones/btn-tarjeta-png.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/tarjeta-portafolio.html?user=jujo23z&nombre=Juan%20Jose%20Jaramillo&rol=Ingeniero%20de%20Sistemas&rango=%E2%9B%B5%20Marinero&xp=60&retos=5&bitacoras=0&pf=0&semanas=%F0%9F%90%B3%20Docker%20%26%20OCI&badges=semana-00%3Acompletado%2Csemana-01%3Abloqueado%2Csemana-02%3Abloqueado%2Csemana-03%3Abloqueado%2Csemana-04%3Abloqueado%2Csemana-05%3Abloqueado%2Csemana-06%3Abloqueado&linkedin=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjuan-jose-jaramillo-a8966123a%2F&redes=&portfolio=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z)
+[![Compartir en WhatsApp](../../../recursos/insignias/botones/btn-whatsapp.svg)](https://api.whatsapp.com/send?text=%E2%98%B8%EF%B8%8F%20%C2%A1Sigo%20construyendo%20mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20el%20workshop%20%22De%20Cero%20a%20Capit%C3%A1n%20en%20Kubernetes%22%20con%20la%20comunidad%20Cloud%20Native%20Medell%C3%ADn%20(CNCF)!%20%F0%9F%8F%94%EF%B8%8F%E2%98%95%0A%E2%A0%80%0A%F0%9F%8E%96%EF%B8%8F%20Rango%20actual%3A%20%E2%9B%B5%20Marinero%20(60%20XP)%0A%E2%A0%80%0A%F0%9F%93%82%20Mi%20Portafolio%20de%20Laboratorios%20y%20Bit%C3%A1cora%20verificada%3A%0Ahttps%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z%0A%E2%A0%80%0AAgradecimientos%20a%20%40Cloud%20Native%20Colombia%20(Armenia%2C%20Bogota%2C%20Cali%2C%20Medellin)%20por%20este%20espacio%20de%20formaci%C3%B3n%20abierta%3A%0A%E2%A0%80%0A%F0%9F%8F%A2%20LinkedIn%3A%20https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fcloud-native-colombia%2F%0A%E2%A0%80%0A%F0%9F%93%B8%20Instagram%3A%20https%3A%2F%2Fwww.instagram.com%2Fcolombiacloudnative%2F%0A%E2%A0%80%0A%E2%96%B6%EF%B8%8F%20YouTube%3A%20https%3A%2F%2Fwww.youtube.com%2F%40CloudNativeColombia%0A%E2%A0%80%0A%F0%9F%94%97%20Cap%C3%ADtulo%20oficial%20CNCF%3A%20https%3A%2F%2Focgroups.dev%2Fcncf%2Fgroup%2F2majk4r%0A%E2%A0%80%0A%23Kubernetes%20%23Docker%20%23CloudNative%20%23DevOps%20%23KubeCafe%20%23CNCFMedellin%20%23OpenSource)
+[![Compartir en Telegram](../../../recursos/insignias/botones/btn-telegram.svg)](https://t.me/share/url?url=https%3A%2F%2Fgithub.com%2Fedwinbermudez91%2FFundamentos-Kubernetes%2Ftree%2Fmain%2Faportes-comunidad%2Fsoluciones-retos%2Fjujo23z&text=%E2%98%B8%EF%B8%8F%20Mi%20Portafolio%20Pr%C3%A1ctico%20de%20Docker%20y%20Kubernetes%20en%20Cloud%20Native%20Medell%C3%ADn%20(%E2%9B%B5%20Marinero%20%E2%80%A2%2060%20XP)%20%F0%9F%8F%94%EF%B8%8F%E2%98%95)
 
 </div>
 
@@ -165,9 +166,9 @@ Agradecimientos a @Cloud Native Colombia (Armenia, Bogota, Cali, Medellin) por e
 
 <div align="center">
 
-[![LinkedIn Comunidad](https://img.shields.io/badge/LinkedIn-Cloud_Native_Colombia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/cloud-native-colombia/)
-[![Instagram @colombiacloudnative](https://img.shields.io/badge/Instagram-@colombiacloudnative-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/colombiacloudnative/)
-[![YouTube @CloudNativeColombia](https://img.shields.io/badge/YouTube-@CloudNativeColombia-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CloudNativeColombia)
+[![LinkedIn Comunidad](../../../recursos/insignias/botones/btn-linkedin.svg)](https://www.linkedin.com/company/cloud-native-colombia/)
+[![Instagram @colombiacloudnative](../../../recursos/insignias/botones/btn-instagram.svg)](https://www.instagram.com/colombiacloudnative/)
+[![YouTube @CloudNativeColombia](../../../recursos/insignias/botones/btn-youtube.svg)](https://www.youtube.com/@CloudNativeColombia)
 
 </div>
 

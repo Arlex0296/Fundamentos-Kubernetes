@@ -1,0 +1,21 @@
+# 🚨 RETO 2 (Nivel Medio): El Pod que nace y muere sin parar 🚨
+# Síntoma: El estado pasa a 'Error' y luego a 'CrashLoopBackOff' (se reinicia una y otra vez).
+# Pista: Cuando un contenedor arranca pero falla por dentro, 'describe' no basta.
+#        Usa 'kubectl logs reto-02-crash' para ver qué gritó el contenedor antes de morir.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-02-crash
+  labels:
+    reto: "2"
+spec:
+  containers:
+    - name: trabajador-confundido
+      image: busybox:latest
+      command: ["sh", "-c", "echo '¡Hola Cloud Native Medellín!' && sleep 3600"]
+
+
+#Cambio Airy: echho no existe, sh salía con Exit Code 127 (command not found) y el Kubelet lo reiniciaba por restartPolicy Always, de ahí el CrashLoopBackOff.
+#El && corta la cadena si el comando anterior falla, por eso el sleep nunca corría. Con ; el Pod habría quedado Running escondiendo el error.
+#El diagnóstico sale de kubectl logs (lo que dijo el proceso) y del Exit Code en kubectl describe (cómo murió). Si ya se reinició: kubectl logs --previous.

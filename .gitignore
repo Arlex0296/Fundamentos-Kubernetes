@@ -125,6 +125,10 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 .venv
 env/
 venv/
@@ -213,8 +217,29 @@ tags
 .history
 .ionide
 
+### Kubernetes y credenciales locales ###
+.kube/
+*kubeconfig*
+!*kubeconfig*.example
+!*kubeconfig*.template
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+### Paquetes Helm ###
+*.tgz
+
 ### macOS ###
 *.code-workspace
 .DS_Store
+*.cast
+
+### GitHub Codespaces / Dev Containers ###
+.devcontainer/devcontainer-lock.json
+
+### Agentes y skills locales ###
+.agents/
 
 # End of https://www.toptal.com/developers/gitignore/api/python,vim,visualstudiocode

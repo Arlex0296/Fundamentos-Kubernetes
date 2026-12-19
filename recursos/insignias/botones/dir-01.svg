@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="22" role="img" aria-label="K8S PODS: DISPONIBLE">
+  <defs>
+    <clipPath id="r"><rect width="134" height="22" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="61" height="22" fill="#0F172A"/>
+    <rect x="61" width="73" height="22" fill="#326CE5"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="8.8" font-weight="700">
+    <text x="30.5" y="14.1">K8S PODS</text>
+    <text x="97.5" y="14.1">DISPONIBLE</text>
+  </g>
+</svg>

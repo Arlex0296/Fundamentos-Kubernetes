@@ -64,7 +64,7 @@ Esta opción instala la interfaz web de Headlamp como un servicio dentro de tu c
 Headlamp se despliega mediante [**Helm**](https://helm.sh/) (el gestor de paquetes estándar de Kubernetes). Si aún no lo tienes instalado:
 
 * **macOS (Homebrew):** `brew install helm`
-* **Linux:** `curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash`
+* **Linux:** `curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash`
 * **Windows (PowerShell):** `winget install Helm.Helm` o `choco install kubernetes-helm`
 * 👉 *Guía oficial:* [helm.sh/docs/intro/install/](https://helm.sh/docs/intro/install/)
 

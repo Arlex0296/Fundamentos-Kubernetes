@@ -20,12 +20,10 @@ Lo más retador fue organizar la estructura de git remotos (upstream y origin) e
 
 ## 3️⃣ 💻 Comandos y herramientas que practiqué
 
-```bash
 git clone https://github.com/karolrojas68/Fundamentos-Kubernetes.git
 git remote add upstream https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git
 kubectl cluster-info
 kubectl get nodes
-```
 
 ---
 

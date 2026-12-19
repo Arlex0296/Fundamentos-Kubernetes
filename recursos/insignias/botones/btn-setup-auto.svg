@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="28" role="img" aria-label="SETUP 1-COMANDO: KIND + CILIUM + HEADLAMP">
+  <defs>
+    <clipPath id="r"><rect width="296" height="28" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="122" height="28" fill="#0F172A"/>
+    <rect x="122" width="174" height="28" fill="#10B981"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.8" font-weight="700">
+    <text x="61.0" y="17.9">SETUP 1-COMANDO</text>
+    <text x="209.0" y="17.9">KIND + CILIUM + HEADLAMP</text>
+  </g>
+</svg>

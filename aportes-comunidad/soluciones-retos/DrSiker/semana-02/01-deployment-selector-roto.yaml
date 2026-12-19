@@ -1,0 +1,24 @@
+# Reto 01: spec.template.metadata.labels no coincidía con spec.selector.matchLabels.
+# Se alineó la etiqueta app en ambas secciones.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-01-selector
+  labels:
+    reto: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cafeteriamovil-api
+  template:
+    metadata:
+      labels:
+        app: cafeteriamovil-api
+        reto: "1"
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          ports:
+            - containerPort: 80

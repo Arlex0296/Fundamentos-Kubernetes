@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="26" role="img" aria-label="SINCRONIZAR: TU FORK">
+  <defs>
+    <clipPath id="r"><rect width="151" height="26" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="90" height="26" fill="#0F172A"/>
+    <rect x="90" width="61" height="26" fill="#0D9488"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="45.0" y="16.6">SINCRONIZAR</text>
+    <text x="120.5" y="16.6">TU FORK</text>
+  </g>
+</svg>

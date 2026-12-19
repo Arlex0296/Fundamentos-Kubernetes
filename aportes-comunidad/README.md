@@ -40,9 +40,10 @@ flowchart TD
 ### ⚠️ La Regla de Oro Antes de Empezar
 
 > [!IMPORTANT]
-> **¡NUNCA modifiques ni borres los archivos originales dentro de `semana-XX-.../2.reto-roto/`!**  
-> Esos archivos son los ejercicios base para todos tus compañeros.  
-> **Siempre debes copiar los archivos a tu propia carpeta personal** dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-XX/` y arreglarlos allí.
+> **¡NUNCA modifiques archivos originales ni archivos del ranking!**  
+> - No edites los archivos base dentro de `semana-XX-.../2.reto-roto/` (cópialos siempre a `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-XX/`).  
+> - **Tampoco edites** `ASISTENTES.md`, `README.md` ni `asistentes.json`: el bot de GitHub Actions los actualiza automáticamente al hacer merge, y si los tocas en tu PR el check de validación automática te pedirá revertirlos para evitar conflictos.
+> - Al abrir tu PR, el bot comentará al instante una tabla indicando qué ejercicios pasaron (`✅ OK`) y cuáles requieren ajuste (`❌ FAIL`).
 
 ---
 
@@ -97,13 +98,25 @@ mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-00
 cp -r semana-00-fundamentos-docker/2.reto-roto/0* aportes-comunidad/soluciones-retos/TU-USUARIO/semana-00/
 ```
 
-#### ☸️ Si vas a resolver la Semana 01 (Kubernetes):
+#### ☸️ Si vas a resolver la Semana 01 (Pods):
 ```bash
 # 1. Crea tu carpeta personal para la Semana 01
 mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-01
 
 # 2. Copia los archivos YAML rotos dentro de tu carpeta
 cp semana-01-arquitectura/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-01/
+```
+
+#### 🔄 Si vas a resolver la Semana 02 (Deployments):
+```bash
+mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02
+cp semana-02-deployments/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/
+```
+
+#### 🌐 Si vas a resolver la Semana 03 (Services y Gateway API):
+```bash
+mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-03
+cp semana-03-services-gateway/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-03/
 ```
 
 *(Para semanas futuras —`semana-02`, `semana-03`, etc.— el proceso es idéntico: creas la carpeta `semana-XX` y copias allí los archivos desde `semana-XX-.../2.reto-roto/`).*
@@ -189,7 +202,7 @@ git push origin TU-USUARIO/semana-01
 ## ❓ Preguntas y Dudas Frecuentes de la Comunidad
 
 <details>
-<summary><b>1. ¿Puedo subir mis archivos directamente desde la página web de GitHub sin usar comandos Git?</b></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>1. ¿Puedo subir mis archivos directamente desde la página web de GitHub sin usar comandos Git?</b></summary>
 <br>
 
 ¡Sí! Si tienes problemas con Git en tu terminal, puedes hacerlo desde el navegador:
@@ -202,7 +215,7 @@ git push origin TU-USUARIO/semana-01
 </details>
 
 <details>
-<summary><b>2. El comando `kubectl apply` dice que no puede cambiar un campo de un Pod que ya existe. ¿Qué hago?</b></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>2. El comando `kubectl apply` dice que no puede cambiar un campo de un Pod que ya existe. ¿Qué hago?</b></summary>
 <br>
 
 Los Pods activos en Kubernetes no permiten modificar ciertos campos en caliente (como los puertos o recursos). Si ya habías aplicado el Pod roto antes, bórralo primero y vuelve a crearlo con tu archivo corregido:
@@ -217,7 +230,7 @@ kubectl replace --force -f aportes-comunidad/soluciones-retos/TU-USUARIO/semana-
 </details>
 
 <details>
-<summary><b>3. ¿Qué pasa si solo logré resolver 2 de los 4 retos de la semana? ¿Puedo enviarlos igual?</b></summary>
+<summary><img src="../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>3. ¿Qué pasa si solo logré resolver 2 de los 4 retos de la semana? ¿Puedo enviarlos igual?</b></summary>
 <br>
 
 **¡Claro que sí!** Cada reto válido suma **+10 XP** individuales en tu marcador de [`ASISTENTES.md`](../ASISTENTES.md). Además, si tienes dudas con alguno de los retos restantes, puedes dejar tu pregunta en los comentarios de tu Pull Request y un mentor te dará pistas para completarlo.

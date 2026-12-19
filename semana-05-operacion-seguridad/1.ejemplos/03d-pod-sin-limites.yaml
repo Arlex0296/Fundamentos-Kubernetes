@@ -1,0 +1,11 @@
+# 🏢 Lab 3 (Paso 4): Pod sin resources para comprobar la inyección del LimitRange
+apiVersion: v1
+kind: Pod
+metadata:
+  name: barista-con-limites
+  namespace: kubecafe-sucursal
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "sleep 3600"]

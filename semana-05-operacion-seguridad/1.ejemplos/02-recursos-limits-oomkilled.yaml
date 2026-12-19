@@ -1,0 +1,43 @@
+# ⚡ Lab 2: Requests, Limits y Simulación Controlada de OOMKilled (Exit Code 137)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oom-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oom-demo
+  template:
+    metadata:
+      labels:
+        app: oom-demo
+    spec:
+      containers:
+        - name: stress-mem
+          image: python:3.12-alpine
+          command:
+            - python3
+            - -c
+            - |
+              import os, time
+              def ram_mib():
+                  for p in ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"):
+                      if os.path.exists(p):
+                          return int(open(p).read().strip()) / (1024 * 1024)
+                  return 0.0
+              print(f"Inicio | RAM cgroup: {ram_mib():.1f} MiB / 32 MiB", flush=True)
+              time.sleep(10)
+              data = []
+              for i in range(15):
+                  data.append("A" * (2 * 1024 * 1024))
+                  print(f"Paso {i+1} | RAM cgroup: {ram_mib():.1f} MiB / 32 MiB", flush=True)
+                  time.sleep(3)
+              time.sleep(3600)
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "16Mi"
+            limits:
+              cpu: "200m"
+              memory: "32Mi"

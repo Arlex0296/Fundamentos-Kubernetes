@@ -1,0 +1,27 @@
+# Reto 02: Contenedor muere con OOMKilled (Exit Code 137)
+# Solución: el proceso reserva unos 24 MiB más lo que ocupa Python, y el límite era 8Mi,
+# así que el kernel lo mataba apenas arrancaba. Subí requests y limits de memoria a 64Mi:
+# deja margen y, al ser iguales, el nodo le reserva toda la memoria que puede usar.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-02-oom
+spec:
+  containers:
+    - name: app
+      image: python:3.12-alpine
+      command:
+        - python3
+        - -c
+        - |
+          import time
+          data = "A" * (24 * 1024 * 1024)
+          print("Memoria asignada correctamente:", len(data))
+          time.sleep(3600)
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "50m"
+        limits:
+          memory: "64Mi"
+          cpu: "100m"

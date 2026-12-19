@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="32" role="img" aria-label="PORTAFOLIO: INSIGNIAS Y BADGES">
+  <defs>
+    <clipPath id="r"><rect width="294" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="122" height="32" fill="#0F172A"/>
+    <rect x="122" width="172" height="32" fill="#2563EB"/>
+  </g>
+  <g transform="translate(10, 8)"><path fill="#FFF" d="M8 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-2.5 8.8L8 9.5l2.5.8V15L8 13.5 5.5 15v-4.7Z"/></g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="74.0" y="20">PORTAFOLIO</text>
+    <text x="208.0" y="20">INSIGNIAS Y BADGES</text>
+  </g>
+</svg>

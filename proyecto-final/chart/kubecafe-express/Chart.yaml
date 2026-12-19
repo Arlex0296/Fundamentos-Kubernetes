@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kubecafe-express
+description: Proyecto Final KubeCafé Express — Mostrador + Caja + Barista + PostgreSQL StatefulSet + StorageClass Dinámico + Zero Trust + GitOps
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

@@ -2,9 +2,9 @@
 
 <div align="center">
 
-[![Documentación Oficial kubectl](https://img.shields.io/badge/Docs_Oficiales-Cheat_Sheet_kubectl-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io/es/docs/reference/kubectl/cheatsheet/)
-[![Krew Plugins](https://img.shields.io/badge/Gestor_de_Plugins-Krew_SIG_CLI-00C7B7?style=for-the-badge&logo=kubernetes&logoColor=white)](https://krew.sigs.k8s.io/)
-[![Starship Prompt](https://img.shields.io/badge/Prompt_Inteligente-Starship.rs-DD0B78?style=for-the-badge&logo=starship&logoColor=white)](https://starship.rs/)
+[![Documentación Oficial kubectl](./insignias/botones/doc-kubectl.svg)](https://kubernetes.io/es/docs/reference/kubectl/cheatsheet/)
+[![Krew Plugins](./insignias/botones/doc-krew.svg)](https://krew.sigs.k8s.io/)
+[![Starship Prompt](./insignias/botones/doc-starship.svg)](https://starship.rs/)
 
 </div>
 
@@ -28,7 +28,7 @@
 Selecciona tu sistema operativo para instalar los utilitarios recomendados por la comunidad de **Cloud Native Medellín**:
 
 <details open>
-<summary><b>🍎 macOS (con Homebrew)</b></summary>
+<summary><img src="./insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🍎 macOS (con Homebrew)</b></summary>
 <br>
 
 ```bash
@@ -44,7 +44,7 @@ brew install kubectx
 </details>
 
 <details>
-<summary><b>🐧 Linux (Ubuntu / Debian / WSL2 en Windows)</b></summary>
+<summary><img src="./insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🐧 Linux (Ubuntu / Debian / WSL2 en Windows)</b></summary>
 <br>
 
 ```bash

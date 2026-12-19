@@ -7,6 +7,20 @@ En esta carpeta aprenderás las dos formas de trabajar con Kubernetes (**Modo Im
 
 ---
 
+## 📦 Paso 0: Prepara tu Entorno (Clonar y Ruta de Trabajo)
+
+Todos los comandos de esta semana se ejecutan desde la **raíz del repositorio (`Fundamentos-Kubernetes`)**:
+
+```bash
+# 1. Clonar el repositorio oficial del workshop
+git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git
+
+# 2. Entrar a la raíz del repositorio (ruta de trabajo)
+cd Fundamentos-Kubernetes
+```
+
+---
+
 ## 🧭 Índice Rápido
 
 1. [⚖️ Modo Imperativo (Interactivo) vs. Modo Declarativo](#️-1-modo-imperativo-interactivo-vs-modo-declarativo)
@@ -27,22 +41,22 @@ En esta carpeta aprenderás las dos formas de trabajar con Kubernetes (**Modo Im
 
 ## ⚖️ 1. Modo Imperativo (Interactivo) vs. Modo Declarativo
 
-En Kubernetes existen dos filosofías para crear y administrar recursos. En [**☕ KubeCafé**](../../recursos/de-un-tinto-a-kubernetes.md), imagínalo como la diferencia entre **gritarle un pedido rápido al cajero** vs. **entregar la comanda oficial impresa y archivada en el Libro Contable (`etcd`)**:
+En Kubernetes existen dos filosofías para crear y administrar recursos. En [**☕ KubeCafé**](../../recursos/de-un-tinto-a-kubernetes.md), imagínalo como la diferencia entre **gritarle un pedido rápido al cajero** vs. **entregar la orden oficial impresa y archivada en el Libro Contable (`etcd`)**:
 
 ```mermaid
 flowchart LR
     subgraph Imperativo ["⚡ Modo Imperativo / Interactivo (Pedido a viva voz)"]
         I1["👤 Ingeniero"] -->|"k run / k create / k edit\n(Cómo hacerlo paso a paso)"| API1["🛎️ kube-apiserver (Caja)"]
     end
-    subgraph Declarativo ["📜 Modo Declarativo (Comanda Oficial en Git)"]
-        D1["👤 Ingeniero"] -->|"Escribe estado deseado"| Y["📄 archivo.yaml (Comanda)"]
+    subgraph Declarativo ["📜 Modo Declarativo (Orden Oficial en Git)"]
+        D1["👤 Ingeniero"] -->|"Escribe estado deseado"| Y["📄 archivo.yaml (Orden)"]
         Y -->|"k apply -f archivo.yaml\n(Qué bandeja final quiero)"| API2["🛎️ kube-apiserver (Caja)"]
     end
 ```
 
 | Característica | ⚡ Modo Imperativo / Interactivo | 📜 Modo Declarativo |
 | :--- | :--- | :--- |
-| **En ☕ KubeCafé** | Pides en el mostrador a viva voz: *"¡Sírvanme un expreso rápido!"*. | Entregas una comanda escrita y firmada con la receta exacta que queda archivada. |
+| **En ☕ KubeCafé** | Pides en el mostrador a viva voz: *"¡Sírvanme un expreso rápido!"*. | Entregas una orden escrita y firmada con la receta exacta que queda archivada. |
 | **¿Qué le dices a K8s?** | **Cómo** hacer algo mediante órdenes directas en la terminal. | **Qué** estado final deseas alcanzar descrito en un archivo `.yaml`. |
 | **Comandos típicos** | `k run`, `k create`, `k expose`, `k scale`, `k edit`, `k delete pod X` | `k apply -f archivo.yaml`, `k diff -f archivo.yaml`, `k delete -f archivo.yaml` |
 | **Trazabilidad / Auditoría** | ❌ Baja (si no guardas el comando, nadie sabe qué cambiaste). | ✅ Alta (el archivo YAML vive en Git con historial de commits y PRs). |
@@ -238,7 +252,7 @@ k delete -f .
 * **Archivo YAML:** [`01-mi-primer-pod.yaml`](./01-mi-primer-pod.yaml)
 * **Nombre del Pod en el clúster:** **`hola-medellin`**
 * **Contenedor:** `servidor-web` (`nginx:alpine` escuchando en puerto `80`)
-* **En ☕ KubeCafé:** Es la comanda más sencilla: una bandeja (`Pod`) con una sola taza de café (`servidor-web`).
+* **En ☕ KubeCafé:** Es la orden más sencilla: una bandeja (`Pod`) con una sola taza de café (`servidor-web`).
 
 ### 🚀 Paso a Paso de Ejecución:
 
@@ -416,6 +430,16 @@ k delete -f 03-pod-con-recursos-y-env.yaml
 * Siempre se ejecutan **antes** de los contenedores de la sección `containers`.
 * Si hay varios `initContainers`, se ejecutan **en orden secuencial estricto**, uno tras otro.
 * **Deben finalizar con código de salida 0**. Si fallan, Kubernetes reinicia el Pod hasta que tengan éxito.
+
+```mermaid
+flowchart TD
+    S1_INIT["1️⃣ initContainer: inicializador\n(Prepara /trabajo/index.html)"] -->|"Exit 0 ✅"| S1_VOL["📁 Volumen emptyDir\ndatos-inicio"]
+    S1_VOL -->|"Montado en /usr/share/nginx/html"| S1_MAIN["2️⃣ Contenedor Principal:\nservidor-web (Nginx)"]
+
+    style S1_INIT fill:#d97706,color:#fff
+    style S1_VOL fill:#7c3aed,color:#fff
+    style S1_MAIN fill:#16a34a,color:#fff
+```
 
 ### 🚀 Paso a Paso de Ejecución:
 

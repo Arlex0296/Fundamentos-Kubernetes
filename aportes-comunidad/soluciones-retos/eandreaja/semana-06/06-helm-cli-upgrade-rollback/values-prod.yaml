@@ -1,0 +1,7 @@
+# Reto 06: values de producción
+# Solución: el tag 'version-fantasma-999' no existe en Docker Hub y el Pod nuevo se quedaba en
+# ImagePullBackOff. Después de practicar el rollback lo cambié por 'alpine', el mismo de values.yaml.
+replicaCount: 2
+image:
+  repository: nginx
+  tag: alpine

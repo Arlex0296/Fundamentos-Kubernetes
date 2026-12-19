@@ -1,0 +1,23 @@
+# Reto 01: LivenessProbe apuntando a ruta inexistente (HTTP 404)
+# Solución: la probe preguntaba por una ruta que nginx no tiene y respondía 404,
+# así que el kubelet reiniciaba el contenedor una y otra vez. Ahora pregunta por '/',
+# que nginx responde con 200.
+# Además subí initialDelaySeconds de 2 a 5: con 2 segundos los primeros chequeos
+# llegaban antes de que nginx escuchara y daban 'connection refused'.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-01-probe
+spec:
+  containers:
+    - name: web
+      image: nginx:alpine
+      ports:
+        - containerPort: 80
+      livenessProbe:
+        httpGet:
+          path: /
+          port: 80
+        initialDelaySeconds: 5
+        periodSeconds: 3
+        failureThreshold: 2

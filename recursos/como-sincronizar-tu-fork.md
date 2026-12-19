@@ -2,8 +2,8 @@
 
 <div align="center">
 
-[![Documentación Oficial GitHub](https://img.shields.io/badge/Docs_GitHub-Sincronizar_un_Fork-181717?style=for-the-badge&logo=github&logoColor=white)](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
-[![Documentación Oficial Git](https://img.shields.io/badge/Docs_Git-Remotes_y_Upstream-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Trabajar-con-Remotos)
+[![Documentación Oficial GitHub](./insignias/botones/doc-gh-fork.svg)](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
+[![Documentación Oficial Git](./insignias/botones/doc-git-upstream.svg)](https://git-scm.com/book/es/v2/Fundamentos-de-Git-Trabajar-con-Remotos)
 
 </div>
 
@@ -115,7 +115,7 @@ git push origin main
 ## 🛟 Solución de Problemas Frecuentes al Sincronizar
 
 <details>
-<summary><b>❌ Error: "Your local changes to the following files would be overwritten by merge"</b></summary>
+<summary><img src="./insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>❌ Error: "Your local changes to the following files would be overwritten by merge"</b></summary>
 <br>
 
 Esto ocurre cuando modificaste algún archivo sin hacer commit o tocaste por accidente un archivo fuera de tu carpeta personal.
@@ -136,7 +136,7 @@ git stash pop
 </details>
 
 <details>
-<summary><b>❌ Error: "Not possible to fast-forward, aborting" al hacer `git merge --ff-only`</b></summary>
+<summary><img src="./insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>❌ Error: "Not possible to fast-forward, aborting" al hacer `git merge --ff-only`</b></summary>
 <br>
 
 Esto pasa si hiciste commits directamente sobre tu rama `main` en lugar de crear una rama separada (`TU-USUARIO/semana-XX`).

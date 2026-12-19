@@ -1,0 +1,46 @@
+# 🚨 RETO 2 (Nivel Medio): El Despliegue Fallido y el Bloqueo de Réplicas 🚨
+# Síntoma: Al hacer 'kubectl apply', el Deployment se crea pero NUNCA queda en estado Ready.
+#          'kubectl get deployments' muestra '0/3 READY' y los Pods entran en 'ImagePullBackOff'.
+#
+# Pista: Revisa qué imagen se configuró en el contenedor. Si la etiqueta no existe en el Registry,
+#        el Deployment se queda esperando eternamente.
+# Misión: Cambia la imagen por una imagen válida y funcional (por ejemplo 'nginx:alpine')
+#         para que las 3 réplicas alcancen el estado '3/3 READY'.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-02-imagen
+  labels:
+    reto: "2"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tienda-online
+  template:
+    metadata:
+      labels:
+        app: tienda-online
+    spec:
+      containers:
+        - name: app
+          # Fallo: image: nginx:version-fantasma-prod-999 no existe en el Registry. Descubierto
+          # con 'kubectl get deployments' ('0/3 READY') y 'kubectl describe pod <pod>' -> Events:
+          # "Failed to pull image ...version-fantasma-prod-999...: not found" y luego
+          # "Error: ImagePullBackOff". Con el ReplicaSet original (sin revisión previa buena) las
+          # 3 réplicas se crean pero ninguna arranca: 3/3 "pods creados" pero 0/3 "Ready".
+          # Se probó también el flujo completo de rollback: desplegar primero esta misma imagen
+          # buena (revisión 1), actualizar en caliente a la imagen rota (revisión 2) y comprobar
+          # que el rollout queda atascado ("1 of 3 updated replicas are available / Progressing")
+          # SIN tumbar las 3 réplicas sanas de la revisión 1 (maxUnavailable=0 por defecto en
+          # RollingUpdate con 3 réplicas); luego 'kubectl rollout undo' regresa a la revisión 1 y
+          # el Deployment vuelve a 3/3 Ready. Evidencia completa en evidencias/semana-02/.
+          # Arreglo (fijo, de fábrica): se usa un tag real y liviano (nginx:alpine).
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "30m"
+              memory: "32Mi"

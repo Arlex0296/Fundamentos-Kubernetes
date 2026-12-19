@@ -1,0 +1,22 @@
+{
+  "uid": "kubecafe-ci",
+  "title": "KubeCafé Express",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "title": "Conexión de Caja a PostgreSQL", "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "min(kubecafe_db_up)", "instant": true }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [
+        { "color": "red", "value": null }, { "color": "green", "value": 1 }
+      ] } } }
+    },
+    {
+      "id": 2, "title": "Pedidos por estado", "type": "timeseries",
+      "gridPos": { "x": 8, "y": 0, "w": 16, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "max by (status) (kubecafe_orders_total)", "legendFormat": "{{status}}" }]
+    }
+  ]
+}

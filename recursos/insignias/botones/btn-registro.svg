@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="32" role="img" aria-label="TRIPULACIÓN: + REGÍSTRATE AQUÍ">
+  <defs>
+    <clipPath id="r"><rect width="294" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="130" height="32" fill="#0F172A"/>
+    <rect x="130" width="164" height="32" fill="#16A34A"/>
+  </g>
+  <g transform="translate(10, 8)"><path fill="#FFF" d="M6.5 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2 13a4.5 4.5 0 0 1 9 0H2Zm10.5-6V5h1.5v2H16v1.5h-2v2h-1.5v-2h-2V7h2Z"/></g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="78.0" y="20">TRIPULACIÓN</text>
+    <text x="212.0" y="20">+ REGÍSTRATE AQUÍ</text>
+  </g>
+</svg>

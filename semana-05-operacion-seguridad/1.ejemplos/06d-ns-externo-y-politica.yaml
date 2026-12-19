@@ -1,0 +1,41 @@
+# 🧱 Lab 6 (Ejercicio 3): Aislamiento entre Namespaces con namespaceSelector + podSelector
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubecafe-externo
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cliente-externo
+  namespace: kubecafe-externo
+  labels:
+    rol: backend
+spec:
+  containers:
+    - name: client
+      image: busybox:1.36
+      command: ["sh", "-c", "sleep 3600"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: permitir-ns-autorizado
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: bd-secreta
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              acceso: autorizado
+          podSelector:
+            matchLabels:
+              rol: backend
+      ports:
+        - protocol: TCP
+          port: 80

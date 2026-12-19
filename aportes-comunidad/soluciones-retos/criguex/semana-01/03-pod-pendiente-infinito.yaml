@@ -1,0 +1,29 @@
+# 🚨 RETO 3 (Nivel Medio): El Pod demasiado exigente 🚨
+# Síntoma: El Pod se crea, pero se queda en estado 'Pending' para siempre y nunca arranca.
+# Pista: El Scheduler está buscando un servidor libre pero ninguno cumple los requisitos.
+#        Ejecuta 'kubectl describe pod reto-03-exigente' y mira por qué el Scheduler lo rechazó.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-03-exigente
+  labels:
+    reto: "3"
+spec:
+  containers:
+    - name: app-glotona
+      image: nginx:alpine
+      resources:
+        requests:
+          # Fallo: memory: "500Gi" y cpu: "64" superan por mucho la capacidad real de CUALQUIER
+          # nodo del clúster. Descubierto con 'kubectl describe pod reto-03-exigente' -> Events:
+          # "0/3 nodes are available: 1 node(s) had untolerated taint
+          # {node-role.kubernetes.io/control-plane: }, 2 Insufficient cpu, 2 Insufficient
+          # memory." Es decir: el control-plane queda descartado de entrada por su taint, y los
+          # 2 workers reales (kubecafe-worker, kubecafe-worker2) solo tienen 12 cpu / ~39Gi de
+          # memoria asignable cada uno (kubectl get nodes -o jsonpath de .status.allocatable),
+          # muy por debajo de lo pedido.
+          # Arreglo: se piden recursos realistas que caben de sobra en cualquiera de los 2
+          # workers, para que el Scheduler pueda asignar el Pod de inmediato.
+          memory: "128Mi"
+          cpu: "250m"

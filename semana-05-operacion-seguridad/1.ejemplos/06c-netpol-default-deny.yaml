@@ -1,0 +1,9 @@
+# 🧱 Lab 6 (Ejercicio 2): Default Deny Ingress para todos los Pods del namespace default
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all-ingress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress

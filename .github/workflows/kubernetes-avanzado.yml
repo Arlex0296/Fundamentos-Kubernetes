@@ -1,0 +1,104 @@
+name: Kubernetes avanzado
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      grupo:
+        description: Grupo de pruebas
+        type: choice
+        options: [todos, operacion, observabilidad, gitops, registro]
+        default: todos
+
+permissions:
+  contents: read
+
+jobs:
+  laboratorio:
+    name: Kind · ${{ matrix.grupo }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        grupo: ${{ fromJSON((!inputs.grupo || inputs.grupo == 'todos') && '["operacion","observabilidad","gitops","registro"]' || format('["{0}"]', inputs.grupo)) }}
+    concurrency:
+      group: avanzado-${{ github.ref }}-${{ matrix.grupo }}
+      cancel-in-progress: true
+    env:
+      GRUPO: ${{ matrix.grupo }}
+      CLUSTER: kubecafe-ci-${{ matrix.grupo }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Preparar herramientas y kubeconfig aislado
+        run: |
+          export GOBIN="$RUNNER_TEMP/ci-tools"
+          mkdir -p "$GOBIN"
+          go install sigs.k8s.io/kind@v0.30.0
+          if [[ "$GRUPO" == registro ]]; then
+            go install github.com/google/go-containerregistry/cmd/crane@v0.20.6
+          fi
+          echo "$GOBIN" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/kind.config" >> "$GITHUB_ENV"
+
+      - name: Crear Kind con Cilium
+        run: |
+          kind create cluster --name "$CLUSTER" --config .github/kind/advanced.yaml \
+            --image kindest/node:v1.34.0 --kubeconfig "$KUBECONFIG"
+          if [[ "$GRUPO" == operacion ]]; then
+            curl -fsSL --retry 3 https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.3.0/standard-install.yaml |
+              kubectl apply --server-side -f -
+          fi
+          helm repo add cilium https://helm.cilium.io/
+          api=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+          helm install cilium cilium/cilium --version 1.18.6 -n kube-system \
+            --set ipam.mode=kubernetes --set operator.replicas=1 --set kubeProxyReplacement=true \
+            --set k8sServiceHost="$api" --set k8sServicePort=6443 \
+            --set gatewayAPI.enabled=${{ matrix.grupo == 'operacion' }} --wait --timeout 5m
+          kubectl wait --for=condition=Ready nodes --all --timeout=180s
+          kubectl -n kube-system rollout status deployment/coredns --timeout=90s
+
+      - name: Construir imágenes del laboratorio
+        run: |
+          docker build -t kubecafe-caja:1.0.0 proyecto-final/app/caja
+          if [[ "$GRUPO" != registro ]]; then
+            for app in barista mostrador; do
+              docker build -t "kubecafe-${app}:1.0.0" "proyecto-final/app/$app"
+            done
+            kind load docker-image --name "$CLUSTER" kubecafe-{caja,barista,mostrador}:1.0.0
+          fi
+          if [[ "$GRUPO" == gitops ]]; then
+            docker build -t kubecafe-git:ci .github/kind/advanced/git
+            kind load docker-image --name "$CLUSTER" kubecafe-git:ci
+          fi
+
+      - name: Ejecutar pruebas funcionales
+        run: proyecto-final/scripts/test-avanzado.sh "$CLUSTER" "$GRUPO"
+
+      - name: Diagnóstico sin credenciales
+        if: failure() && env.KUBECONFIG != ''
+        run: |
+          mkdir -p diagnostico
+          kubectl get pods,pvc,svc,hpa -A > diagnostico/recursos.txt || true
+          kubectl get events -A --sort-by=.metadata.creationTimestamp \
+            -o custom-columns=NS:.metadata.namespace,RECURSO:.involvedObject.name,MOTIVO:.reason > diagnostico/eventos.txt || true
+          case "$GRUPO" in
+            operacion) kubectl get gateway,httproute -A > diagnostico/red.txt ;;
+            observabilidad) kubectl get servicemonitors -A > diagnostico/metricas.txt ;;
+            gitops) kubectl get applications -A > diagnostico/gitops.txt ;;
+          esac
+
+      - name: Eliminar el clúster temporal
+        if: always() && env.KUBECONFIG != ''
+        run: kind delete cluster --name "$CLUSTER" --kubeconfig "$KUBECONFIG"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure() && env.KUBECONFIG != ''
+        with:
+          name: diagnostico-${{ matrix.grupo }}
+          path: diagnostico/
+          retention-days: 1

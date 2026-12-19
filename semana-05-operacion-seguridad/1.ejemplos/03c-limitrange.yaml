@@ -1,0 +1,15 @@
+# 🏢 Lab 3 (Paso 3): LimitRange con valores por defecto por contenedor
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: limites-defecto-sucursal
+  namespace: kubecafe-sucursal
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: "50m"
+        memory: "64Mi"
+      default:
+        cpu: "150m"
+        memory: "128Mi"

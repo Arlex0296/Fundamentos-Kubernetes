@@ -1,0 +1,16 @@
+# Reto 03: el Pod pedía 500Gi de memoria y 64 CPU, requisitos imposibles para un clúster local.
+# Se redujeron a requests razonables para un laboratorio.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-03-exigente
+  labels:
+    reto: "3"
+spec:
+  containers:
+    - name: app-glotona
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: "128Mi"
+          cpu: "100m"

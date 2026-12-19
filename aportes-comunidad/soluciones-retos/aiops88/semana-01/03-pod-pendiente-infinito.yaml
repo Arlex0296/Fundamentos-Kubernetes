@@ -1,0 +1,23 @@
+# 🚨 RETO 3 (Nivel Medio): El Pod demasiado exigente 🚨
+# Síntoma: El Pod se crea, pero se queda en estado 'Pending' para siempre y nunca arranca.
+# Pista: El Scheduler está buscando un servidor libre pero ninguno cumple los requisitos.
+#        Ejecuta 'kubectl describe pod reto-03-exigente' y mira por qué el Scheduler lo rechazó.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-03-exigente
+  labels:
+    reto: "3"
+spec:
+  containers:
+    - name: app-glotona
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: "16Mi"
+          cpu: "100m"
+
+#Cambio Airy: requests de 500Gi y 64 CPU superaban el Allocatable del nodo (14 CPU, ~7.5Gi). El Scheduler no encontraba nodo y el Pod quedaba Pending (FailedScheduling: Insufficient cpu, Insufficient memory).
+#Los requests son reservas, no consumo: el Scheduler suma requests, no mira el uso real. Valores ajustados a un nginx en reposo: 100m de CPU y 16Mi de memoria.
+#Unidades: m (milicores) va con cpu, Mi/Gi va con memory. Cruzarlas es una Quantity válida que el API Server acepta pero no tiene sentido.

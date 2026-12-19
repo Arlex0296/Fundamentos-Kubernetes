@@ -1,0 +1,26 @@
+# Reto 03: Falta nindent al inyectar resources con toYaml
+# Solución: toYaml escribe el bloque pegado al margen y el guion de apertura borra el salto de
+# línea anterior, así que salía 'resources:limits:' y el YAML quedaba roto. Con '| nindent 12'
+# cada línea empieza en una línea nueva con 12 espacios, justo debajo de 'resources:'.
+# Ojo: Helm procesa las llaves dobles aunque estén en un comentario, por eso no las escribo aquí.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-reto-03
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: reto-03
+  template:
+    metadata:
+      labels:
+        app: reto-03
+    spec:
+      containers:
+        - name: web
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 80
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

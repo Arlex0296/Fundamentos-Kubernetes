@@ -2,10 +2,10 @@
 
 <div align="center">
 
-[![Registrarme en 30 seg](https://img.shields.io/badge/⛵_Registrarme_en_ASISTENTES-2ea44f?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
-[![Llenar Bitácora (+10 XP)](https://img.shields.io/badge/📔_Bitácora_y_Portafolio_(+10_XP)-8B5CF6?style=for-the-badge&logo=github)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
-[![Sincronizar Fork](https://img.shields.io/badge/🔄_Cómo_Sincronizar_tu_Fork-00C7B7?style=for-the-badge&logo=git&logoColor=white)](./recursos/como-sincronizar-tu-fork.md)
-[![Ver Ranking](https://img.shields.io/badge/🏆_Ranking_y_Portafolios-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](./ASISTENTES.md)
+[![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
+[![Llenar Bitácora (+10 XP)](./recursos/insignias/botones/btn-bitacora.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)
+[![Sincronizar Fork](./recursos/insignias/botones/doc-sync-fork.svg)](./recursos/como-sincronizar-tu-fork.md)
+[![Ver Ranking](./recursos/insignias/botones/btn-insignias.svg)](./ASISTENTES.md)
 
 </div>
 
@@ -30,10 +30,13 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 
 > [!TIP]
 > **🤖 Gamificación Automática (+XP y Rangos):** ¡No te preocupes por cambiar tu rango a mano! Nuestro bot de GitHub Actions valida tus soluciones y bitácoras, suma tus XP y actualiza tu medalla en [`ASISTENTES.md`](./ASISTENTES.md):
-> * **+10 XP** por registro inicial • **+10 XP** por cada reto roto validado • **+10 XP Bonus** por cada bitácora semanal.
+> * **+10 XP** registro inicial • **+10 XP** por reto roto • **+10 XP** por bitácora semanal • **+250 XP** por Proyecto Final (`proyecto-final/`) • hasta **+350 XP** en bonus de producción y comunidad (`1,000 XP` máximo).
 > * ⛵ **Marinero (Bronce):** Registro inicial (`10 XP` base).
 > * 🧭 **Timonel K8s (Plata):** **2+ Semanas** completadas al 100%.
-> * ⚓ **Capitán K8s (Oro):** **6 Semanas** completadas al 100% + proyecto final.
+> * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100%.
+> * 🏆 **Almirante K8s (💎 Élite):** **7 Semanas + `1,000 XP`** (Proyecto Final + Bonus Producción/Comunidad).
+>
+> 💡 *Si vas a entregar el Proyecto Final, valida tu carpeta antes de abrir PR con `./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario>`.*
 
 ---
 
@@ -99,9 +102,15 @@ cp semana-01-arquitectura/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/
 
 ---
 
-### Paso 4: Guarda tus cambios (`git add` y `git commit`)
+### Paso 4: Valida y guarda tus cambios (`verificar-reto.sh`, `git add` y `git commit`)
 
 Cuando edites los archivos **dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-XX/`** en VS Code y los guardes (`Cmd + S` o `Ctrl + S`), los cambios están en tu disco, pero Git todavía no los ha registrado en su historia oficial.
+
+#### 0. Valida tus retos localmente antes de subirlos (recomendado):
+```bash
+./scripts/verificar-reto.sh TU-USUARIO
+```
+* **¿Qué hace?** Verifica sintaxis YAML, comprueba que no hayas tocado archivos protegidos fuera de tu carpeta y te muestra localmente el resultado (`✅ OK` / `❌ FAIL`) antes de abrir el Pull Request.
 
 Para guardarlos en Git, ejecutas dos comandos:
 
@@ -110,6 +119,11 @@ Para guardarlos en Git, ejecutas dos comandos:
 git add aportes-comunidad/soluciones-retos/TU-USUARIO/
 ```
 * **¿Qué hace?** Agrega únicamente tus soluciones en `aportes-comunidad/soluciones-retos/TU-USUARIO/` y evita subir por accidente cambios en los archivos originales de `2.reto-roto/`. Verifica con `git status` que no hayas modificado nada fuera de tu carpeta.
+
+> [!WARNING]
+> **🤖 Validación Automática en tu Pull Request:**  
+> Al abrir tu PR, nuestro bot evaluará cada reto automáticamente y publicará una tabla con el estado (`✅ OK` / `❌ FAIL`).  
+> Si modificas por error archivos protegidos como `ASISTENTES.md`, `README.md` o `asistentes.json`, el check fallará para evitar conflictos de merge (el bot los actualiza solo después del merge).
 
 #### 2. Sella y titula tu paquete:
 ```bash
@@ -162,7 +176,7 @@ git push origin TU-USUARIO/semana-01
 ## ❓ Preguntas Frecuentes de la Comunidad
 
 <details>
-<summary><b>1. ¿Tengo que hacer Fork y Clone cada semana?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>1. ¿Tengo que hacer Fork y Clone cada semana?</b></summary>
 <br>
 
 **¡No!** El *Fork* y el *Clone* (Pasos 1 y 2) se hacen **una sola vez** al inicio del workshop.  
@@ -174,7 +188,7 @@ En las semanas siguientes (Semana 2, 3, 4, etc.) solo tienes que:
 </details>
 
 <details>
-<summary><b>2. ¿Cómo descargo los nuevos ejercicios que el profesor suba al repositorio original?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>2. ¿Cómo descargo los nuevos ejercicios que el profesor suba al repositorio original?</b></summary>
 <br>
 
 A medida que avancen las semanas, el repositorio principal tendrá nuevos ejemplos y retos. Para traerlos a tu copia:
@@ -190,9 +204,94 @@ A medida que avancen las semanas, el repositorio principal tendrá nuevos ejempl
 </details>
 
 <details>
-<summary><b>3. ¿Qué pasa si me equivoco en un archivo o cometo un error?</b></summary>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>3. ¿Qué pasa si me equivoco en un archivo o cometo un error?</b></summary>
 <br>
 
 ¡Absolutamente nada malo! **Este repositorio está hecho para romper cosas sin miedo y aprender.**  
 Si algo no te cuadra o no compila, déjalo en el PR y pide ayuda en los comentarios; los mentores de la comunidad te guiarán con gusto.
 </details>
+
+## Pruebas de integración de KubeCafé
+
+En **Actions → KubeCafé en Kind → Run workflow** puedes probar una rama.
+El [workflow](.github/workflows/integration-kind.yml) también se ejecuta en PR y en
+cambios de `main` que afecten la aplicación, el chart, la configuración de Kind,
+el script de integración o el propio workflow. Las entregas de estudiantes en
+`aportes-comunidad/` por sí solas no crean un clúster.
+
+Cada ejecución usa un runner Ubuntu estándar y un clúster temporal con Cilium.
+El [script de integración](proyecto-final/scripts/test-integracion.sh) ejecuta Helm Test,
+crea un pedido y espera a que Barista lo marque como listo. Luego reinicia Caja y
+recrea el Pod de PostgreSQL para comprobar que el pedido persiste. Por último,
+verifica que un cliente autorizado alcanza Caja y que un Pod aislado resuelve
+su nombre pero no puede abrir una conexión TCP al mismo servicio.
+
+**Usa únicamente un clúster desechable para estas pruebas.** El script modifica
+recursos en `kubecafe-ci` y exige un contexto `kind-kubecafe-ci-*`.
+Si falla la integración, revisa el paso que falló y el artefacto
+`diagnostico-kind`, disponible durante un día. El workflow intenta eliminar
+el clúster incluso si las pruebas fallan.
+
+Los [controles estáticos](.github/workflows/lint-yaml.yml) ejecutan Actionlint
+sobre los workflows, ShellCheck sobre los scripts oficiales, Gitleaks sobre la
+instantánea de Git y Kubeconform sobre los charts renderizados. Los retos rotos
+no se usan como manifiestos válidos. El escaneo de secretos incluye los retos
+y los aportes, y no recorre el historial de commits.
+
+## Revisión de bonus
+
+Las solicitudes viven en `comunidad-bonus.json`. El registro de decisiones
+[.github/bonus-verificados.json](.github/bonus-verificados.json) queda fuera de las carpetas
+de estudiantes. Solo el equipo de mantenimiento debe aprobar cambios a ese registro.
+Para acreditar una publicación o un video, verifica que sea público, pertenezca al
+estudiante y cumpla la [rúbrica](proyecto-final/README.md#verificación-de-los-bonus-de-comunidad).
+Añade el campo correspondiente bajo el usuario en minúsculas, conservando sus otros campos.
+
+```json
+{
+  "usuario": {
+    "video_demo_url": {
+      "url": "https://youtu.be/ID_DEL_VIDEO",
+      "estado": "verificado"
+    }
+  }
+}
+```
+
+Usa `social_post_url` para redes y `corregir` si falta algún requisito. Usa la URL
+normalizada por el formulario. La ausencia de una decisión deja un enlace válido
+pendiente. Al integrar el cambio en main, el workflow de gamificación recalcula los XP.
+
+Los campos de GitHub los actualiza el bot mediante la API. Ante una caída temporal
+se conserva la última decisión para el mismo enlace. Para volver a comprobarlos,
+ejecuta el workflow de gamificación sin indicar un PR. Los formularios de comunidad
+se cierran tras registrar la solicitud y su estado, incluso si la revisión sigue pendiente.
+
+Ejecuta `node --test scripts/test-bonus.js` para las pruebas con respuestas simuladas de GitHub
+y `node scripts/test-validadores.js` para los retos, Argo CD, las capturas y el cálculo de XP.
+La segunda suite usa Helm y las dependencias Python descritas en el proyecto final.
+
+## Kubernetes avanzado
+
+En **Actions → Kubernetes avanzado → Run workflow**, elige un grupo o `todos`.
+El [workflow](.github/workflows/kubernetes-avanzado.yml) también se ejecuta los lunes
+a las 06:17 UTC. Cada grupo usa un runner Ubuntu estándar y un clúster Kind
+desechable con Cilium. Hay hasta dos grupos en paralelo, cada uno con un máximo
+de 30 minutos. Un fallo no cancela los demás. Los PR mantienen su flujo habitual.
+
+| Grupo | Qué debe pasar |
+| --- | --- |
+| `operacion` | Cilium acepta la HTTPRoute, el Gateway responde con la base conectada, el HPA escala Barista y Helm recupera dos réplicas del Mostrador y el tráfico después del rollback. Barista llega a Caja y tiene bloqueado el acceso directo a PostgreSQL. |
+| `observabilidad` | Prometheus descubre ambas réplicas de Caja, las dos reportan conexión a PostgreSQL y Grafana carga el dashboard y consulta la métrica de disponibilidad. |
+| `gitops` | Argo CD sincroniza el chart y sus valores desde el mismo commit Git. Al modificar la ciudad del ConfigMap, recupera el valor declarado y vuelve a Synced y Healthy. |
+| `registro` | Crane publica Caja en Harbor y la descarga por digest. La imagen descargada conserva ese digest. |
+
+El [script](proyecto-final/scripts/test-avanzado.sh) usa nombres fijos de recursos y espera
+un clúster nuevo por grupo. Para repetir un fallo, selecciona solo ese grupo.
+En caso de error, consulta el registro del paso y el artefacto `diagnostico-<grupo>`
+que se conserva un día. El workflow ejecuta la limpieza incluso cuando falla una prueba.
+
+Estas configuraciones son exclusivas del laboratorio. Git sirve una copia temporal de solo
+lectura del chart y valores sintéticos dentro del clúster. Harbor usa un servicio interno
+con contraseña aleatoria y reenvío a localhost. Ninguna prueba publica imágenes ni commits
+en servicios externos. La suite no necesita credenciales personales ni modifica las entregas.

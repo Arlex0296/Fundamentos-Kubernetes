@@ -1,0 +1,35 @@
+# 🚨 RETO 1 (Nivel Fácil): El Selector que no reconoce a sus propios Pods 🚨
+# Síntoma: Al hacer 'kubectl apply', el API Server rechaza el manifiesto con un error de validación:
+#          "The Deployment is invalid: spec.template.metadata.labels: Invalid value: `selector` does not match template `labels`"
+#
+# Pista: En Kubernetes, el Deployment usa 'spec.selector.matchLabels' para saber qué Pods le pertenecen.
+#        Si las etiquetas en 'spec.template.metadata.labels' no coinciden exactamente, el despliegue es rechazado.
+# Misión: Corrige las etiquetas para que 'matchLabels' y 'template.metadata.labels' coincidan y el Deployment cree sus 3 réplicas.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reto-01-selector
+  labels:
+    reto: "1"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cafeteriamovil-api
+  template:
+    metadata:
+      labels:
+        app: cafeteriamovil-api
+        reto: "1"
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+
+#Cambio Airy: el template etiquetaba los Pods como etiqueta-equivocada-web y el selector buscaba cafeteriamovil-api. El ReplicaSet cuenta sus Pods con el selector: habría creado Pods sin encontrarlos nunca, por eso el API Server lo rechaza.
+#Se corrige el template y no el selector: labels.app es la identidad de la app, y el selector de un Deployment existente es inmutable (los Services también buscan por app).
+#Verificado: 3 réplicas con app=cafeteriamovil-api, y al borrar un Pod el ReplicaSet crea otro solo (autorreparación).
+

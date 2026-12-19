@@ -1,0 +1,23 @@
+# 🚨 RETO 4 (Nivel Ninja): El YAML que el API Server ni siquiera deja entrar 🚨
+# Síntoma: Al hacer 'kubectl apply', Kubernetes rechaza el archivo de inmediato.
+# Pista: Hay 3 errores de estructura y nombres de campos en este archivo. Lee el error que te da la terminal.
+
+# Fallo 1: apiVersion: v2 no existe para kind: Pod (el grupo "core" correcto es v1).
+# Descubierto con 'kubectl apply --dry-run=server': "no matches for kind \"Pod\" in version
+# \"v2\"". Arreglo: apiVersion: v1.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-04-sintaxis
+spec:
+  containers:
+    - name: mi-nginx
+      # Fallo 2: el campo se llama 'image', no 'imaeg' (typo). Con apiVersion ya arreglado,
+      # 'kubectl apply --dry-run=server' lo rechaza con: "strict decoding error: unknown field
+      # \"spec.containers[0].imaeg\"". Arreglo: image: nginx:alpine.
+      image: nginx:alpine
+      ports:
+        # Fallo 3: el campo del puerto de un contenedor es 'containerPort', no 'port' (ese es el
+        # nombre que usa Service, no Pod). Rechazado igual por "unknown field
+        # \"spec.containers[0].ports[0].port\"". Arreglo: containerPort: 80.
+        - containerPort: 80

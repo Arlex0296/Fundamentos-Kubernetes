@@ -1,0 +1,21 @@
+# 🚨 RETO 2 (Nivel Medio): El Pod que nace y muere sin parar 🚨
+# Síntoma: El estado pasa a 'Error' y luego a 'CrashLoopBackOff' (se reinicia una y otra vez).
+# Pista: Cuando un contenedor arranca pero falla por dentro, 'describe' no basta.
+#        Usa 'kubectl logs reto-02-crash' para ver qué gritó el contenedor antes de morir.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-02-crash
+  labels:
+    reto: "2"
+spec:
+  containers:
+    - name: trabajador-confundido
+      image: busybox:latest
+      # Fallo: "echho" (typo) no es un binario/builtin válido dentro de busybox -> el proceso
+      # principal (PID 1) termina con error apenas arranca. Descubierto con
+      # 'kubectl logs reto-02-crash': "sh: line 0: echho: not found", y confirmado con
+      # 'kubectl get pods' (RESTARTS subiendo y STATUS en CrashLoopBackOff).
+      # Arreglo: se corrige el typo a 'echo'.
+      command: ["sh", "-c", "echo '¡Hola Cloud Native Medellín!' && sleep 3600"]

@@ -1,0 +1,42 @@
+# # 💥 Reto 01: LivenessProbe apuntando a ruta inexistente (HTTP 404)
+# # Objetivo: Nginx responde HTTP 200 en '/' pero devuelve 404 en '/ruta-inexistente-999'.
+# # Pista: Revisa 'kubectl describe pod reto-01-probe' y corrige livenessProbe.httpGet.path.
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: reto-01-probe
+# spec:
+#   containers:
+#     - name: web
+#       image: nginx:alpine
+#       ports:
+#         - containerPort: 80
+#       livenessProbe:
+#         httpGet:
+#           path: /ruta-inexistente-999 #error, la ruta no existe y devuelve 404, debe ser la raíz
+#           port: 80
+#         initialDelaySeconds: 2
+#         periodSeconds: 3
+#         failureThreshold: 2
+
+#--------------------------------------------------------------------------------------------------
+# 💥 Reto 01: LivenessProbe apuntando a ruta inexistente (HTTP 404)
+# Objetivo: Nginx responde HTTP 200 en '/' pero devuelve 404 en '/ruta-inexistente-999'.
+# Pista: Revisa 'kubectl describe pod reto-01-probe' y corrige livenessProbe.httpGet.path.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reto-01-probe
+spec:
+  containers:
+    - name: web
+      image: nginx:alpine
+      ports:
+        - containerPort: 80
+      livenessProbe:
+        httpGet:
+          path: / #corregido, la ruta raíz devuelve 200. La sonda HTTP (httpGet) consulta la ruta /ruta-inexistente-999 en el puerto 80. La imagen base nginx:alpine solo tiene configurada la página por defecto en la raíz /
+          port: 80
+        initialDelaySeconds: 2
+        periodSeconds: 3
+        failureThreshold: 2

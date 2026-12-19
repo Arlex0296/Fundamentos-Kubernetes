@@ -127,7 +127,7 @@ docker exec -i ollama ollama create devops-mini -f /dev/stdin \
 ```
 
 <details>
-<summary>💡 Alternativa: copiar el archivo dentro del contenedor con <code>docker cp</code></summary>
+<summary><img src="../../../recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;💡 Alternativa: copiar el archivo dentro del contenedor con <code>docker cp</code></summary>
 
 ```bash
 docker cp semana-00-fundamentos-docker/1.ejemplos/06-ia-local-ollama/Modelfile ollama:/tmp/Modelfile

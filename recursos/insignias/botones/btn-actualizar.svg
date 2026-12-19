@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="32" role="img" aria-label="PERFIL: ACTUALIZAR DATOS">
+  <defs>
+    <clipPath id="r"><rect width="262" height="32" rx="6" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="106" height="32" fill="#0F172A"/>
+    <rect x="106" width="156" height="32" fill="#D97706"/>
+  </g>
+  <g transform="translate(10, 8)"><path fill="#FFF" d="M11.8 1.8a1.5 1.5 0 0 1 2.1 2.1L5.8 12l-3.3.8.8-3.3 8.5-7.7Z"/></g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700">
+    <text x="66.0" y="20">PERFIL</text>
+    <text x="184.0" y="20">ACTUALIZAR DATOS</text>
+  </g>
+</svg>

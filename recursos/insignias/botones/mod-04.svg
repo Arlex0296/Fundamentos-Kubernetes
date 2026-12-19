@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="24" role="img" aria-label="04: STORAGE">
+  <defs>
+    <clipPath id="r"><rect width="85" height="24" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="25" height="24" fill="#0F172A"/>
+    <rect x="25" width="60" height="24" fill="#7C3AED"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.2" font-weight="700">
+    <text x="12.5" y="15.4">04</text>
+    <text x="55.0" y="15.4">STORAGE</text>
+  </g>
+</svg>
