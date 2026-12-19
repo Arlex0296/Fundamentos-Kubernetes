@@ -30,19 +30,6 @@
   <sub>⭐ <b>¿Te está sirviendo este workshop? ¡Regálanos una estrella arriba a la derecha!</b> Cada ⭐ ayuda a que más personas descubran este material gratuito en español.</sub>
 </p>
 
-> **Qué incluye este repositorio:**
-> - **7 módulos progresivos** (`Docker` → `Pods` → `Deployments` → `Services & Gateway API` → `Config & Storage` → `Seguridad & RBAC` → `Helm`).
-> - **32 retos rotos reales** con validación automática en GitHub Actions y **13 sesiones en video** paso a paso.
-> - **Sin instalar nada (opcional):** playgrounds online en [iximiuz Labs](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/) y [Simulador Interactivo KubeCafé](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html).
-> - **Proyecto Final E2E (`KubeCafé Express`):** Harbor, PostgreSQL StatefulSet, NetworkPolicy Zero-Trust, Helm, Argo CD y Prometheus/Grafana.
->
-> **⚡ Inicio rápido en 3 comandos (local con Kind):**
-> ```bash
-> git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git && cd Fundamentos-Kubernetes
-> bash semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh
-> kubectl apply -f semana-01-arquitectura/1.ejemplos/01-mi-primer-pod.yaml && kubectl get pods
-> ```
-
 <!-- Barra Principal de Acciones (5 CTAs en 1 sola fila) -->
 <p align="center">
   <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/cta-empezar.svg" height="28" alt="Empezar Ahora" /></a>
@@ -65,6 +52,20 @@
 </p>
 
 </div>
+
+---
+
+### ⚡ Qué incluye y cómo empezar en 3 comandos
+
+| 🧩 7 módulos progresivos | 🧪 32 retos rotos + 13 videos | 🌐 Sin instalar nada | 🎓 Proyecto Final E2E |
+| :--- | :--- | :--- | :--- |
+| Docker, Pods, Deployments, Services, Gateway API, Storage, RBAC y Helm | Validación automática en GitHub Actions y sesiones grabadas paso a paso | [iximiuz Labs](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/) y [Simulador KubeCafé](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) en el navegador | **KubeCafé Express:** Harbor, PostgreSQL, Helm, Argo CD y Prometheus |
+
+```bash
+git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git && cd Fundamentos-Kubernetes
+bash semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh
+kubectl apply -f semana-01-arquitectura/1.ejemplos/01-mi-primer-pod.yaml && kubectl get pods
+```
 
 <table align="center">
   <tr>
