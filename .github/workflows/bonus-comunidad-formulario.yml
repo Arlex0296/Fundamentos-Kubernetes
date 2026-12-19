@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: read
 
 concurrency:
   group: bonus-comunidad-${{ github.event.issue.number }}
@@ -20,7 +21,7 @@ jobs:
     steps:
       - name: Preparar validación de YAML, capturas y Helm
         run: |
-          python3 -m pip install Pillow PyYAML
+          python3 -m pip install Pillow PyYAML jsonschema
           helm version --short
 
       - name: Checkout del repositorio
@@ -40,8 +41,7 @@ jobs:
             const {
               cleanGithubUser,
               discoverOfficialChallenges,
-              evaluateUserProgress,
-              sanitizeUrlForMarkdown
+              evaluateUserProgress
             } = require('./scripts/generar-asistentes.js');
 
             const issue = context.payload.issue;
@@ -72,10 +72,11 @@ jobs:
             const rawPeer = extractField('Peer Review');
             const rawPr = extractField('Pull Request de Mejora');
 
-            const videoUrl = sanitizeUrlForMarkdown(rawVideo, ['youtube.com', 'youtu.be', 'linkedin.com', 'loom.com', 'vimeo.com']);
-            const socialUrl = sanitizeUrlForMarkdown(rawSocial, ['linkedin.com', 'x.com', 'twitter.com', 'instagram.com']);
-            const peerUrl = sanitizeUrlForMarkdown(rawPeer, ['github.com']);
-            const prUrl = sanitizeUrlForMarkdown(rawPr, ['github.com']);
+            const { normalizar, actualizar } = require('./scripts/bonus-comunidad');
+            const videoUrl = normalizar('video_demo_url', rawVideo);
+            const socialUrl = normalizar('social_post_url', rawSocial);
+            const peerUrl = normalizar('peer_review_url', rawPeer);
+            const prUrl = normalizar('contribucion_pr_url', rawPr);
 
             if (!videoUrl && !socialUrl && !peerUrl && !prUrl) {
               await github.rest.issues.createComment({
@@ -119,8 +120,10 @@ jobs:
 
             fs.writeFileSync(bonusPath, JSON.stringify(bonusData, null, 2) + '\n', 'utf8');
 
+            await actualizar(github, solBaseDir, user);
             const official = discoverOfficialChallenges();
             const evalRes = evaluateUserProgress(user, official);
+            core.setOutput('estado', evalRes.communityBonus.map(b => `- ${b.nombre} · ${b.estado} (+${b.xp} XP)`).join('\n'));
             core.setOutput('user', user);
             core.setOutput('xp', String(evalRes.points || 10));
             core.setOutput('rango', evalRes.rango || '⛵ Marinero');
@@ -132,7 +135,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add aportes-comunidad/soluciones-retos/ ASISTENTES.md README.md recursos/insignias/
+          git add .github/bonus-verificados.json aportes-comunidad/soluciones-retos/ ASISTENTES.md README.md recursos/insignias/
           if ! git diff --staged --quiet; then
             git commit -m "chore(bonus): actualizar comunidad-bonus.json y XP de @${GH_USER} [skip ci]"
             git pull --rebase origin "${DEFAULT_BRANCH}"
@@ -146,6 +149,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           GH_USER: ${{ steps.bonus.outputs.user }}
+          ESTADO: ${{ steps.bonus.outputs.estado }}
           XP: ${{ steps.bonus.outputs.xp }}
           RANGO: ${{ steps.bonus.outputs.rango }}
         with:
@@ -157,7 +161,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.payload.issue.number,
-              body: `🏆 **¡Bonus de comunidad registrado para @${user}!**\n\n- **Rango actual:** ${rango}\n- **Puntaje actualizado:** 💎 **${xp} XP**\n\n👉 [Ver Tabla de Posiciones en ASISTENTES.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/ASISTENTES.md)`
+              body: `🏆 **¡Bonus de comunidad registrado para @${user}!**\n\n- **Rango actual:** ${rango}\n- **Puntaje actualizado:** 💎 **${xp} XP**\n\n${process.env.ESTADO}\n\nLos videos y publicaciones requieren revisión del equipo.\n\n👉 [Ver Tabla de Posiciones en ASISTENTES.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/ASISTENTES.md)`
             });
             await github.rest.issues.update({
               owner: context.repo.owner,

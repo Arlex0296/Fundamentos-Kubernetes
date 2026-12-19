@@ -96,3 +96,19 @@ echo "📊 Grafana:    http://$NODE_IP:30300 (usuario: admin / pass: KubeCafe202
 ## ⬅️ Siguiente paso: Volver al Proyecto Final (Misión 6)
 
 - [**Volver a Misión 6 en `proyecto-final/README.md`**](../README.md#certificado-bitácora-validador-bonus-y-pr-60-xp)
+
+### Dashboard de KubeCafé
+
+Para cargar el [dashboard](dashboard.json) en la instalación de esta guía, ejecuta
+desde la raíz del repositorio con el recolector de dashboards de Grafana habilitado.
+
+```bash
+kubectl -n monitoring create configmap kubecafe-dashboard \
+  --from-file=proyecto-final/observability/dashboard.json --dry-run=client -o yaml | kubectl apply -f -
+kubectl -n monitoring label configmap kubecafe-dashboard grafana_dashboard=1 --overwrite
+```
+
+En Grafana busca **KubeCafé Express**. El primer panel muestra el mínimo de
+`kubecafe_db_up` entre las instancias de Caja. Un valor de 1 indica que todas las
+instancias que reportan datos tienen conexión. El segundo muestra los pedidos por estado.
+Usa el máximo por estado para evitar contar dos veces los pedidos de la misma base.

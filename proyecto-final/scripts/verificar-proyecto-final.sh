@@ -67,7 +67,7 @@ if ! command -v helm >/dev/null; then
 fi
 
 "$PYTHON_BIN" - "$TARGET_DIR" "$USER_GH" "$MODO" "$REPO_ROOT" "$RESULTADO" <<'PYEOF'
-import json, pathlib, re, shutil, subprocess, sys
+import hashlib, json, pathlib, re, shutil, subprocess, sys
 
 try:
     import yaml
@@ -137,13 +137,51 @@ try:
     a_data = load_strict_yaml(target_dir / "argocd-application.yaml")
 except Exception as exc:
     sys.exit(f"❌ YAML inválido: {exc}")
-if not isinstance(s_data, dict) or not isinstance(s_data.get("participant"), dict) or str(
-    s_data["participant"].get("ownerGithub", "")
-).lower() != user_gh.lower():
+participant = s_data.get("participant") if isinstance(s_data, dict) else None
+owner = participant.get("ownerGithub") if isinstance(participant, dict) else None
+if not isinstance(owner, str) or owner.lower() != user_gh.lower():
     sys.exit(f"❌ participant.ownerGithub debe ser {user_gh}")
 
-spec = a_data.get("spec") if isinstance(a_data, dict) else None
-sources = spec.get("sources") if isinstance(spec, dict) else None
+def require(condition, message):
+    if not condition:
+        sys.exit("❌ argocd-application.yaml: " + message)
+
+try:
+    from jsonschema import Draft4Validator
+except ImportError:
+    print("❌ Instala jsonschema en el entorno de Python")
+    sys.exit(2)
+
+schema_path = pathlib.Path(sys.argv[4]) / "proyecto-final/scripts/schemas/application.json"
+schema = json.loads(schema_path.read_text(encoding="utf-8"))
+error = next(Draft4Validator(schema).iter_errors(a_data), None)
+if error:
+    require(False, f"{error.json_path}: no cumple el esquema de Application ({error.validator})")
+require(a_data.get("apiVersion") == "argoproj.io/v1alpha1" and a_data.get("kind") == "Application",
+        "se espera Application de argoproj.io/v1alpha1")
+meta = a_data.get("metadata", {})
+require(meta.get("name") == "kubecafe-" + user_gh.lower() and meta.get("namespace") == "argocd",
+        "revisa metadata.name y metadata.namespace de la plantilla")
+spec = a_data["spec"]
+require(spec.get("project") == "kubecafe-project", "spec.project debe ser kubecafe-project")
+dest = spec["destination"]
+require(dest.get("server") == "https://kubernetes.default.svc" and dest.get("namespace") == "kubecafe-express"
+        and not dest.get("name"), "destino incorrecto para kubecafe-express")
+sources = spec.get("sources", [])
+require("source" not in spec and len(sources) in (2, 3), "usa sources con chart, values y observabilidad opcional")
+revisions = [src.get("targetRevision", "") for src in sources]
+require(revisions[0] and not re.search(r"\s", revisions[0]) and len(set(revisions)) == 1, "usa la misma targetRevision no vacía en cada fuente")
+base = f"aportes-comunidad/soluciones-retos/{owner}/proyecto-final"
+chart = [src for src in sources if src.get("path") == "proyecto-final/chart/kubecafe-express"]
+values = [src for src in sources if src.get("ref") == "values" and not src.get("path")]
+obs = [src for src in sources if src.get("path") == base + "/observabilidad"]
+require(len(chart) == len(values) == 1 and len(obs) == len(sources) - 2,
+        "revisa la ruta del chart, ref: values y la ruta de observabilidad")
+require(all(not src.get("chart") and (src is values[0] or not src.get("ref")) for src in sources),
+        "usa fuentes Git y una sola referencia values")
+helm = chart[0].get("helm", {})
+require(helm.get("releaseName") == "kubecafe" and helm.get("valueFiles") == [f"$values/{base}/mi-sucursal.yaml"],
+        "revisa helm.releaseName y la ruta $values a tu mi-sucursal.yaml")
 fork = re.compile(
     r"(?:https?://(?:www\.)?github\.com/|git@github\.com:|ssh://git@github\.com/)"
     + re.escape(user_gh) + r"/Fundamentos-Kubernetes(?:\.git)?/?", re.I
@@ -215,6 +253,8 @@ evidencias_dir = target_dir / "evidencias"
 formats = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP"}
 images = list(evidencias_dir.glob("*")) if evidencias_dir.is_dir() else []
 
+used_images = {}
+
 def valid_image(stem):
     for image in images:
         fmt = formats.get(image.suffix.lower())
@@ -229,7 +269,17 @@ def valid_image(stem):
             with Image.open(image, formats=[fmt]) as im:
                 im.verify()
             with Image.open(image, formats=[fmt]) as im:
-                im.load()
+                if min(im.size) < 180 or max(im.size) < 320:
+                    print(f"⚠️ {image.name}: mínimo 320 × 180 o equivalente vertical")
+                    continue
+                # Comparar píxeles para detectar copias con otros metadatos o formato.
+                digest = hashlib.sha256(str(im.size).encode())
+                digest.update(im.convert("RGBA").tobytes())
+                fingerprint = digest.digest()
+            if fingerprint in used_images:
+                print(f"⚠️ {image.name} repite {used_images[fingerprint]}")
+                continue
+            used_images[fingerprint] = image.name
             return True
         except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
             continue

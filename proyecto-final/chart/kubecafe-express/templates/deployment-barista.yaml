@@ -6,7 +6,9 @@ metadata:
     app: kubecafe-barista
     release: {{ .Release.Name }}
 spec:
+  {{- if not .Values.hpa.enabled }}
   replicas: {{ .Values.barista.replicaCount }}
+  {{- end }}
   selector:
     matchLabels:
       app: kubecafe-barista

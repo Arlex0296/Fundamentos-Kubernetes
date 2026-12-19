@@ -1156,7 +1156,12 @@ function listFilesRecursive(dirPath) {
 /**
  * Evalúa los ejercicios resueltos y las bitácoras de un estudiante en aportes-comunidad/soluciones-retos/<usuario>/
  */
-function evaluateUserProgress(githubUser, officialChallenges) {
+function evaluateUserProgress(githubUser, officialChallenges, {
+  solutionsDir = SOLUCIONES_DIR,
+  validatorsByWeek = CHALLENGE_VALIDATORS,
+  bonusRegistry
+} = {}) {
+  let communityBonus = [];
   const cleanUser = cleanGithubUser(githubUser);
   let points = 10; // 10 XP base por registrarse
   let completedWeeksCount = 0;
@@ -1167,11 +1172,11 @@ function evaluateUserProgress(githubUser, officialChallenges) {
 
   let userSolDir = null;
   let userFolderName = null;
-  if (fs.existsSync(SOLUCIONES_DIR)) {
-    const dirs = fs.readdirSync(SOLUCIONES_DIR, { withFileTypes: true });
+  if (fs.existsSync(solutionsDir)) {
+    const dirs = fs.readdirSync(solutionsDir, { withFileTypes: true });
     const found = dirs.find(d => d.isDirectory() && d.name.toLowerCase() === cleanUser.toLowerCase());
     if (found) {
-      userSolDir = path.join(SOLUCIONES_DIR, found.name);
+      userSolDir = path.join(solutionsDir, found.name);
       userFolderName = found.name;
     }
   }
@@ -1189,7 +1194,7 @@ function evaluateUserProgress(githubUser, officialChallenges) {
         .readdirSync(userSolDir, { withFileTypes: true })
         .filter(d => d.isDirectory() && d.name.toLowerCase().startsWith(weekKey));
       if (weekDirs.length > 0) {
-        const validators = CHALLENGE_VALIDATORS[weekKey];
+        const validators = validatorsByWeek[weekKey];
         let bestCandidate = null;
         for (const wd of weekDirs) {
           const wPath = path.join(userSolDir, wd.name);
@@ -1318,7 +1323,7 @@ function evaluateUserProgress(githubUser, officialChallenges) {
     if (fs.existsSync(pfDir)) {
       const validator = path.join(ROOT, 'proyecto-final/scripts/verificar-proyecto-final.sh');
       const check = require('child_process').spawnSync('bash', [
-        validator, '--resultado-json', cleanUser, pfDir
+        validator, '--resultado-json', userFolderName, pfDir
       ], { encoding: 'utf8', timeout: 60000 });
       if (check.error) throw check.error;
       if (check.status === 0) {
@@ -1336,54 +1341,10 @@ function evaluateUserProgress(githubUser, officialChallenges) {
       }
     }
 
-    // Bonus Comunidad / 1,000 XP (comunidad-bonus.json en carpeta del usuario o proyecto-final)
-    const bonusCandidates = [
-      path.join(pfDir, 'comunidad-bonus.json'),
-      path.join(userSolDir, 'comunidad-bonus.json')
-    ];
-    const bonusFile = bonusCandidates.find(p => fs.existsSync(p));
-    if (bonusFile) {
-      try {
-        const bonus = JSON.parse(fs.readFileSync(bonusFile, 'utf8'));
-        if (bonus && typeof bonus === 'object') {
-          const socialUrl = sanitizeUrlForMarkdown(bonus.social_post_url, [
-            'linkedin.com',
-            'x.com',
-            'twitter.com',
-            'instagram.com'
-          ]);
-          if (socialUrl) {
-            points += 50;
-            weekSummaries.push('📣 Post Redes (+50 XP)');
-          }
-
-          const videoUrl = sanitizeUrlForMarkdown(bonus.video_demo_url, [
-            'youtube.com',
-            'youtu.be',
-            'linkedin.com',
-            'loom.com',
-            'vimeo.com'
-          ]);
-          if (videoUrl) {
-            points += 100;
-            weekSummaries.push('🎬 Video Demo (+100 XP)');
-          }
-
-          const peerUrl = sanitizeUrlForMarkdown(bonus.peer_review_url, ['github.com']);
-          if (peerUrl && peerUrl.toLowerCase().includes('github.com/edwinbermudez91/fundamentos-kubernetes/')) {
-            points += 50;
-            weekSummaries.push('🤝 Peer Review (+50 XP)');
-          }
-
-          const prUrl = sanitizeUrlForMarkdown(bonus.contribucion_pr_url, ['github.com']);
-          if (prUrl && prUrl.toLowerCase().includes('github.com/edwinbermudez91/fundamentos-kubernetes/pull/')) {
-            points += 50;
-            weekSummaries.push('🛠️ Contribución PR (+50 XP)');
-          }
-        }
-      } catch {
-        // Ignorar JSON malformado en comunidad-bonus.json sin romper la ejecución
-      }
+    communityBonus = require('./bonus-comunidad').puntuar(userSolDir, cleanUser, bonusRegistry);
+    for (const { nombre, estado, xp } of communityBonus) {
+      points += xp;
+      weekSummaries.push(xp ? `${nombre} (+${xp} XP)` : `${nombre} (${estado})`);
     }
   }
 
@@ -1407,6 +1368,7 @@ function evaluateUserProgress(githubUser, officialChallenges) {
     totalSolvedChallenges,
     totalBitacoras,
     hasProyectoFinal,
+    communityBonus,
     rango,
     summaryText,
     detailedReport,

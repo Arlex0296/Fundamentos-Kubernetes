@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         ### 🏆 ¡Suma hasta `+250 XP` hacia el rango `🏆 Almirante K8s (1,000 XP)`!
-        Pega los enlaces de tus aportes de comunidad. Nuestro bot validará los dominios, actualizará tu archivo `comunidad-bonus.json` y recalculará tu puntaje automáticamente en **`ASISTENTES.md`**.
+        Pega los enlaces de tus aportes de comunidad. El bot comprueba tu participación en GitHub. Los videos y publicaciones quedan pendientes de revisión del equipo. Solo los enlaces verificados suman XP.
 
   - type: input
     id: github_user

@@ -131,7 +131,7 @@ flowchart TB
 | **Red Zero Trust** | **🧱 NetworkPolicies** | 6 objetos `NetworkPolicy` (Cilium) | Nativo Kubernetes | `default-deny-all` + reglas mínimas por `app` | Solo `caja` llega a `:5432`; solo `mostrador`, `barista` y `test` llegan a `caja:8000`; DNS limitado a `kube-system:53`. |
 | **Gobernanza** | **🔐 Identidad & Cuotas** | `ServiceAccount`, `ResourceQuota`, `LimitRange`, `PSS: restricted` | Nativo Kubernetes | Aplica a todo el namespace `kubecafe-express` | `automountServiceAccountToken: false`, límites de CPU/RAM por namespace y rechazo automático de Pods privilegiados/root. |
 | **Registry OCI** | **🐳 Harbor (Helm)** | `Deployments` + `StatefulSets` + `PVCs` + `Service (NodePort 30002)` | Harbor + PostgreSQL + Redis + Trivy | DNS interno `harbor.local:30002` (`containerd`) + Web UI por `NodePort :30002` | Proyecto público `kubecafe`, persistencia en `PVC → StorageClass`, escaneo de vulnerabilidades con **Trivy** y acceso HTTP configurado en nodos. |
-| **Observabilidad** | **📊 Prometheus + Grafana** | `kube-prometheus-stack` (Helm) + `ServiceMonitor` | Prometheus + Grafana (`NodePort :30090 / :30300`) | Scrape `GET /metrics` de `caja:8000` cada `15s` | `NetworkPolicy` permite scrape solo desde namespace `monitoring` cuando `serviceMonitor.enabled: true`. |
+| **Observabilidad** | **📊 Prometheus + Grafana** | `kube-prometheus-stack` (Helm) + `ServiceMonitor` | Prometheus + Grafana (`NodePort :30090 / :30300`) | Scrape `GET /metrics` de `caja:8000` cada `15s` | `NetworkPolicy` permite scrape solo desde namespace `monitoring` cuando `monitoring.serviceMonitor.enabled: true`. |
 | **GitOps & CI** | **🐙 Argo CD + Helm** | `AppProject` + `Application` (Multi-Source) + `Helm Chart` | Argo CD + Helm | Sincroniza tu Fork → `kubecafe-express` | `AppProject` aislado a `kubecafe-express`, `Auto-Sync`, `Self-Heal`, `prune: true`, `helm test` (`kubecafe-test`) y CI en GitHub Actions. |
 
 ---
@@ -160,6 +160,17 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 | **Peer Review / Ayuda** | Revisar un PR o ayudar en un Issue del repo y registrar la URL en `comunidad-bonus.json` (`peer_review_url`) | **+50 XP** |
 | **Contribución PR** | Abrir un PR de mejora al workshop (guía, fix, test o lab) y registrar la URL en `comunidad-bonus.json` (`contribucion_pr_url`) | **+50 XP** |
 
+#### Verificación de los bonus de comunidad
+
+El formulario y el ranking muestran tres estados. Solo **verificado** suma puntos.
+**Pendiente** indica que falta revisión y **corregir** indica que debes revisar la evidencia.
+Si cambias el enlace se vuelve a evaluar. Una publicación no puntúa dos veces.
+
+- Para una contribución enlaza tu PR en este repositorio. Debe cambiar algún archivo fuera de las entregas de estudiantes.
+- Para ayuda entre pares enlaza un PR o issue de otra persona donde hayas comentado o enviado una revisión. La API acredita participación. El equipo revisa la calidad del aporte.
+- Para videos y redes usa el enlace HTTPS directo y público. El equipo comprueba autoría, contenido y, en redes, el hashtag antes de acreditar los puntos.
+- La verificación en GitHub se ejecuta con el formulario y al sincronizar el ranking. Durante un PR nuevo el bonus puede aparecer pendiente hasta la sincronización. [Guía para revisores](../CONTRIBUTING.md#revisión-de-bonus).
+
 ---
 
 ## 🧭 Las 6 Misiones Paso a Paso (Guía Detallada)
@@ -184,7 +195,7 @@ helm version
 python3 --version
 # Desde la raíz del repositorio, para verificar YAML y capturas
 python3 -m venv .venv
-.venv/bin/python -m pip install PyYAML Pillow
+.venv/bin/python -m pip install PyYAML Pillow jsonschema
 git --version
 
 # 2. Verifica tu clúster Kind, nodos Ready y StorageClass por defecto
@@ -254,7 +265,7 @@ Si prefieres no instalar Kubernetes en tu equipo, usa el playground oficial [**K
    - `comunidad-bonus.json` → plantilla opcional para sumar hasta **+250 XP** de bonus de comunidad (video demo, LinkedIn, peer review, PR).
    - `evidencias/` → carpeta donde guardarás tus capturas `.png`.
 
-4. **Personaliza tu sucursal (opcional):** abre `mi-sucursal.yaml` y ajusta `cafeName`, `city` o `signatureDrink`. Si vas por el **Bonus Producción (+100 XP)**, también puedes activar `hpa.enabled: true`, `serviceMonitor.enabled: true` o `gateway.enabled: true`.
+4. **Personaliza tu sucursal (opcional):** abre `mi-sucursal.yaml` y ajusta `cafeName`, `city` o `signatureDrink`. Si vas por el **Bonus Producción (+100 XP)**, también puedes activar `hpa.enabled: true`, `monitoring.serviceMonitor.enabled: true` o `gateway.enabled: true`.
 
 ---
 
@@ -387,6 +398,13 @@ helm test kubecafe -n kubecafe-express
 Ejecuta las **3 pruebas prácticas** y anota lo observado en tu `bitacora.md`:
 
 #### 1. ⚡ Hora Pico — Escalado en paralelo sin duplicar pedidos
+
+Para practicar el escalado manual, deja `hpa.enabled` en `false`.
+Con el HPA activo, el controlador decide las réplicas de Barista a partir del consumo
+de CPU y Helm omite `spec.replicas`. Observa el comportamiento con
+`kubectl get hpa -n kubecafe-express -w`. La [suite avanzada](../CONTRIBUTING.md#kubernetes-avanzado)
+genera carga de CPU controlada para comprobarlo durante una actualización y un rollback.
+
 1. En la web del Mostrador haz clic en **`⚡ Simular Hora Pico (5 pedidos)`** (puedes pulsarlo 2 veces para generar 10 pedidos).
 2. Escala los Baristas de `1` a `3` réplicas en caliente:
    ```bash
@@ -522,6 +540,16 @@ Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con 
 
 ## ![Misión 6](../recursos/insignias/botones/mision-6.svg) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
 
+#### Validación de Argo CD
+
+Conserva el nombre `kubecafe-<usuario en minúsculas>` y el namespace `argocd` de la plantilla.
+El verificador local usa el esquema de Application de Argo CD v3.2.0 y comprueba el proyecto
+`kubecafe-project`, el destino `https://kubernetes.default.svc` en `kubecafe-express`,
+el chart `proyecto-final/chart/kubecafe-express`, el release `kubecafe` y la referencia
+`$values` a tu propio archivo. Usa la misma revisión del fork en todas las fuentes.
+Puedes añadir la carpeta `observabilidad` de tu entrega como tercera fuente.
+La validación local no comprueba que la rama exista ni que la aplicación esté sincronizada.
+
 #### Capturas del bonus
 
 Guarda en `evidencias/` una captura adicional que corresponda a la opción activada.
@@ -533,6 +561,10 @@ El bonus de 100 XP se otorga una sola vez. Sin esta captura puedes completar la 
 | ServiceMonitor | `bonus-servicemonitor.png` o `bonus-grafana-dashboard.png` |
 | Gateway API | `bonus-gateway.png` |
 
+Cada captura debe tener al menos 320 × 180 píxeles (también en vertical).
+Si las dos obligatorias son idénticas, la entrega queda pendiente. Si reutilizas una
+obligatoria para el bonus, conservas la entrega base pero no sumas ese bonus.
+Se comparan los píxeles decodificados, incluso al cambiar de nombre o de formato sin pérdidas.
 El verificador decodifica cada captura y comprueba que el formato coincida con su extensión
 (`.png`, `.jpg`, `.jpeg` o `.webp`). El contenido de la captura se revisa manualmente.
 

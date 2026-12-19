@@ -237,3 +237,61 @@ sobre los workflows, ShellCheck sobre los scripts oficiales, Gitleaks sobre la
 instantánea de Git y Kubeconform sobre los charts renderizados. Los retos rotos
 no se usan como manifiestos válidos. El escaneo de secretos incluye los retos
 y los aportes, y no recorre el historial de commits.
+
+## Revisión de bonus
+
+Las solicitudes viven en `comunidad-bonus.json`. El registro de decisiones
+[.github/bonus-verificados.json](.github/bonus-verificados.json) queda fuera de las carpetas
+de estudiantes. Solo el equipo de mantenimiento debe aprobar cambios a ese registro.
+Para acreditar una publicación o un video, verifica que sea público, pertenezca al
+estudiante y cumpla la [rúbrica](proyecto-final/README.md#verificación-de-los-bonus-de-comunidad).
+Añade el campo correspondiente bajo el usuario en minúsculas, conservando sus otros campos.
+
+```json
+{
+  "usuario": {
+    "video_demo_url": {
+      "url": "https://youtu.be/ID_DEL_VIDEO",
+      "estado": "verificado"
+    }
+  }
+}
+```
+
+Usa `social_post_url` para redes y `corregir` si falta algún requisito. Usa la URL
+normalizada por el formulario. La ausencia de una decisión deja un enlace válido
+pendiente. Al integrar el cambio en main, el workflow de gamificación recalcula los XP.
+
+Los campos de GitHub los actualiza el bot mediante la API. Ante una caída temporal
+se conserva la última decisión para el mismo enlace. Para volver a comprobarlos,
+ejecuta el workflow de gamificación sin indicar un PR. Los formularios de comunidad
+se cierran tras registrar la solicitud y su estado, incluso si la revisión sigue pendiente.
+
+Ejecuta `node --test scripts/test-bonus.js` para las pruebas con respuestas simuladas de GitHub
+y `node scripts/test-validadores.js` para los retos, Argo CD, las capturas y el cálculo de XP.
+La segunda suite usa Helm y las dependencias Python descritas en el proyecto final.
+
+## Kubernetes avanzado
+
+En **Actions → Kubernetes avanzado → Run workflow**, elige un grupo o `todos`.
+El [workflow](.github/workflows/kubernetes-avanzado.yml) también se ejecuta los lunes
+a las 06:17 UTC. Cada grupo usa un runner Ubuntu estándar y un clúster Kind
+desechable con Cilium. Hay hasta dos grupos en paralelo, cada uno con un máximo
+de 30 minutos. Un fallo no cancela los demás. Los PR mantienen su flujo habitual.
+
+| Grupo | Qué debe pasar |
+| --- | --- |
+| `operacion` | Cilium acepta la HTTPRoute, el Gateway responde con la base conectada, el HPA escala Barista y Helm recupera dos réplicas del Mostrador y el tráfico después del rollback. Barista llega a Caja y tiene bloqueado el acceso directo a PostgreSQL. |
+| `observabilidad` | Prometheus descubre ambas réplicas de Caja, las dos reportan conexión a PostgreSQL y Grafana carga el dashboard y consulta la métrica de disponibilidad. |
+| `gitops` | Argo CD sincroniza el chart y sus valores desde el mismo commit Git. Al modificar la ciudad del ConfigMap, recupera el valor declarado y vuelve a Synced y Healthy. |
+| `registro` | Crane publica Caja en Harbor y la descarga por digest. La imagen descargada conserva ese digest. |
+
+El [script](proyecto-final/scripts/test-avanzado.sh) usa nombres fijos de recursos y espera
+un clúster nuevo por grupo. Para repetir un fallo, selecciona solo ese grupo.
+En caso de error, consulta el registro del paso y el artefacto `diagnostico-<grupo>`
+que se conserva un día. El workflow ejecuta la limpieza incluso cuando falla una prueba.
+
+Estas configuraciones son exclusivas del laboratorio. Git sirve una copia temporal de solo
+lectura del chart y valores sintéticos dentro del clúster. Harbor usa un servicio interno
+con contraseña aleatoria y reenvío a localhost. Ninguna prueba publica imágenes ni commits
+en servicios externos. La suite no necesita credenciales personales ni modifica las entregas.

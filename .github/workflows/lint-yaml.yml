@@ -23,7 +23,7 @@ jobs:
           python-version: '3.x'
 
       - name: 📦 Instalar yamllint
-        run: pip install yamllint Pillow PyYAML
+        run: pip install yamllint Pillow PyYAML jsonschema
 
       - name: 🧪 Validar sintaxis YAML
         run: |
@@ -43,10 +43,33 @@ jobs:
           helm lint semana-06-helm/1.ejemplos/kubecafe-chart -f semana-06-helm/1.ejemplos/kubecafe-chart/values-prod.yaml
           helm template kubecafe-ci semana-06-helm/1.ejemplos/kubecafe-chart | yamllint -c .yamllint.yml -
 
+      - name: Comprobar que Helm y el HPA no compitan por las réplicas de Barista
+        run: |
+          python3 - <<'PYTEST'
+          import subprocess
+          import yaml
+
+          for enabled in ("true", "false"):
+              rendered = subprocess.check_output([
+                  "helm", "template", "kubecafe", "proyecto-final/chart/kubecafe-express",
+                  "--set", f"hpa.enabled={enabled},barista.replicaCount=2",
+              ], text=True)
+              docs = [doc for doc in yaml.safe_load_all(rendered) if doc]
+              barista = next(doc["spec"] for doc in docs if doc["kind"] == "Deployment"
+                             and doc["metadata"]["name"] == "kubecafe-barista")
+              hpas = [doc for doc in docs if doc["kind"] == "HorizontalPodAutoscaler"
+                      and doc["spec"]["scaleTargetRef"]["name"] == "kubecafe-barista"]
+              if enabled == "true":
+                  assert len(hpas) == 1 and "replicas" not in barista
+              else:
+                  assert not hpas and barista["replicas"] == 2
+          PYTEST
+
       - name: ⚙️ Validar scripts y validadores del repositorio
         run: |
           node --check scripts/generar-asistentes.js
           node scripts/test-validadores.js
+          node --test scripts/test-bonus.js
           bash -n scripts/verificar-reto.sh
 
   controles:

@@ -8,6 +8,9 @@ on:
       - 'asistentes.json'
       - 'ASISTENTES.md'
       - 'scripts/generar-asistentes.js'
+      - 'scripts/bonus-comunidad.js'
+      - '.github/bonus-verificados.json'
+      - 'proyecto-final/scripts/schemas/**'
       - 'proyecto-final/scripts/verificar-proyecto-final.sh'
       - 'proyecto-final/chart/kubecafe-express/**'
   workflow_dispatch:
@@ -20,6 +23,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: read
 
 concurrency:
   group: write-main
@@ -33,7 +37,7 @@ jobs:
     steps:
       - name: Preparar validación de YAML, capturas y Helm
         run: |
-          python3 -m pip install Pillow PyYAML
+          python3 -m pip install Pillow PyYAML jsonschema
           helm version --short
 
       - name: 📥 Clonar repositorio
@@ -61,6 +65,7 @@ jobs:
               syncAllFiles
             } = require('./scripts/generar-asistentes.js');
 
+            await require('./scripts/bonus-comunidad').actualizar(github, 'aportes-comunidad/soluciones-retos');
             let pr = null;
             const inputPrNum = (process.env.INPUT_PR_NUMBER || '').trim();
 
@@ -213,7 +218,6 @@ jobs:
             core.setOutput('missing_bitacora_week', latestMissingBitacora);
 
       - name: 💾 Guardar cambios en el repositorio
-        if: steps.calcular.outputs.has_updates == 'true'
         env:
           GH_USER: ${{ steps.calcular.outputs.user }}
           POINTS: ${{ steps.calcular.outputs.points }}
@@ -222,7 +226,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md recursos/insignias/
+          git add .github/bonus-verificados.json aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md recursos/insignias/
           if ! git diff --staged --quiet; then
             git commit -m "chore(gamificacion): actualizar puntaje y portafolio de @${GH_USER} (${POINTS:-10} XP - ${NEW_RANK}) [skip ci]"
             git pull --rebase origin "${DEFAULT_BRANCH}"

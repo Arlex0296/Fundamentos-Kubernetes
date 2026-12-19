@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Preparar validación de YAML, capturas y Helm
         run: |
-          python3 -m pip install Pillow PyYAML
+          python3 -m pip install Pillow PyYAML jsonschema
           helm version --short
 
       - name: 📥 Clonar repositorio

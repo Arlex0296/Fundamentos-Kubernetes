@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Preparar validación de YAML, capturas y Helm
         run: |
-          python3 -m pip install Pillow PyYAML
+          python3 -m pip install Pillow PyYAML jsonschema
           helm version --short
 
       - name: 📥 Clonar rama base confiable
@@ -154,6 +154,10 @@ jobs:
                 body += '\n❌ Proyecto final incompleto. Ejecuta `./proyecto-final/scripts/verificar-proyecto-final.sh ' + prUser + '` para ver los detalles.\n';
                 core.setFailed('El proyecto final no supera el verificador de entrega.');
               }
+            }
+
+            for (const b of result.communityBonus) {
+              body += `\n- ${b.nombre} · ${b.estado} (+${b.xp} XP)\n`;
             }
 
             // Guardar reporte para que el workflow comentar-pr-estudiante lo publique de forma segura
