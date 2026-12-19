@@ -125,6 +125,10 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 .venv
 env/
 venv/
@@ -212,6 +216,20 @@ tags
 # Ignore all local history of files
 .history
 .ionide
+
+### Kubernetes y credenciales locales ###
+.kube/
+*kubeconfig*
+!*kubeconfig*.example
+!*kubeconfig*.template
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+### Paquetes Helm ###
+*.tgz
 
 ### macOS ###
 *.code-workspace

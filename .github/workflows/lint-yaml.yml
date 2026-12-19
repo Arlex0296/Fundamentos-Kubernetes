@@ -23,7 +23,7 @@ jobs:
           python-version: '3.x'
 
       - name: 📦 Instalar yamllint
-        run: pip install yamllint
+        run: pip install yamllint Pillow PyYAML
 
       - name: 🧪 Validar sintaxis YAML
         run: |

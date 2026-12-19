@@ -162,14 +162,63 @@ const testBase = path.join(ROOT, 'aportes-comunidad', 'soluciones-retos', testUs
 try {
   // Copiar soluciones válidas existentes de criguex para las 7 semanas (400 XP base)
   const refBase = path.join(ROOT, 'aportes-comunidad', 'soluciones-retos', 'criguex');
-  fs.cpSync(refBase, testBase, { recursive: true });
+  fs.cpSync(refBase, testBase, {
+    recursive: true, filter: source => path.basename(source) !== 'proyecto-final'
+  });
   const pfDir = path.join(testBase, 'proyecto-final');
   fs.mkdirSync(path.join(pfDir, 'evidencias'), { recursive: true });
-  fs.writeFileSync(path.join(pfDir, 'evidencias', 'sello-capitan-k8s.png'), 'png', 'utf8');
-  fs.writeFileSync(path.join(pfDir, 'mi-sucursal.yaml'), 'participant:\n  ownerGithub: "ci-test-almirante"\nhpa:\n  enabled: true\n', 'utf8');
-  fs.writeFileSync(path.join(pfDir, 'argocd-application.yaml'), 'spec:\n  sources:\n    - repoURL: https://github.com/ci-test-almirante/Fundamentos-Kubernetes\n', 'utf8');
-  fs.writeFileSync(path.join(pfDir, 'README.md'), `# Proyecto Final\n${'Respuesta técnica detallada de arquitectura Kubernetes. '.repeat(6)}\n`, 'utf8');
-  fs.writeFileSync(path.join(pfDir, 'bitacora.md'), `# Bitácora\n${'Detalle completo paso a paso de todas las misiones del proyecto final. '.repeat(5)}\n`, 'utf8');
+  const evidence = name => path.join(pfDir, 'evidencias', name + '.png');
+  const reference = name => path.join(refBase, 'proyecto-final', 'evidencias', name + '.png');
+  for (const name of ['sello-capitan-k8s', 'argocd-synced']) {
+    fs.copyFileSync(reference(name), evidence(name));
+  }
+  const values = path.join(pfDir, 'mi-sucursal.yaml');
+  const config = 'participant: {ownerGithub: ci-test-almirante}\nhpa: {enabled: true}\n';
+  fs.writeFileSync(values, config);
+  fs.writeFileSync(path.join(pfDir, 'argocd-application.yaml'),
+    'spec:\n  sources:\n    - repoURL: https://github.com/ci-test-almirante/Fundamentos-Kubernetes\n');
+  fs.writeFileSync(path.join(pfDir, 'README.md'),
+    [1, 2, 3, 4].map(n => n + '. *Tu respuesta:* ' + 'Explicación de arquitectura con ejemplos concretos. '.repeat(2)).join('\n'));
+  fs.writeFileSync(path.join(pfDir, 'bitacora.md'), 'Detalle de las misiones completadas. '.repeat(8));
+
+  const progress = () => evaluateUserProgress(testUser, official);
+  assert.strictEqual(progress().points, 650, 'Las capturas obligatorias no acreditan el bonus');
+  fs.writeFileSync(evidence('bonus-hpa'), 'png');
+  assert.strictEqual(progress().points, 650, 'Rechazar texto con extensión de imagen');
+  fs.copyFileSync(reference('bonus-grafana-dashboard'), evidence('bonus-hpa'));
+  fs.writeFileSync(values, config.replace('hpa: {enabled: true}', '# hpa: {enabled: true}'));
+  assert.strictEqual(progress().points, 650, 'Un comentario YAML no activa HPA');
+  for (const [feature, capture] of [
+    ['gateway: {enabled: true}', 'bonus-gateway'],
+    ['monitoring: {serviceMonitor: {enabled: true}}', 'bonus-servicemonitor']
+  ]) {
+    fs.writeFileSync(values, config.replace('hpa: {enabled: true}', feature));
+    assert.strictEqual(progress().points, 650, 'Una captura de HPA no acredita otra opción');
+    fs.copyFileSync(reference('bonus-grafana-dashboard'), evidence(capture));
+    assert.strictEqual(progress().points, 750, 'Reconocer captura de ' + feature);
+    fs.unlinkSync(evidence(capture));
+  }
+  const log = path.join(pfDir, 'bitacora.md');
+  const completeLog = fs.readFileSync(log);
+  fs.appendFileSync(log, '\n- Resultado: `...`\n');
+  assert.strictEqual(progress().points, 400, 'Bitácora incompleta');
+  fs.writeFileSync(log, completeLog);
+  const argo = path.join(pfDir, 'argocd-application.yaml');
+  const originalArgo = fs.readFileSync(argo);
+  fs.appendFileSync(argo, '    - repoURL: https://github.com/otro/Fundamentos-Kubernetes\n');
+  assert.strictEqual(progress().points, 400, 'Una fuente externa no pertenece al fork');
+  fs.writeFileSync(argo, originalArgo);
+  for (const invalid of [config.replace('true', '"true"'), config.replace(testUser, 'otro'),
+    config + 'hpa: {enabled: false}\n', config + 'gateway: [']) {
+    fs.writeFileSync(values, invalid);
+    assert.strictEqual(progress().points, 400, 'YAML inválido o de otro usuario');
+  }
+  fs.writeFileSync(values, config);
+  fs.unlinkSync(evidence('argocd-synced'));
+  assert.strictEqual(progress().points, 400, 'Sin captura obligatoria no se otorga XP del proyecto');
+  fs.writeFileSync(evidence('argocd-synced'), fs.readFileSync(reference('argocd-synced')).subarray(0, 32));
+  assert.strictEqual(progress().hasProyectoFinal, false, 'Rechazar PNG truncado');
+  fs.copyFileSync(reference('argocd-synced'), evidence('argocd-synced'));
   fs.writeFileSync(path.join(pfDir, 'comunidad-bonus.json'), JSON.stringify({
     video_demo_url: 'https://youtu.be/demo',
     social_post_url: 'https://www.linkedin.com/posts/demo',

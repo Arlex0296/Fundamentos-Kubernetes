@@ -4,8 +4,13 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MODO="entrega"
 ARGS=()
+RESULTADO=""
 for a in "$@"; do
-  if [[ "$a" == "--borrador" ]]; then MODO="borrador"; else ARGS+=("$a"); fi
+  case "$a" in
+    --borrador) MODO="borrador" ;;
+    --resultado-json) RESULTADO="$a" ;;
+    *) ARGS+=("$a") ;;
+  esac
 done
 USER_GH="${ARGS[0]:-}"
 TARGET_DIR="${ARGS[1]:-$REPO_ROOT/aportes-comunidad/soluciones-retos/$USER_GH/proyecto-final}"
@@ -21,6 +26,12 @@ if [[ ! "$USER_GH" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$ ]]; then
   exit 1
 fi
 
+# En modo automático stdout contiene solo el resultado. Los avisos van a stderr.
+exec 3>&1
+if [[ -n "$RESULTADO" ]]; then
+  exec 1>&2
+fi
+
 echo "🔍 Validando Proyecto Final de @$USER_GH en: $TARGET_DIR (modo $MODO)"
 
 for f in mi-sucursal.yaml argocd-application.yaml README.md bitacora.md; do
@@ -32,14 +43,14 @@ for f in mi-sucursal.yaml argocd-application.yaml README.md bitacora.md; do
 done
 
 PYTHON_BIN=""
-for py in python3 python; do
+for py in "$REPO_ROOT/.venv/bin/python" python3 python; do
   if command -v "$py" >/dev/null 2>&1 && "$py" -c "import yaml" >/dev/null 2>&1; then
     PYTHON_BIN="$py"
     break
   fi
 done
 if [[ -z "$PYTHON_BIN" ]]; then
-  for py in python3 python; do
+  for py in "$REPO_ROOT/.venv/bin/python" python3 python; do
     if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys" >/dev/null 2>&1; then
       PYTHON_BIN="$py"
       break
@@ -48,10 +59,14 @@ if [[ -z "$PYTHON_BIN" ]]; then
 fi
 if [[ -z "$PYTHON_BIN" ]]; then
   echo "❌ Se requiere Python 3 (python3 o python) para ejecutar la validación."
-  exit 1
+  exit 2
+fi
+if ! command -v helm >/dev/null; then
+  echo "❌ Se requiere Helm"
+  exit 2
 fi
 
-"$PYTHON_BIN" - "$TARGET_DIR" "$USER_GH" "$MODO" <<'PYEOF'
+"$PYTHON_BIN" - "$TARGET_DIR" "$USER_GH" "$MODO" "$REPO_ROOT" "$RESULTADO" <<'PYEOF'
 import json, pathlib, re, shutil, subprocess, sys
 
 try:
@@ -101,7 +116,7 @@ def load_strict_yaml(path: pathlib.Path):
             '    n.children.each { |c| check.call(c) }; '
             '  end '
             '}; '
-            'check.call(Psych.parse_stream(t)); '
+            'stream = Psych.parse_stream(t); abort("Se espera un documento YAML") unless stream.children.size == 1; check.call(stream); '
             'begin; d = YAML.safe_load(t, aliases: true); rescue ArgumentError; d = YAML.safe_load(t); end; '
             'puts JSON.dump(d)'
         )
@@ -115,46 +130,61 @@ def load_strict_yaml(path: pathlib.Path):
             raise ValueError(f"Error de sintaxis YAML en {path.name}: {res.stderr.strip()}")
         return json.loads(res.stdout)
     print("❌ Falta PyYAML (instala con: pip3 install pyyaml) o Ruby para validar YAML localmente.")
-    sys.exit(1)
+    sys.exit(2)
 
-s_data = load_strict_yaml(target_dir / "mi-sucursal.yaml")
-assert isinstance(s_data, dict) and s_data.get("participant", {}).get("ownerGithub"), "Falta participant.ownerGithub"
+try:
+    s_data = load_strict_yaml(target_dir / "mi-sucursal.yaml")
+    a_data = load_strict_yaml(target_dir / "argocd-application.yaml")
+except Exception as exc:
+    sys.exit(f"❌ YAML inválido: {exc}")
+if not isinstance(s_data, dict) or not isinstance(s_data.get("participant"), dict) or str(
+    s_data["participant"].get("ownerGithub", "")
+).lower() != user_gh.lower():
+    sys.exit(f"❌ participant.ownerGithub debe ser {user_gh}")
 
-a_data = load_strict_yaml(target_dir / "argocd-application.yaml")
-sources = a_data.get("spec", {}).get("sources", [])
-def repo_owner(url):
-    m = re.match(r"^(?:https?://(?:www\.)?github\.com/|git@github\.com:|ssh://git@github\.com/)([^/]+)/", str(url).strip(), re.I)
-    return m.group(1).lower() if m else None
-
-assert any(repo_owner(src.get("repoURL", "")) == user_gh.lower() for src in sources if isinstance(src, dict)), (
-    f"argocd-application.yaml debe apuntar al Fork de {user_gh} (repoURL: https://github.com/{user_gh}/...)"
+spec = a_data.get("spec") if isinstance(a_data, dict) else None
+sources = spec.get("sources") if isinstance(spec, dict) else None
+fork = re.compile(
+    r"(?:https?://(?:www\.)?github\.com/|git@github\.com:|ssh://git@github\.com/)"
+    + re.escape(user_gh) + r"/Fundamentos-Kubernetes(?:\.git)?/?", re.I
 )
-print("✅ YAML válido (sin claves duplicadas) y Argo CD apunta al Fork del participante")
-
-# Detectar Bonus Producción activo
-bonus_features = []
-if s_data.get("hpa", {}).get("enabled") is True:
-    bonus_features.append("HPA")
-if (
-    s_data.get("monitoring", {}).get("serviceMonitor", {}).get("enabled") is True
-    or s_data.get("serviceMonitor", {}).get("enabled") is True
+if not isinstance(sources, list) or not sources or not all(
+    isinstance(src, dict) and fork.fullmatch(str(src.get("repoURL", ""))) for src in sources
 ):
-    bonus_features.append("Observabilidad (ServiceMonitor)")
-if s_data.get("gateway", {}).get("enabled") is True:
-    bonus_features.append("Gateway API")
-if bonus_features:
-    print(f"🚀 Bonus Producción detectado (+100 XP): {', '.join(bonus_features)}")
+    sys.exit(f"❌ Las fuentes de Argo CD deben apuntar al fork de {user_gh}/Fundamentos-Kubernetes")
+print("✅ YAML válido y Argo CD apunta al fork del participante")
+
+def enabled(key):
+    section = s_data
+    for part in key.split("."):
+        section = section.get(part, {})
+        if not isinstance(section, dict):
+            sys.exit(f"❌ {key} debe ser un mapa YAML")
+    flag = section.get("enabled", False)
+    if not isinstance(flag, bool):
+        sys.exit(f"❌ {key}.enabled debe ser booleano (true o false)")
+    return flag
+
+features = {
+    "hpa": ("bonus-hpa",),
+    "monitoring.serviceMonitor": ("bonus-servicemonitor", "bonus-grafana-dashboard"),
+    "gateway": ("bonus-gateway",),
+}
+active = [key for key in features if enabled(key)]
 
 bonus_path = target_dir / "comunidad-bonus.json"
 if bonus_path.exists():
     with open(bonus_path, "r", encoding="utf-8") as f:
         bonus = json.load(f)
-    assert isinstance(bonus, dict), "comunidad-bonus.json debe ser un objeto JSON"
+    if not isinstance(bonus, dict):
+        sys.exit("❌ comunidad-bonus.json debe ser un objeto JSON")
     print("✅ comunidad-bonus.json válido")
 
 pendientes = []
 
 readme_txt = (target_dir / "README.md").read_text(encoding="utf-8")
+if len(readme_txt.strip()) <= 200:
+    pendientes.append("README.md debe superar los 200 caracteres")
 lineas = readme_txt.splitlines()
 respuestas = []
 for i, linea in enumerate(lineas):
@@ -173,8 +203,8 @@ if len(respuestas) < 4 or vacias:
     pendientes.append(f"README.md: {4 - min(len(respuestas), 4) + len(vacias)} de las 4 respuestas de arquitectura sin completar ('...')")
 
 bitacora_txt = (target_dir / "bitacora.md").read_text(encoding="utf-8")
-if not bitacora_txt.strip():
-    pendientes.append("bitacora.md está vacía")
+if len(bitacora_txt.strip()) <= 200:
+    pendientes.append("bitacora.md debe superar los 200 caracteres")
 else:
     # un campo pendiente es una línea de lista que termina en el marcador `...` de la plantilla
     campos = len(re.findall(r"^\s*(?:[-*]|\d+\.)\s.*`\.\.\.`\s*$", bitacora_txt, re.M))
@@ -182,14 +212,37 @@ else:
         pendientes.append(f"bitacora.md: {campos} campo(s) sin completar ('`...`')")
 
 evidencias_dir = target_dir / "evidencias"
-exts = {".png", ".jpg", ".jpeg", ".webp"}
-imgs = [p for p in evidencias_dir.glob("*") if p.suffix.lower() in exts] if evidencias_dir.exists() else []
-if imgs:
-    print(f"✅ Evidencias encontradas ({len(imgs)}): {', '.join(p.name for p in imgs)}")
-stems = {p.stem for p in imgs}
-faltan = [n for n in ("sello-capitan-k8s", "argocd-synced") if n not in stems]
-if faltan:
-    pendientes.append(f"evidencias/: faltan las capturas obligatorias {', '.join(faltan)} (.png/.jpg)")
+formats = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP"}
+images = list(evidencias_dir.glob("*")) if evidencias_dir.is_dir() else []
+
+def valid_image(stem):
+    for image in images:
+        fmt = formats.get(image.suffix.lower())
+        if image.stem != stem or not fmt or image.is_symlink() or not image.is_file():
+            continue
+        try:
+            from PIL import Image
+        except ImportError:
+            print("❌ Instala Pillow en el entorno de Python para verificar capturas")
+            sys.exit(2)
+        try:
+            with Image.open(image, formats=[fmt]) as im:
+                im.verify()
+            with Image.open(image, formats=[fmt]) as im:
+                im.load()
+            return True
+        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+            continue
+    return False
+
+for stem in ("sello-capitan-k8s", "argocd-synced"):
+    if not valid_image(stem):
+        pendientes.append(f"evidencias/{stem}: falta una imagen válida (PNG, JPEG o WebP)")
+
+production = [key for key in active if any(valid_image(stem) for stem in features[key])]
+if active and not production:
+    print("ℹ️ Sin bonus de producción. Añade una captura válida en evidencias/: " +
+          " o ".join(stem for key in active for stem in features[key]))
 
 if pendientes:
     for p in pendientes:
@@ -197,14 +250,18 @@ if pendientes:
     if modo != "borrador":
         print("Completa lo anterior antes de entregar (o usa --borrador mientras trabajas).")
         sys.exit(1)
+chart = pathlib.Path(sys.argv[4]) / "proyecto-final/chart/kubecafe-express"
+values = str(target_dir / "mi-sucursal.yaml")
+subprocess.run(["helm", "lint", chart, "-f", values], check=True)
+subprocess.run(["helm", "template", "kubecafe", chart, "-f", values],
+               stdout=subprocess.DEVNULL, check=True)
+if modo == "borrador":
+    print("✅ Borrador válido. Antes de entregar corre sin --borrador.")
+elif sys.argv[5] == "--resultado-json":
+    with open(3, "w") as output:
+        print(json.dumps({"bonusProduccion": bool(production)}), file=output)
+else:
+    if production:
+        print(f"🚀 Bonus Producción (+100 XP): {', '.join(production)}")
+    print("🏆 ¡Validación completada! Listo para abrir tu PR en aportes-comunidad/.")
 PYEOF
-
-helm lint "$REPO_ROOT/proyecto-final/chart/kubecafe-express"
-helm template kubecafe "$REPO_ROOT/proyecto-final/chart/kubecafe-express" -f "$TARGET_DIR/mi-sucursal.yaml" >/dev/null
-echo "✅ Helm Chart válido con mi-sucursal.yaml"
-
-if [[ "$MODO" == "borrador" ]]; then
-  echo "✅ Borrador válido. Antes de entregar corre sin --borrador."
-else
-  echo "🏆 ¡Validación completada! Listo para abrir tu PR en aportes-comunidad/."
-fi

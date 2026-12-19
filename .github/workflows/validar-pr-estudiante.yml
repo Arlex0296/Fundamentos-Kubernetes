@@ -14,6 +14,11 @@ jobs:
     if: ${{ github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Preparar validación de YAML, capturas y Helm
+        run: |
+          python3 -m pip install Pillow PyYAML
+          helm version --short
+
       - name: 📥 Clonar rama base confiable
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -58,27 +63,31 @@ jobs:
             }
 
             // 2. Descargar al workspace solo las soluciones del estudiante (sin ejecutar código del fork)
+            const destination = filename => {
+              const dest = path.resolve(filename);
+              if (!filename.toLowerCase().startsWith(allowedPrefix) ||
+                  filename.split('/').includes('..') || !dest.startsWith(process.cwd() + path.sep)) {
+                throw new Error('Ruta de entrega inválida');
+              }
+              return dest;
+            };
+            for (const f of studentFiles) {
+              const old = f.previous_filename || f.filename;
+              if ((f.status === 'removed' || f.status === 'renamed') &&
+                  old.toLowerCase().startsWith(allowedPrefix)) {
+                fs.rmSync(destination(old), { force: true });
+              }
+            }
             for (const f of studentFiles) {
               if (f.status === 'removed') continue;
-              try {
-                const { data } = await github.rest.repos.getContent({
-                  owner: pr.head.repo.owner.login,
-                  repo: pr.head.repo.name,
-                  path: f.filename,
-                  ref: pr.head.sha
-                });
-                if (data && data.content) {
-                  const baseDir = path.resolve(process.cwd());
-                  const dest = path.resolve(baseDir, f.filename);
-                  if (f.filename.includes('..') || path.isAbsolute(f.filename) || !dest.startsWith(baseDir + path.sep)) {
-                    continue;
-                  }
-                  fs.mkdirSync(path.dirname(dest), { recursive: true });
-                  fs.writeFileSync(dest, Buffer.from(data.content, 'base64').toString('utf8'));
-                }
-              } catch (err) {
-                console.log(`No se pudo descargar ${f.filename}:`, err.message);
-              }
+              const { data } = await github.rest.git.getBlob({
+                owner: pr.head.repo.owner.login,
+                repo: pr.head.repo.name,
+                file_sha: f.sha
+              });
+              const dest = destination(f.filename);
+              fs.mkdirSync(path.dirname(dest), { recursive: true });
+              fs.writeFileSync(dest, Buffer.from(data.content, 'base64'));
             }
 
             // 3. Evaluar progreso con las reglas oficiales
@@ -134,6 +143,17 @@ jobs:
               body += `\n**Progreso estimado tras este PR:** ${result.rango} · **${result.points} XP**\n`;
             } else {
               body += `⚠️ No se detectaron archivos válidos en \`aportes-comunidad/soluciones-retos/${prUser}/semana-XX/\`.\n`;
+            }
+
+            if (studentFiles.some(f => [f.filename, f.previous_filename].some(
+              name => name?.toLowerCase().startsWith(allowedPrefix + 'proyecto-final/')
+            ))) {
+              if (result.hasProyectoFinal) {
+                body += '\n✅ Proyecto final completo (+250 XP).\n';
+              } else {
+                body += '\n❌ Proyecto final incompleto. Ejecuta `./proyecto-final/scripts/verificar-proyecto-final.sh ' + prUser + '` para ver los detalles.\n';
+                core.setFailed('El proyecto final no supera el verificador de entrega.');
+              }
             }
 
             // Guardar reporte para que el workflow comentar-pr-estudiante lo publique de forma segura

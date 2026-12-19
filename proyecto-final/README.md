@@ -154,7 +154,7 @@ Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **
 
 | Bonus | Qué entregar | Puntos |
 | :--- | :--- | :---: |
-| **Bonus Producción** | Activar `hpa.enabled: true`, **`monitoring.serviceMonitor.enabled: true`** ([guía Prometheus + Grafana](./observability/install-monitoring.md)) o `gateway.enabled: true` en `mi-sucursal.yaml` + captura en `evidencias/` | **+100 XP** |
+| **Bonus Producción** | Activar `hpa.enabled: true`, **`monitoring.serviceMonitor.enabled: true`** ([guía Prometheus + Grafana](./observability/install-monitoring.md)) o `gateway.enabled: true` en `mi-sucursal.yaml` + [captura específica](#capturas-del-bonus) | **+100 XP** |
 | **Video Demo Completo** | Grabar un video mostrando todo tu proyecto KubeCafé Express funcionando (Kind + Helm + Argo CD) y poner la URL en `comunidad-bonus.json` (`video_demo_url`) | **+100 XP** |
 | **Publicación en Redes** | Compartir tu logro en LinkedIn/X/Instagram con `#CloudNativeMedellin` y poner la URL en `comunidad-bonus.json` (`social_post_url`) | **+50 XP** |
 | **Peer Review / Ayuda** | Revisar un PR o ayudar en un Issue del repo y registrar la URL en `comunidad-bonus.json` (`peer_review_url`) | **+50 XP** |
@@ -182,6 +182,9 @@ kind --version
 kubectl version --client
 helm version
 python3 --version
+# Desde la raíz del repositorio, para verificar YAML y capturas
+python3 -m venv .venv
+.venv/bin/python -m pip install PyYAML Pillow
 git --version
 
 # 2. Verifica tu clúster Kind, nodos Ready y StorageClass por defecto
@@ -518,6 +521,26 @@ Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con 
 ---
 
 ## ![Misión 6](../recursos/insignias/botones/mision-6.svg) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
+
+#### Capturas del bonus
+
+Guarda en `evidencias/` una captura adicional que corresponda a la opción activada.
+El bonus de 100 XP se otorga una sola vez. Sin esta captura puedes completar la entrega base.
+
+| Opción | Archivo |
+| --- | --- |
+| HPA | `bonus-hpa.png` |
+| ServiceMonitor | `bonus-servicemonitor.png` o `bonus-grafana-dashboard.png` |
+| Gateway API | `bonus-gateway.png` |
+
+El verificador decodifica cada captura y comprueba que el formato coincida con su extensión
+(`.png`, `.jpg`, `.jpeg` o `.webp`). El contenido de la captura se revisa manualmente.
+
+#### Entrega obligatoria
+
+El README y la bitácora deben superar los 200 caracteres cada uno. Completa las cuatro
+respuestas y todos los campos de la bitácora. El ranking concede los 250 XP cuando
+el verificador en modo entrega aprueba el conjunto, incluidas las dos capturas.
 
 1. **Toma las 2 capturas obligatorias** y guárdalas dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/evidencias/`:
    - En tu Mostrador, haz clic en **`📸 Modo Certificado`** y guarda la captura como **`evidencias/sello-capitan-k8s.png`**.

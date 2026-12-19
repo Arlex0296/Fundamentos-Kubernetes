@@ -1315,35 +1315,24 @@ function evaluateUserProgress(githubUser, officialChallenges) {
   let hasProyectoFinal = false;
   if (userSolDir) {
     const pfDir = path.join(userSolDir, 'proyecto-final');
-    const pfSucursal = path.join(pfDir, 'mi-sucursal.yaml');
-    const pfArgo = path.join(pfDir, 'argocd-application.yaml');
-    const pfReadme = path.join(pfDir, 'README.md');
-    const pfBitacora = path.join(pfDir, 'bitacora.md');
-    if (
-      fs.existsSync(pfSucursal) &&
-      fs.existsSync(pfArgo) &&
-      fs.existsSync(pfReadme) &&
-      fs.readFileSync(pfReadme, 'utf8').trim().length > 200
-    ) {
-      hasProyectoFinal = true;
-      points += 200; // +200 XP por completar el Proyecto Final KubeCafé Express
-      weekSummaries.push('🎓 Proyecto Final (+200 XP)');
-      if (fs.existsSync(pfBitacora) && fs.readFileSync(pfBitacora, 'utf8').trim().length > 200) {
+    if (fs.existsSync(pfDir)) {
+      const validator = path.join(ROOT, 'proyecto-final/scripts/verificar-proyecto-final.sh');
+      const check = require('child_process').spawnSync('bash', [
+        validator, '--resultado-json', cleanUser, pfDir
+      ], { encoding: 'utf8', timeout: 60000 });
+      if (check.error) throw check.error;
+      if (check.status === 0) {
+        const report = JSON.parse(check.stdout);
+        hasProyectoFinal = true;
         totalBitacoras += 1;
-        points += 50; // +50 XP por documentar la bitácora paso a paso del Proyecto Final
-        weekSummaries.push('📔 Bitácora Proyecto Final (+50 XP)');
-      }
-
-      // Bonus Producción (+100 XP): HPA, ServiceMonitor o Gateway API activado + evidencia visual
-      const sucursalText = fs.readFileSync(pfSucursal, 'utf8');
-      const hasProdAddon = /(?:hpa|serviceMonitor|gateway)\s*:\s*\n\s*enabled\s*:\s*true/i.test(sucursalText);
-      const evidenciasDir = path.join(pfDir, 'evidencias');
-      const hasProdEvidence =
-        fs.existsSync(evidenciasDir) &&
-        fs.readdirSync(evidenciasDir).some(f => /\.(png|jpe?g|webp)$/i.test(f));
-      if (hasProdAddon && hasProdEvidence) {
-        points += 100;
-        weekSummaries.push('🚀 Bonus Producción (+100 XP)');
+        points += 250;
+        weekSummaries.push('🎓 Proyecto Final (+200 XP)', '📔 Bitácora Proyecto Final (+50 XP)');
+        if (report.bonusProduccion) {
+          points += 100;
+          weekSummaries.push('🚀 Bonus Producción (+100 XP)');
+        }
+      } else if (check.status === 2) {
+        throw new Error('Faltan dependencias para evaluar el proyecto final. Revisa proyecto-final/README.md.');
       }
     }
 
@@ -1572,8 +1561,7 @@ function generateStudentPortfolioReadme(student, evalResult) {
     return `| **${meta.title}**<br/><sub>${meta.skills}</sub> | ${progressCell} | ${folderLink} | ${bitacoraLink} |`;
   });
 
-  const pfDir = path.join(userDir, 'proyecto-final');
-  const pfHasBitacora = fs.existsSync(path.join(pfDir, 'bitacora.md')) && fs.readFileSync(path.join(pfDir, 'bitacora.md'), 'utf8').trim().length > 200;
+  const pfHasBitacora = evalResult.hasProyectoFinal;
   const pfProgressCell = evalResult.hasProyectoFinal
     ? `${'🟩'.repeat(5)}<br/><sub>✅ <b>1/1</b> · <code>+200 XP</code></sub>`
     : `⬜⬜⬜⬜⬜<br/><sub>⚪ Pendiente (+250 XP)</sub>`;
