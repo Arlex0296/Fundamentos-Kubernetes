@@ -148,13 +148,14 @@ Para no quemar direcciones IP en tu `mi-sucursal.yaml` de GitHub, usaremos el DN
 ## 3️⃣ Crear el Proyecto `kubecafe` en Harbor y Subir las 3 Imágenes
 
 ```bash
+# Ingresa la contraseña de Harbor cuando curl y Docker la soliciten.
 # 1. Crear el proyecto público 'kubecafe' en Harbor vía API (evita necesitar imagePullSecrets)
-curl -s -u admin:Harbor12345 -X POST "http://harbor.local:30002/api/v2.0/projects" \
+curl -sS -u admin -X POST "http://harbor.local:30002/api/v2.0/projects" \
   -H "Content-Type: application/json" \
   -d '{"project_name":"kubecafe","public":true}'
 
 # 2. Iniciar sesión en Harbor desde Docker usando el DNS interno
-docker login "harbor.local:30002" -u admin -p Harbor12345
+docker login "harbor.local:30002" -u admin
 
 # 3. Etiquetar y subir las 3 imágenes construidas en Misión 2
 docker tag kubecafe-caja:1.0.0 "harbor.local:30002/kubecafe/kubecafe-caja:1.0.0"

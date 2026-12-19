@@ -48,3 +48,43 @@ jobs:
           node --check scripts/generar-asistentes.js
           node scripts/test-validadores.js
           bash -n scripts/verificar-reto.sh
+
+  controles:
+    name: Workflows, Bash, secretos y esquemas Kubernetes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Instalar versiones fijas de los validadores
+        run: |
+          export GOBIN="$RUNNER_TEMP/ci-tools"
+          mkdir -p "$GOBIN"
+          echo "$GOBIN" >> "$GITHUB_PATH"
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          go install github.com/yannh/kubeconform/cmd/kubeconform@v0.7.0
+          go install github.com/zricethezav/gitleaks/v8@v8.24.3
+
+      - name: Comprobar workflows y scripts oficiales
+        run: |
+          actionlint
+          shellcheck scripts/*.sh proyecto-final/scripts/*.sh semana-01-arquitectura/0.prepara-tu-laboratorio/*.sh
+
+      - name: Buscar secretos en la instantánea versionada
+        run: |
+          mkdir "$RUNNER_TEMP/fuentes"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/fuentes"
+          gitleaks dir --redact --no-banner "$RUNNER_TEMP/fuentes"
+
+      - name: Verificar los recursos de ambos charts contra Kubernetes 1.34
+        shell: bash
+        run: |
+          validar_chart() {
+            helm template kubecafe "$@" | kubeconform -strict -summary -kubernetes-version 1.34.0
+          }
+          chart=semana-06-helm/1.ejemplos/kubecafe-chart
+          validar_chart "$chart"
+          validar_chart "$chart" -f "$chart/values-prod.yaml"
+          validar_chart proyecto-final/chart/kubecafe-express --set hpa.enabled=true

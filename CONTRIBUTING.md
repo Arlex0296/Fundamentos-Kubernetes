@@ -210,3 +210,30 @@ A medida que avancen las semanas, el repositorio principal tendrá nuevos ejempl
 ¡Absolutamente nada malo! **Este repositorio está hecho para romper cosas sin miedo y aprender.**  
 Si algo no te cuadra o no compila, déjalo en el PR y pide ayuda en los comentarios; los mentores de la comunidad te guiarán con gusto.
 </details>
+
+## Pruebas de integración de KubeCafé
+
+En **Actions → KubeCafé en Kind → Run workflow** puedes probar una rama.
+El [workflow](.github/workflows/integration-kind.yml) también se ejecuta en PR y en
+cambios de `main` que afecten la aplicación, el chart, la configuración de Kind,
+el script de integración o el propio workflow. Las entregas de estudiantes en
+`aportes-comunidad/` por sí solas no crean un clúster.
+
+Cada ejecución usa un runner Ubuntu estándar y un clúster temporal con Cilium.
+El [script de integración](proyecto-final/scripts/test-integracion.sh) ejecuta Helm Test,
+crea un pedido y espera a que Barista lo marque como listo. Luego reinicia Caja y
+recrea el Pod de PostgreSQL para comprobar que el pedido persiste. Por último,
+verifica que un cliente autorizado alcanza Caja y que un Pod aislado resuelve
+su nombre pero no puede abrir una conexión TCP al mismo servicio.
+
+**Usa únicamente un clúster desechable para estas pruebas.** El script modifica
+recursos en `kubecafe-ci` y exige un contexto `kind-kubecafe-ci-*`.
+Si falla la integración, revisa el paso que falló y el artefacto
+`diagnostico-kind`, disponible durante un día. El workflow intenta eliminar
+el clúster incluso si las pruebas fallan.
+
+Los [controles estáticos](.github/workflows/lint-yaml.yml) ejecutan Actionlint
+sobre los workflows, ShellCheck sobre los scripts oficiales, Gitleaks sobre la
+instantánea de Git y Kubeconform sobre los charts renderizados. Los retos rotos
+no se usan como manifiestos válidos. El escaneo de secretos incluye los retos
+y los aportes, y no recorre el historial de commits.

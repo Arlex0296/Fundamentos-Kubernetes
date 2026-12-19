@@ -4,6 +4,8 @@
 
 <br><br>
 
+[![KubeCafé en Kind](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml/badge.svg?branch=main)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml)
+
 <!-- Fila 1: Estado del Repositorio y Estrellas -->
 <p align="center">
   <a href="https://kubernetes.io/es/"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="26" alt="Kubernetes Cloud Native" /></a>

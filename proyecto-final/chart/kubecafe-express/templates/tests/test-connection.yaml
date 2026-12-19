@@ -28,6 +28,6 @@ spec:
         - -c
         - |
           wget -qO- http://kubecafe-caja:{{ .Values.caja.servicePort }}/ready && \
-          wget -qO- http://kubecafe-caja:{{ .Values.caja.servicePort }}/metrics | grep -q kubecafe_db_up && \
-          wget -qO- http://kubecafe-mostrador:{{ .Values.mostrador.servicePort }}/api/inspection | grep -q non_root
+          wget -qO- http://kubecafe-caja:{{ .Values.caja.servicePort }}/metrics | grep -q '^kubecafe_db_up 1$' && \
+          wget -qO- http://kubecafe-mostrador:{{ .Values.mostrador.servicePort }}/api/inspection | grep -Eq '"non_root":[[:space:]]*\{[[:space:]]*"ok":[[:space:]]*true'
   restartPolicy: Never

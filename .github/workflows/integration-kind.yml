@@ -1,0 +1,84 @@
+name: KubeCafé en Kind
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'proyecto-final/app/**'
+      - 'proyecto-final/chart/**'
+      - 'proyecto-final/scripts/test-integracion.sh'
+      - '.github/kind/**'
+      - '.github/workflows/integration-kind.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'proyecto-final/app/**'
+      - 'proyecto-final/chart/**'
+      - 'proyecto-final/scripts/test-integracion.sh'
+      - '.github/kind/**'
+      - '.github/workflows/integration-kind.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kind-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integracion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CLUSTER: kubecafe-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Preparar Kind y las imágenes locales
+        run: |
+          GOBIN="$RUNNER_TEMP" go install sigs.k8s.io/kind@v0.30.0
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/kind.config" >> "$GITHUB_ENV"
+          for app in caja barista mostrador; do
+            docker build -t "kubecafe-${app}:1.0.0" "proyecto-final/app/$app"
+          done
+
+      - name: Crear clúster efímero e instalar Cilium
+        run: |
+          kind create cluster --name "$CLUSTER" --config .github/kind/cluster-ci.yaml \
+            --image kindest/node:v1.34.0 --kubeconfig "$KUBECONFIG"
+          helm repo add cilium https://helm.cilium.io/
+          helm install cilium cilium/cilium -n kube-system --version 1.18.6 \
+            --set ipam.mode=kubernetes --set operator.replicas=1 --wait --timeout 5m
+          kubectl wait --for=condition=Ready nodes --all --timeout=180s
+          kubectl -n kube-system rollout status deployment/coredns --timeout=90s
+
+      - name: Desplegar KubeCafé
+        run: |
+          kind load docker-image --name "$CLUSTER" kubecafe-{caja,barista,mostrador}:1.0.0
+          helm install kubecafe proyecto-final/chart/kubecafe-express \
+            -n kubecafe-ci --create-namespace --wait --timeout 5m
+
+      - name: Probar servicios, pedidos, persistencia y aislamiento
+        run: proyecto-final/scripts/test-integracion.sh "$CLUSTER"
+
+      - name: Recopilar estado y eventos sin exportar secretos
+        if: failure() && env.KUBECONFIG != ''
+        run: |
+          mkdir -p diagnostico
+          kubectl get pods -A -o wide > diagnostico/pods.txt || true
+          kubectl -n kubecafe-ci get pvc,networkpolicies > diagnostico/recursos.txt || true
+          kubectl -n kubecafe-ci get events --sort-by=.metadata.creationTimestamp \
+            -o custom-columns=TIPO:.type,RECURSO:.involvedObject.name,MOTIVO:.reason > diagnostico/eventos.txt || true
+
+      - name: Eliminar clúster temporal
+        if: always() && env.KUBECONFIG != ''
+        run: kind delete cluster --name "$CLUSTER" --kubeconfig "$KUBECONFIG"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure() && env.KUBECONFIG != ''
+        with:
+          name: diagnostico-kind
+          path: diagnostico/
+          retention-days: 1
